@@ -1,0 +1,24 @@
+SBDMA Phase 4 v2 - local authentication startup smoke
+Date: 2026-12-11
+App: node dist/main.js (isolated Authorization package, local DB auth, no external provider)
+Database: 127.0.0.1:55432/sbdma_test (credentials held in shell env only, never logged)
+process_exited_early=False
+failures=0
+
+STEP live_public PASS http=200
+STEP login_wrong_password PASS http=401
+STEP login_active_admin PASS http=201 status=SUCCESS
+STEP ready_with_token PASS http=200
+STEP admin_create_user PASS http=201 body={"userId":"33abf2e8-50e2-4980-9b59-f78eed2fb7f9"}
+STEP login_created_must_change PASS http=201 mustChangePassword=True
+STEP effective_permissions PASS http=200 hasSysAdminPerm=True
+STEP matrix_screens PASS http=200 body_length=8277
+STEP change_password PASS http=201
+STEP lockout_after_5_failures PASS codes=401,401,401,401,403
+STEP locked_rejects_correct_password PASS http=403
+STEP bootstrap_wrong_token PASS http=403 body={"code":"BOOTSTRAP_NOT_AUTHORIZED"}
+STEP bootstrap_after_first_admin PASS http=409 body={"code":"BOOTSTRAP_ALREADY_DONE"}
+STEP logout PASS http=201
+STEP revoked_session_rejected PASS http=401
+STEP no_secrets_in_app_logs PASS hits=0
+stopped_after_test=True

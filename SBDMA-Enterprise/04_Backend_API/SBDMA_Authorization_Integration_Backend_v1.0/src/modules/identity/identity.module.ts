@@ -1,24 +1,32 @@
 import { Module } from '@nestjs/common';
-import { DatabaseService } from '../../common/database/database.service';
-import { DatabaseAccountLinker } from '../../common/identity/database-account-linker';
-import { createIdentityProviderAdapter } from '../../common/identity/identity-provider.factory';
+import { AuthService } from '../../common/identity/auth.service';
+import { PasswordHasher } from '../../common/identity/password-hasher';
+import { RoleAdminService } from '../../common/identity/roles-admin.service';
+import { SessionService } from '../../common/identity/session.service';
+import { TotpService } from '../../common/identity/totp.service';
+import { UserAdminService } from '../../common/identity/user-admin.service';
+import { AuthController } from './auth.controller';
 import {
-  ACCOUNT_LINKER,
-  IDENTITY_PROVIDER_ADAPTER,
-} from '../../common/identity/identity.tokens';
+  MatrixController,
+  RolesAdminController,
+} from './roles-admin.controller';
+import { UsersAdminController } from './users-admin.controller';
 
 @Module({
-  providers: [
-    {
-      provide: IDENTITY_PROVIDER_ADAPTER,
-      useFactory: () => createIdentityProviderAdapter(),
-    },
-    {
-      provide: ACCOUNT_LINKER,
-      useFactory: (db: DatabaseService) => new DatabaseAccountLinker(db),
-      inject: [DatabaseService],
-    },
+  controllers: [
+    AuthController,
+    UsersAdminController,
+    RolesAdminController,
+    MatrixController,
   ],
-  exports: [IDENTITY_PROVIDER_ADAPTER, ACCOUNT_LINKER],
+  providers: [
+    PasswordHasher,
+    TotpService,
+    SessionService,
+    AuthService,
+    UserAdminService,
+    RoleAdminService,
+  ],
+  exports: [SessionService, AuthService],
 })
 export class IdentityModule {}

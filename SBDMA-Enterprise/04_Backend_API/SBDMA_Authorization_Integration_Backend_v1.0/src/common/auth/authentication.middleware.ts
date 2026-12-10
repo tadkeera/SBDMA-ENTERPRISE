@@ -1,34 +1,39 @@
-import { Inject, Injectable, NestMiddleware } from '@nestjs/common';
+import { Injectable, NestMiddleware } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { NextFunction, Request, Response } from 'express';
-import { DatabaseService } from '../database/database.service';
-import { AccountLinker } from '../identity/account-linker.interface';
+import { AuthService } from '../identity/auth.service';
 import { IdentityError } from '../identity/identity-error';
-import { IdentityProviderAdapter } from '../identity/identity-provider.interface';
-import {
-  ACCOUNT_LINKER,
-  IDENTITY_PROVIDER_ADAPTER,
-} from '../identity/identity.tokens';
+import { SessionService } from '../identity/session.service';
 import { AuthenticatedActor } from './actor.decorator';
 
-type ActorRequest = Request & { actor?: AuthenticatedActor };
+type ActorRequest = Request & {
+  actor?: AuthenticatedActor;
+  sessionId?: string;
+};
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+const PUBLIC_ROUTES: Array<{ method: string; suffix: string }> = [
+  { method: 'GET', suffix: '/health/live' },
+  { method: 'POST', suffix: '/auth/login' },
+  { method: 'POST', suffix: '/auth/login/mfa' },
+  { method: 'POST', suffix: '/auth/password-reset/redeem' },
+  { method: 'POST', suffix: '/auth/bootstrap-admin' },
+];
+
 /**
- * Fail-closed authentication (contract section 4, SEC-01). The actor is built
- * only from a verified token plus the server-side account link; identity
- * fields in bodies, headers like X-User-Id, or cookies are never read.
- * The only public path is GET health/live (liveness, no data).
+ * Fail-closed local session authentication (SEC-01). The bearer credential is
+ * an opaque, database-backed session token; the actor is built server-side
+ * from the linked local account. Identity fields in bodies or headers such
+ * as X-User-Id are never read. Public routes are the liveness probe and the
+ * credential-entry endpoints only; everything else requires a FULL session.
  */
 @Injectable()
 export class AuthenticationMiddleware implements NestMiddleware {
   constructor(
-    @Inject(IDENTITY_PROVIDER_ADAPTER)
-    private readonly provider: IdentityProviderAdapter,
-    @Inject(ACCOUNT_LINKER) private readonly linker: AccountLinker,
-    private readonly db: DatabaseService,
+    private readonly sessions: SessionService,
+    private readonly auth: AuthService,
   ) {}
 
   async use(
@@ -50,49 +55,20 @@ export class AuthenticationMiddleware implements NestMiddleware {
         throw new IdentityError('INVALID_TOKEN');
       }
       const rawToken = match[1].trim();
-      const identity = await this.provider.verifyToken(rawToken);
-      const linked = await this.linker.findActiveUser(
-        identity.issuer,
-        identity.subject,
-      );
-      if (!linked) {
-        throw new IdentityError('ACCOUNT_NOT_LINKED');
-      }
-      if (!linked.isActive) {
-        throw new IdentityError('ACCOUNT_DISABLED');
-      }
+      const session = await this.sessions.validateFull(rawToken);
       const headerRequestId = req.headers['x-request-id'];
       const requestId =
         typeof headerRequestId === 'string' &&
         UUID_PATTERN.test(headerRequestId)
           ? headerRequestId
           : randomUUID();
-      req.actor = {
-        userId: linked.userId,
-        staffId: linked.staffId,
-        requestId,
-        permissions: linked.permissions,
-      };
+      const actor = await this.auth.loadActor(session.userId, requestId);
+      req.actor = actor;
+      req.sessionId = session.sessionId;
       try {
-        await this.linker.touchLastSeen(linked.identityId);
+        await this.sessions.touch(session.sessionId);
       } catch {
         // Last-seen bookkeeping must not break a valid authentication.
-      }
-      try {
-        await this.db.query(
-          `INSERT INTO audit.security_events(
-             event_type, outcome, actor_user_id, external_identity_id,
-             request_id, reason_code, details)
-           VALUES ('IDENTITY_ACCEPTED', 'SUCCESS', $1, $2, $3, 'AUTHENTICATED', $4::jsonb)`,
-          [
-            linked.userId,
-            linked.identityId,
-            requestId,
-            JSON.stringify({ issuer: identity.issuer }),
-          ],
-        );
-      } catch {
-        // Security-event recording is best-effort on the success path.
       }
       next();
     } catch (error) {
@@ -104,10 +80,12 @@ export class AuthenticationMiddleware implements NestMiddleware {
   }
 
   private isPublicPath(req: ActorRequest): boolean {
-    if ((req.method ?? '').toUpperCase() !== 'GET') {
-      return false;
-    }
+    const method = (req.method ?? '').toUpperCase();
     const path = (req.path ?? req.url ?? '').split('?')[0];
-    return path === '/health/live' || path.endsWith('/health/live');
+    return PUBLIC_ROUTES.some(
+      (route) =>
+        route.method === method &&
+        (path === route.suffix || path.endsWith(route.suffix)),
+    );
   }
 }

@@ -22,6 +22,21 @@
 | `raw/phase4_startup_smoke.log` | إقلاع مصادق كامل عبر HTTP (live/ready بحالات التوكن المختلفة) |
 | `raw/phase4_startup_stdout.log` / `phase4_startup_stderr.log` | سجلات التطبيق الخام أثناء الاختبار |
 
+## أدلة النسخة المحلية (v2 — القرار المعماري الجديد)
+
+| الملف | المحتوى |
+|---|---|
+| `raw/phase4v2_authz_test.log` | Jest ‏43/43 (هوية محلية وجلسات وTOTP وإدارة) |
+| `raw/phase4v2_authz_typecheck.log` / `phase4v2_authz_build.log` / `phase4v2_authz_lint.log` | فحص وبناء وESLint |
+| `raw/phase4v2_openapi_validate.log` | تحقق عقد OpenAPI بعد إضافة مسارات auth/security |
+| `raw/phase4_localauth_apply.log` | تطبيق ترحيل المصادقة المحلية وبذرة المصفوفة |
+| `raw/phase4_grants_apply.log` / `phase4_grants_apply_v2.log` | تطبيق منح التشغيل (المحاولة الأولى الفاشلة بسبب اسم sequence ثم الناجحة) |
+| `raw/phase4v2_fixtures.log` / `phase4v2_localauth_tests.log` / `phase4v2_localauth_results.csv` | اختبارات مخطط المصادقة المحلية 10/10 |
+| `raw/phase4v2_startup_smoke.log` | إقلاع محلي كامل 16/16 (دخول/قفل/إنشاء مستخدم/صلاحيات/بووتستراب/خروج) |
+| `raw/phase4v2_startup_stdout.log` / `phase4v2_startup_stderr.log` | سجلات التطبيق الخام لاختبار الإقلاع المحلي |
+
+> ملفات v1 أعلاه توثق دفعة Stub السابقة وتاريخياً باقية؛ المصادقة الحالية هي المحلية (v2).
+
 ## حدود الأدلة
 
 - المصادقة بـStub محلي فقط؛ لا مزود هوية حقيقي متصل بعد. بوابة G-09 مشروطة بهذا النطاق.

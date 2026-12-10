@@ -14,7 +14,11 @@ export type IdentityErrorCode =
   | 'INVALID_TOKEN_TYPE'
   | 'ACCOUNT_NOT_LINKED'
   | 'ACCOUNT_DISABLED'
-  | 'IDENTITY_PROVIDER_UNAVAILABLE';
+  | 'IDENTITY_PROVIDER_UNAVAILABLE'
+  | 'INVALID_CREDENTIALS'
+  | 'ACCOUNT_LOCKED'
+  | 'INVALID_MFA_CODE'
+  | 'WEAK_PASSWORD';
 
 export const IDENTITY_ERROR_HTTP_STATUS: Record<IdentityErrorCode, number> = {
   AUTHENTICATION_REQUIRED: 401,
@@ -26,24 +30,36 @@ export const IDENTITY_ERROR_HTTP_STATUS: Record<IdentityErrorCode, number> = {
   ACCOUNT_NOT_LINKED: 403,
   ACCOUNT_DISABLED: 403,
   IDENTITY_PROVIDER_UNAVAILABLE: 503,
+  INVALID_CREDENTIALS: 401,
+  ACCOUNT_LOCKED: 403,
+  INVALID_MFA_CODE: 401,
+  WEAK_PASSWORD: 400,
 };
 
-export class IdentityError extends Error {
+/**
+ * Coded authentication failure. Extends HttpException so Nest renders the
+ * correct status and body ({ code }) wherever it is thrown (middleware or
+ * controllers). Messages/codes never carry token or password details.
+ */
+export class IdentityError extends HttpException {
   readonly code: IdentityErrorCode;
   readonly httpStatus: number;
 
   constructor(code: IdentityErrorCode, message?: string) {
-    super(message ?? code);
+    super({ code }, IDENTITY_ERROR_HTTP_STATUS[code]);
     this.name = 'IdentityError';
     this.code = code;
     this.httpStatus = IDENTITY_ERROR_HTTP_STATUS[code];
+    if (message) {
+      this.message = message;
+    }
   }
 
   toHttpException(): HttpException {
-    const body = { code: this.code };
-    if (this.httpStatus === 401) return new UnauthorizedException(body);
-    if (this.httpStatus === 403) return new ForbiddenException(body);
-    if (this.httpStatus === 503) return new ServiceUnavailableException(body);
-    return new HttpException(body, this.httpStatus);
+    if (this.httpStatus === 401) return new UnauthorizedException({ code: this.code });
+    if (this.httpStatus === 403) return new ForbiddenException({ code: this.code });
+    if (this.httpStatus === 503)
+      return new ServiceUnavailableException({ code: this.code });
+    return this;
   }
 }

@@ -63,6 +63,27 @@ GRANT USAGE, SELECT ON SEQUENCE security.authorization_action_history_id_seq TO 
 GRANT INSERT ON audit.security_events TO sbdma_app;
 GRANT USAGE, SELECT ON SEQUENCE audit.security_events_id_seq TO sbdma_app;
 
+-- Local authentication runtime access (SBDMA_Local_Authentication_Schema_v1.0).
+GRANT SELECT ON
+  core.roles,
+  security.screens,
+  security.role_screens,
+  security.matrix_versions,
+  security.sod_rules
+TO sbdma_app;
+GRANT SELECT, INSERT, UPDATE ON security.sessions TO sbdma_app;
+GRANT INSERT ON security.login_attempts TO sbdma_app;
+GRANT USAGE, SELECT ON SEQUENCE security.login_attempts_id_seq TO sbdma_app;
+GRANT SELECT, INSERT, UPDATE ON security.password_resets TO sbdma_app;
+GRANT UPDATE (
+  password_hash, password_changed_at, must_change_password,
+  failed_login_count, locked_until, account_status, is_active,
+  last_login_at, mfa_enabled, mfa_secret_ciphertext
+) ON core.app_users TO sbdma_app;
+GRANT INSERT, UPDATE ON core.user_roles TO sbdma_app;
+GRANT INSERT, UPDATE ON core.roles TO sbdma_app;
+GRANT INSERT, DELETE ON core.role_permissions TO sbdma_app;
+
 -- Initial RLS: history visible to the runtime role only with an actor context.
 ALTER TABLE security.authorization_action_history ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS sbdma_app_history_actor_select

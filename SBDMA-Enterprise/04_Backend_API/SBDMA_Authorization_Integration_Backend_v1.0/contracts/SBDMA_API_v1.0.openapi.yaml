@@ -21,6 +21,7 @@ tags:
   - name: Recall
   - name: Workflow
   - name: Audit
+  - name: Security
 paths:
   /me:
     get:
@@ -322,12 +323,451 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Collection" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /auth/login:
+    post:
+      tags: [Identity]
+      operationId: localLogin
+      security: []
+      description: Local database-backed login. Returns a SUCCESS session token or MFA_REQUIRED with a short-lived mfaToken.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthLoginRequest" }
+      responses:
+        "201":
+          description: Authenticated (or MFA pending)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /auth/login/mfa:
+    post:
+      tags: [Identity]
+      operationId: completeMfaLogin
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthMfaCompleteRequest" }
+      responses:
+        "201":
+          description: Full session issued after valid TOTP
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /auth/logout:
+    post:
+      tags: [Identity]
+      operationId: localLogout
+      responses:
+        "201":
+          description: Current session revoked
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /auth/change-password:
+    post:
+      tags: [Identity]
+      operationId: changePassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthChangePasswordRequest" }
+      responses:
+        "201":
+          description: Password changed; other sessions revoked
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /auth/password-reset/redeem:
+    post:
+      tags: [Identity]
+      operationId: redeemPasswordReset
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthPasswordResetRedeemRequest" }
+      responses:
+        "201":
+          description: Password reset redeemed (single use)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /auth/bootstrap-admin:
+    post:
+      tags: [Identity]
+      operationId: bootstrapInitialAdmin
+      security: []
+      parameters:
+        - in: header
+          name: x-bootstrap-token
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthBootstrapRequest" }
+      responses:
+        "201":
+          description: Initial administrator provisioned
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422":
+          description: Staff record missing or inactive
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/mfa/enroll:
+    post:
+      tags: [Identity]
+      operationId: enrollMfa
+      responses:
+        "201":
+          description: MFA secret issued once for authenticator enrollment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /auth/mfa/confirm:
+    post:
+      tags: [Identity]
+      operationId: confirmMfa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthMfaCodeRequest" }
+      responses:
+        "201":
+          description: MFA enabled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /auth/mfa/disable:
+    post:
+      tags: [Identity]
+      operationId: disableMfa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuthMfaDisableRequest" }
+      responses:
+        "201":
+          description: MFA disabled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /security/users:
+    post:
+      tags: [Security]
+      operationId: createSecurityUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityCreateUserRequest" }
+      responses:
+        "201":
+          description: Local user created and linked to a staff record
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422":
+          description: Staff record missing or inactive, or role conflict detected
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    get:
+      tags: [Security]
+      operationId: listSecurityUsers
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Local user accounts
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /security/users/{id}/effective-permissions:
+    get:
+      tags: [Security]
+      operationId: getEffectivePermissions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Effective assignments, permissions and screens for a user
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/users/{id}/roles:
+    post:
+      tags: [Security]
+      operationId: assignRolesToUser
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityAssignRolesRequest" }
+      responses:
+        "201":
+          description: Roles assigned transactionally after conflict detection
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /security/users/{id}/roles/revoke:
+    post:
+      tags: [Security]
+      operationId: revokeRoleFromUser
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityRevokeRoleRequest" }
+      responses:
+        "201":
+          description: Assignment revoked (history retained)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: User or active assignment not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/users/{id}/status:
+    patch:
+      tags: [Security]
+      operationId: setUserAccountStatus
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityAccountStatusRequest" }
+      responses:
+        "200":
+          description: Account status updated; sessions revoked when not ACTIVE
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/users/{id}/password-reset:
+    post:
+      tags: [Security]
+      operationId: issuePasswordReset
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Single-use reset token issued for out-of-band delivery
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/roles:
+    get:
+      tags: [Security]
+      operationId: listSecurityRoles
+      responses:
+        "200":
+          description: Role definitions (DRAFT matrix roles marked)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createSecurityRole
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityCreateRoleRequest" }
+      responses:
+        "201":
+          description: Role created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /security/roles/{id}/permissions:
+    post:
+      tags: [Security]
+      operationId: setRolePermissions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SecurityRolePermissionsRequest" }
+      responses:
+        "201":
+          description: Role permission set replaced transactionally
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Role not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: Unknown permission codes
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/matrix/screens:
+    get:
+      tags: [Security]
+      operationId: listMatrixScreens
+      responses:
+        "200":
+          description: Screen catalogue
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /security/matrix/role-screens/{roleCode}:
+    get:
+      tags: [Security]
+      operationId: getRoleScreens
+      parameters:
+        - in: path
+          name: roleCode
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Screens visible to a role
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Role not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /security/matrix/versions:
+    get:
+      tags: [Security]
+      operationId: listMatrixVersions
+      responses:
+        "200":
+          description: Authorization matrix versions and approval status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: JWT
+      description: Opaque database-backed session token issued by POST /auth/login (no external identity provider)
   parameters:
     IdempotencyKey:
       in: header
@@ -356,6 +796,108 @@ components:
             transaction_id: { type: string, format: uuid }
             served_at: { type: string, format: date-time }
       required: [data, meta]
+    AuthLoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, minLength: 1 }
+        password: { type: string, format: password }
+        mfaCode: { type: string }
+    AuthMfaCompleteRequest:
+      type: object
+      required: [mfaToken, code]
+      properties:
+        mfaToken: { type: string }
+        code: { type: string }
+    AuthChangePasswordRequest:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword: { type: string, format: password }
+        newPassword: { type: string, format: password }
+    AuthMfaCodeRequest:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string }
+    AuthMfaDisableRequest:
+      type: object
+      required: [password, code]
+      properties:
+        password: { type: string, format: password }
+        code: { type: string }
+    AuthPasswordResetRedeemRequest:
+      type: object
+      required: [token, newPassword]
+      properties:
+        token: { type: string }
+        newPassword: { type: string, format: password }
+    AuthBootstrapRequest:
+      type: object
+      required: [username, displayName, staffId, password]
+      properties:
+        username: { type: string }
+        displayName: { type: string }
+        staffId: { type: string, format: uuid }
+        password: { type: string, format: password }
+    SecurityAssignment:
+      type: object
+      required: [roleId]
+      properties:
+        roleId: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        organizationalUnitId: { type: string, format: uuid }
+        facilityId: { type: string, format: uuid }
+        effectiveFrom: { type: string, format: date }
+        effectiveTo: { type: string, format: date }
+        grantReason: { type: string }
+    SecurityCreateUserRequest:
+      type: object
+      required: [username, displayName, staffId, initialPassword]
+      properties:
+        username: { type: string }
+        displayName: { type: string }
+        staffId: { type: string, format: uuid }
+        initialPassword: { type: string, format: password }
+        assignments:
+          type: array
+          items: { $ref: "#/components/schemas/SecurityAssignment" }
+    SecurityAssignRolesRequest:
+      type: object
+      required: [assignments]
+      properties:
+        assignments:
+          type: array
+          items: { $ref: "#/components/schemas/SecurityAssignment" }
+    SecurityRevokeRoleRequest:
+      type: object
+      required: [roleId]
+      properties:
+        roleId: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        organizationalUnitId: { type: string, format: uuid }
+        facilityId: { type: string, format: uuid }
+    SecurityAccountStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ACTIVE, SUSPENDED, DEACTIVATED] }
+        reason: { type: string }
+    SecurityCreateRoleRequest:
+      type: object
+      required: [roleCode, roleNameAr]
+      properties:
+        roleCode: { type: string }
+        roleNameAr: { type: string }
+        roleNameEn: { type: string }
+        owningUnitId: { type: string, format: uuid }
+    SecurityRolePermissionsRequest:
+      type: object
+      required: [permissionCodes]
+      properties:
+        permissionCodes:
+          type: array
+          items: { type: string }
     Collection:
       type: object
       properties:

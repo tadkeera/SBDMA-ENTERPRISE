@@ -1,0 +1,11 @@
+test_id,status,details
+AUTHZ-DB-01,PASS,app_users local-auth columns present (8)
+AUTHZ-DB-02,PASS,local-auth/security catalogue tables present (6)
+AUTHZ-DB-03,PASS,22 DRAFT matrix roles seeded
+AUTHZ-DB-04,PASS,"screen catalogue seeded (72 screens, SYS_ADMIN sees 6)"
+AUTHZ-DB-05,PASS,granular permission catalogue seeded (samples present)
+AUTHZ-DB-06,PASS,matrix v1.0 marked DRAFT pending institutional approval
+AUTHZ-DB-07,PASS,8 DRAFT SoD pairs seeded inactive
+AUTHZ-DB-08,PASS,"duplicate screen_code rejected: duplicate key value violates unique constraint ""screens_pkey"""
+AUTHZ-DB-09,PASS,runtime INSERT into login_attempts allowed
+AUTHZ-DB-10,PASS,catalogue UPDATE denied: permission denied for table permissions
