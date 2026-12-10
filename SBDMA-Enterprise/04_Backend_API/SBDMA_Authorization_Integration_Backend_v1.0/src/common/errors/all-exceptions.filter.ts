@@ -1,0 +1,171 @@
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpException,
+  Logger,
+} from '@nestjs/common';
+import { Request, Response } from 'express';
+
+const NOT_FOUND_TOKENS = new Set([
+  'HOLD_NOT_FOUND',
+  'PERMIT_LINE_NOT_FOUND',
+  'PERMIT_NOT_FOUND',
+  'MANIFEST_NOT_FOUND',
+]);
+
+const FORBIDDEN_TOKENS = new Set([
+  'PERMISSION_OR_SCOPE_DENIED',
+  'PERMISSION_DENIED',
+  'SOD_POLICY_BLOCKED',
+  'SEGREGATION_OF_DUTIES_VIOLATION',
+  'ACTOR_INACTIVE_OR_NOT_LINKED_TO_ACTIVE_STAFF',
+  'AUTHENTICATED_ACTOR_REQUIRED',
+]);
+
+const BAD_REQUEST_TOKENS = new Set([
+  'QUANTITY_MUST_BE_POSITIVE',
+  'INVALID_RELEASE_QUANTITY',
+  'INVALID_UNRESERVE_QUANTITY',
+  'PERMIT_LINE_LOT_MISMATCH',
+  'INVALID_LAB_OUTCOME',
+  'DECISION_AND_REASON_REQUIRED',
+  'REASON_REQUIRED',
+  'VALID_IDEMPOTENCY_KEY_REQUIRED',
+]);
+
+const CONFLICT_TOKENS = new Set([
+  'IDEMPOTENCY_CONFLICT',
+  'ALLOCATED_STOCK_EXCEEDS_ON_HAND',
+  'PERMIT_LINE_RESERVATION_EXCEEDS_REQUEST',
+  'PERMIT_NOT_RESERVABLE_AT_SOURCE',
+  'PERMIT_NOT_APPROVABLE',
+  'PERMIT_NOT_READY',
+  'PERMIT_NOT_DISPATCHABLE',
+  'DISPATCH_EXCEEDS_RESERVED',
+  'RECEIPT_EXCEEDS_DISPATCH',
+  'DESTINATION_MISMATCH',
+  'VALID_PERMIT_RECEIPT_REQUIRED',
+  'HOLD_NOT_ACTIVE',
+  'RESULT_NOT_APPROVABLE',
+  'APPROVAL_NOT_PENDING',
+  'APPROVAL_NOT_ASSIGNED_TO_ACTOR',
+  'APPROVED_LAB_RESULT_REQUIRED',
+  'APPROVED_DESTRUCTION_AND_EVIDENCE_REQUIRED',
+  'LAB_OUTCOME_DOES_NOT_AUTHORIZE_RELEASE',
+  'LAB_RESULT_HOLD_LOT_MISMATCH',
+  'ANALYSIS_AND_INDEPENDENT_REVIEW_REQUIRED',
+  'RESULT_NOT_A_DISPOSITION',
+  'RECALL_LOT_NOT_REGISTERED',
+  'INSUFFICIENT_ON_HAND',
+]);
+
+function defaultCode(status: number): string {
+  switch (status) {
+    case 400:
+      return 'BAD_REQUEST';
+    case 401:
+      return 'AUTHENTICATION_REQUIRED';
+    case 403:
+      return 'FORBIDDEN';
+    case 404:
+      return 'NOT_FOUND';
+    case 409:
+      return 'CONFLICT';
+    case 422:
+      return 'UNPROCESSABLE_ENTITY';
+    case 503:
+      return 'SERVICE_UNAVAILABLE';
+    default:
+      return status >= 500 ? 'INTERNAL_ERROR' : 'ERROR';
+  }
+}
+
+function mapDbError(
+  message: string,
+  pgCode: string,
+): { status: number; code: string } | null {
+  const token = message.split(/[\s:]/)[0] ?? '';
+  if (NOT_FOUND_TOKENS.has(token)) return { status: 404, code: token };
+  if (
+    FORBIDDEN_TOKENS.has(token) ||
+    token.startsWith('RESOURCE_') ||
+    token === 'PERMISSION_OR_SCOPE_DENIED'
+  ) {
+    return { status: 403, code: token };
+  }
+  if (BAD_REQUEST_TOKENS.has(token)) return { status: 400, code: token };
+  if (CONFLICT_TOKENS.has(token)) return { status: 409, code: token };
+  if (pgCode === '23505') return { status: 409, code: 'UNIQUE_VIOLATION' };
+  if (pgCode === '23503') return { status: 409, code: 'INTEGRITY_CONFLICT' };
+  if (pgCode === '23514') return { status: 400, code: 'CHECK_VIOLATION' };
+  return null;
+}
+
+/**
+ * Uniform error envelope: { error: { code, message, retryable }, meta }.
+ * HTTP exceptions keep their coded bodies; database business errors are
+ * mapped by their leading token; anything else becomes a leak-free 500.
+ */
+@Catch()
+export class AllExceptionsFilter implements ExceptionFilter {
+  private readonly logger = new Logger(AllExceptionsFilter.name);
+
+  catch(exception: unknown, host: ArgumentsHost): void {
+    const ctx = host.switchToHttp();
+    const res = ctx.getResponse<Response>();
+    const req = ctx.getRequest<
+      Request & { actor?: { requestId?: string } }
+    >();
+
+    let status = 500;
+    let code = 'INTERNAL_ERROR';
+    let message = 'Internal server error';
+    let retryable = true;
+
+    if (exception instanceof HttpException) {
+      status = exception.getStatus();
+      const response = exception.getResponse();
+      if (typeof response === 'string') {
+        code = defaultCode(status);
+        message = response;
+      } else if (response && typeof response === 'object') {
+        const rec = response as Record<string, unknown>;
+        code = typeof rec.code === 'string' ? rec.code : defaultCode(status);
+        const rawMessage = rec.message;
+        message = Array.isArray(rawMessage)
+          ? rawMessage.join('; ')
+          : typeof rawMessage === 'string'
+            ? rawMessage
+            : code;
+      }
+      retryable = status >= 500;
+    } else {
+      const raw = exception instanceof Error ? exception.message : '';
+      const pgCode =
+        (exception as { code?: string } | null)?.code ?? '';
+      const mapped = mapDbError(raw, pgCode);
+      if (mapped) {
+        status = mapped.status;
+        code = mapped.code;
+        message = mapped.code;
+        retryable = false;
+      } else {
+        this.logger.error(raw || 'Unknown error');
+      }
+    }
+
+    const headerRequestId = req.headers['x-request-id'];
+    const requestId =
+      req.actor?.requestId ??
+      (typeof headerRequestId === 'string' ? headerRequestId : null);
+
+    res.status(status).json({
+      error: { code, message, retryable },
+      meta: {
+        request_id: requestId,
+        served_at: new Date().toISOString(),
+      },
+    });
+  }
+}

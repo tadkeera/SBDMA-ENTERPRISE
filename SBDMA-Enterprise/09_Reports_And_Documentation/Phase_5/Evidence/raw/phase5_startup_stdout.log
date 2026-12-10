@@ -1,0 +1,86 @@
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +8ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportingModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIntegrationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthorizationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHoldsModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDocumentsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWorkflowModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTransportModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLaboratoryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mComplaintsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRecallModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIdentityModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInspectionModule dependencies initialized[39m[38;5;3m +0ms[39m
+[33m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [33m   WARN[39m [38;5;3m[LegacyRouteConverter] [39m[33mUnsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert to "/api/v1/{*path}"...[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/v1/health}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/live, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/ready, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/v1/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/login/mfa, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/password-reset/redeem, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/bootstrap-admin, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/change-password, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/mfa/enroll, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/mfa/confirm, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/mfa/disable, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersAdminController {/api/v1/security/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users/:id/effective-permissions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users/:id/roles, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users/:id/roles/revoke, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/users/:id/password-reset, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRolesAdminController {/api/v1/security/roles}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/roles, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/roles, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/roles/:id/permissions, POST} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMatrixController {/api/v1/security/matrix}:[39m[38;5;3m +4ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/matrix/screens, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/matrix/role-screens/:roleCode, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/security/matrix/versions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMeController {/api/v1}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/me/permissions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMasterDataController {/api/v1/master-data}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/organizations, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/facilities, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/importers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/master-data/products, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDocumentsController {/api/v1/documents}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/documents, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/documents, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mWorkflowController {/api/v1/workflow}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/workflow/approvals/:approvalId/decide, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInventoryController {/api/v1/inventory}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/receipts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/holds, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inventory/holds/:holdId/partial-release, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTransportController {/api/v1/transport}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/transport/permits/:permitId/approve-and-reserve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/transport/permits/:permitId/manifests, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/transport/manifests/:manifestId/dispatch, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/transport/receipts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mLaboratoryController {/api/v1/laboratory}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/laboratory/results/:resultId/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/laboratory/results/:resultId/disposition, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInspectionController {/api/v1/inspection/inspections}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inspection/inspections, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inspection/inspections/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inspection/inspections/:id/violations, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/inspection/inspections/:id/complete, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mComplaintsController {/api/v1/complaints/cases}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/complaints/cases, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/complaints/cases, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRecallController {/api/v1/recalls}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/recalls/:recallId/destructions, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5368  - [39m١١‏/١٢‏/٢٠٢٦، ١:٥٠:٤٩ ص [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +0ms[39m

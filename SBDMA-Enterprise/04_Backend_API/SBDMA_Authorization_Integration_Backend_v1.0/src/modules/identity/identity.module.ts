@@ -11,6 +11,8 @@ import {
   RolesAdminController,
 } from './roles-admin.controller';
 import { UsersAdminController } from './users-admin.controller';
+import { MeController } from './me.controller';
+import { MasterDataController } from './master-data.controller';
 
 @Module({
   controllers: [
@@ -18,6 +20,8 @@ import { UsersAdminController } from './users-admin.controller';
     UsersAdminController,
     RolesAdminController,
     MatrixController,
+    MeController,
+    MasterDataController,
   ],
   providers: [
     PasswordHasher,

@@ -5,11 +5,13 @@ import {
   RequestMethod,
 } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { AuthenticationMiddleware } from './common/auth/authentication.middleware';
 import { PermissionGuard } from './common/auth/permission.guard';
 import { AuthorizationModule } from './common/authz/authorization.module';
+import { AllExceptionsFilter } from './common/errors/all-exceptions.filter';
 import { DatabaseModule } from './common/database/database.module';
+import { DocumentsModule } from './modules/documents/documents.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { WorkflowModule } from './modules/workflow/workflow.module';
@@ -26,12 +28,15 @@ import { IntegrationModule } from './modules/integration/integration.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    DatabaseModule, HealthModule, IdentityModule, AuthorizationModule,
+    DatabaseModule, HealthModule, IdentityModule, AuthorizationModule, DocumentsModule,
     WorkflowModule, InventoryModule, HoldsModule, TransportModule,
     LaboratoryModule, InspectionModule, ComplaintsModule, RecallModule,
     ReportingModule, IntegrationModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: PermissionGuard }],
+  providers: [
+    { provide: APP_GUARD, useClass: PermissionGuard },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {

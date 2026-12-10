@@ -1,0 +1,30 @@
+﻿
+> sbdma-backend@1.0.0 test
+> jest
+
+npm.cmd : PASS src/modules/transport/transport-command.service.spec.ts (47.667 s)
+At line:1 char:161
++ ... Location $work; & 'C:\Program Files\nodejs\npm.cmd' test 2>&1 | Tee-O ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/module...c.ts (47.667 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/modules/workflow/workflow-command.service.spec.ts (49.881 s)
+PASS src/modules/laboratory/laboratory-command.service.spec.ts (5.535 s)
+[31m[Nest] 7060  - [39m┘ة┘ةظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ة:┘ح┘ت:┘ح┘د ╪╡ [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] 
+[39m[31mdb detail secret xyz from pg[39m
+PASS src/common/errors/all-exceptions.filter.spec.ts (58.624 s)
+PASS src/common/auth/permission.guard.spec.ts (8.094 s)
+PASS src/common/identity/password-hasher.spec.ts (7.828 s)
+PASS src/common/identity/auth.service.spec.ts (20.651 s)
+PASS src/common/identity/user-admin.service.spec.ts
+PASS src/common/identity/session.service.spec.ts
+PASS src/common/authz/authorization-command.runner.spec.ts
+PASS src/common/auth/authentication.middleware.spec.ts
+PASS src/common/identity/totp.service.spec.ts
+
+Test Suites: 12 passed, 12 total
+Tests:       51 passed, 51 total
+Snapshots:   0 total
+Time:        80.673 s, estimated 94 s
+Ran all test suites.

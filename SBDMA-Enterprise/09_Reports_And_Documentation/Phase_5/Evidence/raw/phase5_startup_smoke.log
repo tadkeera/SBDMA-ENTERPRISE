@@ -1,0 +1,33 @@
+SBDMA Phase 5 - domain APIs startup smoke
+Date: 2026-12-11
+App: node dist/main.js (isolated Authorization package, local DB auth, Phase 5 slices)
+Database: 127.0.0.1:55432/sbdma_test (credentials held in shell env only, never logged)
+process_exited_early=False
+failures=0
+
+STEP live_public PASS http=200
+STEP login_admin PASS http=201
+STEP me_endpoint PASS http=200
+STEP masterdata_facilities PASS http=200
+STEP inventory_receive PASS http=201
+STEP inventory_receive_replay_same_tx PASS http=201 same=True
+STEP inventory_place_hold PASS http=201
+STEP inventory_partial_release PASS http=201
+STEP inventory_accounts PASS http=200
+STEP missing_idempotency_key_400 PASS http=400
+STEP excessive_hold_409 PASS http=409 body={"error":{"code":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","message":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","retryable":false},"meta":{"request_id":"b6b1ba18-2ffe-427c-8662-
+STEP transport_approve_and_reserve PASS http=201
+STEP transport_create_manifest PASS http=201
+STEP transport_dispatch_manifest PASS http=201
+STEP transport_receipt PASS http=201
+STEP laboratory_approve PASS http=201
+STEP laboratory_disposition_release PASS http=201
+STEP workflow_decide PASS http=201
+STEP inspection_create PASS http=201 body={"inspectionId":"38dc3e38-c82b-40af-a15c-67300717adcc"}
+STEP inspection_add_violation PASS http=201
+STEP inspection_complete PASS http=201
+STEP complaint_create PASS http=201
+STEP document_create PASS http=201
+STEP recall_destruction PASS http=201 body={"transactionId":"954dbd62-c87b-4aa0-805b-fb22dc6b2ff9","recallId":"3536781f-3989-49eb-9d41-9563d04c16a5","quantity":"10"}
+STEP no_secrets_in_app_logs PASS hits=0
+stopped_after_test=True
