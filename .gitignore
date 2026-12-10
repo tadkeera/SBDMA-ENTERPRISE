@@ -1,0 +1,47 @@
+# =============================================================================
+# SBDMA local exclusions
+# =============================================================================
+
+# Local PostgreSQL data, passwords and runtime evidence. Never commit.
+_local/
+_staging/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pass
+*.password
+*.secret
+*.pem
+*.key
+*.pfx
+secrets/
+credentials/
+
+# Node.js build/runtime artifacts
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Python / tooling caches (future use)
+__pycache__/
+.venv/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local database logs and pid files
+pgdata/
+postmaster.pid
+*.pid

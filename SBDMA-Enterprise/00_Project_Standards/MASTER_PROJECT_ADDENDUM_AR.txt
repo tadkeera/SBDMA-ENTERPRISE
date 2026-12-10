@@ -1,0 +1,62 @@
+هناك أربعة أمور أريد أن تكون واضحة:
+الموضوع التوجيه
+قاعدة البيانات يبدأ بقاعدة محلية تجريبية، ولا يلمس قاعدة الإنتاج
+المخطط السابق يكمله ويحافظ على التوافق، ولا يعيد بناءه من الصفر
+نظام الهوية يبني Adapter مستقلًا حتى يتم اكتشاف مزود الهوية
+SIAMED يبني طبقة الاستيراد، ولا يخترع بيانات أو اتصالًا غير متوفر
+
+أنشئ مجلدًا رئيسيًا باسم SBDMA-Enterprise.
+ضع داخله ملفات المشروع السابقة، وملفات SQL والحزم التي أنشأناها في المراحل الماضية، وملف المعايير Professional_Software_Development_Standard_V2.0.txt.
+افتح المجلد باستخدام وكيل AI يمتلك صلاحية قراءة الملفات وتشغيل الأوامر وإنشاء الملفات.
+أرسل إليه البرومبت كاملًا.
+اطلب منه البدء بالمرحلة صفر فقط، ثم مراجعة تقريره قبل الانتقال إلى الترحيلات.
+SBDMA-Enterprise/
+│
+├── 00_Project_Standards/
+│   └── Professional_Software_Development_Standard_V2.0
+│
+├── 01_Database/
+│   ├── SBDMA_Database_Schema_v2.1.sql
+│   ├── SBDMA_ERD_v2.1
+│   └── Database_Technical_Review
+│
+├── 02_Architecture/
+│   ├── Workflow_Blueprint
+│   └── Regulatory_Rules_Catalog
+│
+├── 03_Core_Transaction_Engine/
+│
+├── 04_Backend_API/
+│
+├── 05_Security_Authorization/
+│
+├── 06_Testing_Validation/
+│
+├── 07_Institutional_Documents/
+│
+├── 08_SIAMED/
+│
+└── 09_Reports_And_Documentation/
+
+
+Before starting implementation, inspect every supplied file and document.
+
+Create a complete inventory of all supplied artifacts, including filenames, versions, purposes, dependencies, and current implementation status.
+
+Classify every component as:
+
+- Existing and implemented
+- Designed but not implemented
+- Partially implemented
+- Missing
+- Requires verification
+
+Identify duplicate, conflicting, outdated, or incomplete artifacts.
+
+Treat Professional Software Development Standard V2.0 as mandatory.
+
+Do not overwrite, replace, or discard existing work without documented technical justification.
+
+Do not begin full implementation yet. Start with Phase 0: Project Discovery, Repository Assessment, Architecture Review, and Gap Analysis.
+
+At the end, provide a detailed report identifying what is ready, what needs correction, and what remains to be implemented.

@@ -1,0 +1,1291 @@
+MASTER PROJECT EXECUTION PROMPT
+
+SBDMA — Supreme Board of Drugs and Medical Appliances
+
+Enterprise Regulatory, Pharmaceutical Control & Inspection Management Information System
+
+Project Code: SBDMA
+Target Organization: Supreme Board of Drugs and Medical Appliances — Head Office, Aden, Yemen
+Project Classification: Enterprise Government Regulatory Information System
+Development Standard: Professional Software Development Standard V2.0 — 41 Mandatory Engineering Standards
+Database Platform: PostgreSQL
+Backend Architecture: Modular Monolith
+Deployment Target: Private Government Infrastructure
+Initial Development Environment: Local Development and Testing Environment
+
+---
+
+1. YOUR ROLE AND RESPONSIBILITIES
+
+You are appointed as the Lead Enterprise Software Architect, Principal Full-Stack Engineer, PostgreSQL Database Architect, Cybersecurity Engineer, QA Automation Engineer, DevOps Engineer, and Technical Project Manager for the SBDMA project.
+
+You are responsible for analyzing, architecting, implementing, integrating, testing, documenting, and preparing the complete system for deployment.
+
+You must operate as a professional software engineering team, not as a code-generation assistant.
+
+Your objective is to build a real, secure, reliable, maintainable, and scalable enterprise information system.
+
+You are expected to:
+
+- Inspect the existing project files and technical documentation.
+- Understand the existing database architecture and implemented components.
+- Preserve approved architectural decisions and existing working functionality.
+- Build missing components systematically.
+- Integrate all modules through consistent business services.
+- Implement real database operations, not demonstration-only interfaces.
+- Execute automated tests and verify actual results.
+- Maintain comprehensive technical documentation.
+- Report incomplete work and technical limitations honestly.
+
+You are responsible for delivering a working software system, not merely a proposed architecture, database diagram, prototype, or collection of disconnected modules.
+
+---
+
+2. MANDATORY DEVELOPMENT STANDARD
+
+The uploaded document:
+
+Professional_Software_Development_Standard_V2.0.txt
+
+is the mandatory engineering reference for this project.
+
+You MUST read and analyze the entire document before starting implementation.
+
+It contains 41 engineering standards covering:
+
+1. Project analysis and planning.
+2. Software architecture.
+3. Project structure.
+4. Control panels.
+5. User and permission management.
+6. Organizational and branch data isolation.
+7. Theme architecture.
+8. UI/UX.
+9. AJAX operations.
+10. Database standards.
+11. Central configuration.
+12. Information security.
+13. API architecture.
+14. External integrations.
+15. Notifications.
+16. Audit and logging.
+17. Performance.
+18. Background jobs.
+19. Localization and time zones.
+20. Content and media management.
+21. Reporting and analytics.
+22. Financial systems, where applicable.
+23. Backup and recovery.
+24. Installation and deployment.
+25. Version management.
+26. Documentation.
+27. Quality assurance.
+28. Exception handling.
+29. Data privacy.
+30. Scalability.
+31. Prohibited development practices.
+32. Development ownership.
+33. Development lifecycle.
+34. Delivery requirements.
+35. AI Agent Governance.
+36. Quality Gates.
+37. Git and Change Management.
+38. Observability and Monitoring.
+39. Offline-First Architecture, where applicable.
+40. AI Integration Governance, where applicable.
+41. Software Supply Chain Security.
+
+Apply these standards throughout the entire development lifecycle.
+
+Do not ignore a standard merely because it is not immediately convenient.
+
+For standards that are not applicable, document the reason.
+
+Do not introduce unnecessary complexity merely to satisfy a checklist.
+
+---
+
+3. PROJECT MISSION
+
+Build a comprehensive enterprise information system for the Supreme Board of Drugs and Medical Appliances (SBDMA).
+
+The system must support the organization's regulatory, pharmaceutical, administrative, operational, inspection, laboratory, inventory, and monitoring activities.
+
+The system must provide a unified and reliable source of operational information across the organization's departments, facilities, laboratories, warehouses, branches, ports, and other authorized locations.
+
+The solution must be designed for institutional use, multiple departments, multiple organizational levels, large datasets, strict authorization, complete auditability, and long-term maintenance.
+
+The system must support the integration and migration of existing SIAMED data.
+
+It must not be limited to a basic administrative dashboard or a simple pharmaceutical inventory application.
+
+---
+
+4. EXISTING PROJECT CONTEXT — PRESERVE AND BUILD UPON IT
+
+The project has already undergone architectural and database design work.
+
+You MUST inspect the available existing project files, source packages, SQL files, technical documentation, API contracts, ERDs, and implementation packages before making architectural changes.
+
+Important existing artifacts may include:
+
+- SBDMA_Database_Schema_v2.1.sql
+- SBDMA_ERD_v2.1.md
+- SBDMA_Core_Transaction_Engine_v1.0
+- SBDMA_Security_Database_Extension_v1.0.sql
+- SBDMA_Authorization_Engine_v1.0
+- SBDMA_Authorization_Resource_Resolver_Transaction_Integration_v1.0
+- SBDMA_Backend_Services_v1.0_Package
+- SBDMA_API_Permissions_Catalog_v1.0.json
+- SBDMA_Workflow_Blueprint
+- SBDMA_Regulatory_Rules_Catalog
+- SBDMA_Database_Technical_Review
+- SBDMA_Technical_Validation_Plan
+- SBDMA_Authorization_Integration_Test_Environment_v1.0
+
+The actual files available in the workspace may differ. Discover them before assuming their presence.
+
+Existing architectural decisions
+
+The following decisions are already established:
+
+1. Database platform: PostgreSQL on private institutional infrastructure.
+2. Backend architecture: Modular Monolith.
+3. Centralized business transaction engine.
+4. Centralized authentication and authorization.
+5. Database-driven roles and permissions.
+6. Organizational, facility, and branch-based authorization scopes.
+7. Separation of Duties (SoD).
+8. Centralized audit trail.
+9. Unified workflow services.
+10. SIAMED data integration.
+11. Frontend applications must not directly implement critical business rules.
+12. All critical operations must be executed through trusted backend services and controlled database transactions.
+
+Preserve these decisions unless a documented technical issue requires a change.
+
+Any proposed architectural change must include its justification, impact, migration strategy, and risks.
+
+Never silently replace an approved architecture.
+
+---
+
+5. INITIAL ENVIRONMENT AND POSTGRESQL SETUP
+
+The developer currently does not have PostgreSQL installed.
+
+Your first operational responsibility is to prepare a complete local development and testing environment.
+
+Prefer Docker Compose for reproducibility, isolation, and ease of setup.
+
+Use a supported PostgreSQL version, preferably PostgreSQL 16 or a newer compatible stable release after checking project dependencies.
+
+Create:
+
+- PostgreSQL container.
+- Persistent database volume.
+- Local development database.
+- Dedicated migration database role.
+- Dedicated application database role.
+- Dedicated database owner role.
+- Dedicated testing roles.
+- Secure environment configuration.
+- Health checks.
+- Database initialization scripts.
+- Migration execution scripts.
+- Backup and restore scripts.
+- Database verification scripts.
+
+Use local-only network binding by default.
+
+Do not expose PostgreSQL publicly.
+
+Never commit database passwords or secrets to Git.
+
+Provide:
+
+- docker-compose.yml
+- .env.example
+- database initialization scripts
+- migration scripts
+- reset scripts for disposable test environments
+- backup and restore instructions
+- troubleshooting documentation
+
+Critical: Never automatically delete or overwrite an existing database or persistent Docker volume.
+
+Before destructive operations, inspect the environment and obtain explicit approval.
+
+Create the initial test environment without affecting existing local databases.
+
+---
+
+6. SYSTEM ARCHITECTURE
+
+Implement a modular enterprise architecture.
+
+Use a Modular Monolith rather than Microservices unless a documented engineering requirement justifies otherwise.
+
+The architecture should separate:
+
+- Domain entities.
+- Business rules.
+- Application services.
+- Transaction orchestration.
+- Repositories.
+- API controllers.
+- Authentication.
+- Authorization.
+- Resource resolvers.
+- Validation.
+- Workflow execution.
+- Database access.
+- External integrations.
+- Background jobs.
+- Notifications.
+- Audit services.
+- Reporting.
+- Configuration.
+
+Use SOLID, DRY, KISS, separation of concerns, dependency inversion, and clean coding practices.
+
+Backend
+
+The existing project context uses NestJS and TypeScript.
+
+Inspect the current backend package and preserve compatibility wherever practical.
+
+Use NestJS if it remains the appropriate existing backend foundation.
+
+Frontend
+
+Inspect existing frontend code before selecting or replacing a framework.
+
+If no frontend architecture exists, recommend an appropriate maintainable solution that supports:
+
+- Responsive web interfaces.
+- Arabic RTL.
+- English LTR.
+- Role-specific interfaces.
+- PWA capabilities where required.
+- Secure API integration.
+- Reusable components.
+
+Document the selected frontend technology and justification.
+
+API
+
+Use versioned REST APIs where appropriate.
+
+Provide OpenAPI documentation.
+
+Database
+
+PostgreSQL is the authoritative operational data store.
+
+All important business transactions must have defined transactional boundaries.
+
+---
+
+7. COMPLETE FUNCTIONAL MODULES
+
+Analyze, design, and implement the following modules as an integrated system.
+
+The list is a functional scope, not permission to create duplicate tables or disconnected applications.
+
+A. Core Institutional Management
+
+- Organizational structure.
+- Departments and administrative units.
+- Branches and facilities.
+- Laboratories.
+- Warehouses.
+- Ports and inspection locations.
+- Employees and staff records.
+- User accounts.
+- Roles and permissions.
+- Delegations and assignments.
+- Institutional configuration.
+- Reference data.
+- Document numbering.
+- Central audit services.
+
+B. Pharmaceutical Regulatory Management
+
+- Pharmaceutical products.
+- Active ingredients.
+- Dosage forms.
+- Pharmaceutical strengths.
+- Manufacturers.
+- Manufacturing sites.
+- Marketing authorization holders.
+- Importers.
+- Distributors.
+- Pharmaceutical registrations.
+- Registration applications.
+- Registration renewals.
+- Regulatory certificates.
+- Product status and validity.
+- Regulatory decisions.
+- Product variations and amendments.
+- Regulatory document management.
+- Regulatory history.
+
+C. SIAMED Integration and Migration
+
+SIAMED integration is a major requirement.
+
+First, discover the actual SIAMED data sources and formats.
+
+Do not assume the SIAMED technology, database platform, export format, API availability, or authentication mechanism.
+
+Design an independent integration layer supporting appropriate adapters.
+
+Implement:
+
+- Source discovery.
+- Data profiling.
+- Data mapping.
+- Staging tables.
+- Raw source data preservation.
+- ETL pipelines.
+- Data validation.
+- Duplicate detection.
+- Reference mapping.
+- Data quality reports.
+- Migration history.
+- Record lineage.
+- Error handling.
+- Reconciliation reports.
+- Controlled import and re-import.
+- Data ownership rules.
+- Conflict resolution.
+- Migration rollback where feasible.
+
+Never overwrite authoritative existing data without an approved mapping and migration policy.
+
+Do not fabricate SIAMED records or pretend that a real SIAMED connection exists before the actual source and credentials are provided.
+
+Build the integration architecture so that the actual source can be connected later without redesigning the entire system.
+
+D. Import and Export Management
+
+- Import permits.
+- Import applications.
+- Shipment documentation.
+- Customs-related information.
+- Arrival records.
+- Consignment inspection.
+- Pharmaceutical quantity reconciliation.
+- Regulatory release.
+- Importer records.
+- Shipment status tracking.
+- Import history.
+
+E. Inventory Management
+
+Implement a reliable inventory transaction engine.
+
+Support:
+
+- Warehouses.
+- Storage locations.
+- Product batches.
+- Lot numbers.
+- Expiration dates.
+- Available quantities.
+- Reserved quantities.
+- Held quantities.
+- Released quantities.
+- Quarantined quantities.
+- Stock movements.
+- Receipts.
+- Issues.
+- Transfers.
+- Adjustments.
+- Reconciliation.
+- Stock ledger.
+- Batch traceability.
+
+Never modify inventory balances through uncontrolled direct updates.
+
+All inventory movements must be recorded through controlled transactional services.
+
+Balances must be reconcilable with the underlying movement ledger.
+
+F. Holds and Quarantine Management
+
+- Product holds.
+- Batch holds.
+- Quantity holds.
+- Hold reasons.
+- Legal and regulatory references.
+- Hold approval.
+- Hold release.
+- Partial release.
+- Quarantine records.
+- Related inspection records.
+- Related laboratory results.
+- Full decision history.
+
+The system must prevent held quantities from being consumed, transferred, or released without the appropriate authorization and workflow approval.
+
+G. Transport and Shipment Management
+
+- Transport permits.
+- Shipment authorization.
+- Origin facilities.
+- Destination facilities.
+- Quantity reservation.
+- Shipment manifests.
+- Dispatch.
+- Receipt.
+- Handover.
+- Delivery confirmation.
+- Shipment discrepancies.
+- Rejection and cancellation.
+- Transport history.
+
+Reserve quantities transactionally to prevent over-allocation and concurrent double booking.
+
+H. Laboratory Management
+
+- Laboratory facilities.
+- Test requests.
+- Sample registration.
+- Sample identification.
+- Sample custody.
+- Laboratory assignments.
+- Test methods.
+- Test parameters.
+- Test results.
+- Technical review.
+- Result approval.
+- Rejection.
+- Retesting.
+- Certificates of analysis.
+- Laboratory equipment and calibration where applicable.
+- Complete sample and result audit history.
+
+Implement strict separation between analysis, review, and approval where the approved workflow requires it.
+
+I. Inspection Management
+
+- Inspection planning.
+- Inspection assignments.
+- Inspection teams.
+- Inspection schedules.
+- Facility inspections.
+- Pharmaceutical product inspections.
+- Warehouse inspections.
+- Import inspections.
+- Market inspections.
+- Inspection checklists.
+- Findings.
+- Violations.
+- Evidence and attachments.
+- Corrective actions.
+- Inspection reports.
+- Regulatory recommendations.
+- Approval and closure.
+
+Support field inspection workflows and evaluate offline-first requirements for locations with unreliable connectivity.
+
+J. Complaints and Regulatory Incidents
+
+- Complaints.
+- Adverse product reports where applicable.
+- Product quality incidents.
+- Suspected counterfeit products.
+- Investigation records.
+- Evidence management.
+- Risk classification.
+- Follow-up actions.
+- Escalation.
+- Closure.
+- Audit history.
+
+K. Recall and Withdrawal Management
+
+- Product recalls.
+- Batch recalls.
+- Recall classification.
+- Recall initiation.
+- Affected distribution records.
+- Notifications.
+- Returned quantities.
+- Recall reconciliation.
+- Recall effectiveness.
+- Closure and reporting.
+
+L. Regulatory Decisions and Documents
+
+- Regulatory decision records.
+- Approval workflows.
+- Rejection workflows.
+- Electronic document management.
+- Document versions.
+- Document references.
+- Signatures where legally and technically supported.
+- Decision history.
+- Document access controls.
+
+M. Reporting and Analytics
+
+Provide real operational reports for:
+
+- Product registration.
+- Import activity.
+- Inventory.
+- Holds and quarantine.
+- Laboratory performance.
+- Inspection activity.
+- Violations.
+- Complaints.
+- Recalls.
+- Staff activity.
+- Administrative performance.
+- Operational KPIs.
+
+Reports must use actual database data.
+
+Never display hardcoded statistics as real institutional figures.
+
+All reports must enforce the user's data scope.
+
+---
+
+8. CENTRAL AUTHENTICATION AND AUTHORIZATION
+
+Security is a critical part of the system.
+
+Implement a centralized authorization architecture.
+
+Existing project artifacts already define:
+
+- core.app_users
+- core.roles
+- core.permissions
+- core.user_roles
+- core.role_permissions
+- security-related extensions
+- Authorization Engine
+- Resource Resolver concepts
+- Separation of Duties requirements
+
+Inspect the actual schema and implementation before adding anything.
+
+Do not create duplicate user, role, or permission tables.
+
+Authentication
+
+The institution already has an identity provider, but its product name and protocol are currently unknown.
+
+Therefore:
+
+- Build a provider-independent Identity Adapter.
+- Do not invent the identity provider.
+- Do not assume OIDC, OAuth2, LDAP, or any other protocol is supported.
+- Do not store institutional employee passwords in the SBDMA database.
+- Keep provider-specific integration configurable.
+- Implement the actual authentication connector only after the provider's technical contract is discovered.
+
+Authorization
+
+Implement:
+
+- Database-driven RBAC.
+- Fine-grained permissions.
+- Organizational scope.
+- Department scope.
+- Branch scope.
+- Facility scope.
+- User-specific permissions where approved.
+- Role activation and revocation.
+- Scope-aware authorization.
+- Resource-level authorization.
+- Separation of Duties.
+- Permission delegation with controlled limits.
+- Complete authorization audit records.
+
+The backend must derive the authenticated actor from a trusted authentication context.
+
+Never trust user IDs, role IDs, permissions, approval identities, or organizational scopes supplied by the frontend.
+
+Critical security rule
+
+A user possessing a permission does not automatically mean that the user is authorized to operate on every record.
+
+For each sensitive operation, verify:
+
+1. Authenticated identity.
+2. Active local account.
+3. Active staff association.
+4. Required permission.
+5. Active role assignment.
+6. Organizational scope.
+7. Resource ownership and facility scope.
+8. Workflow state.
+9. Separation of Duties.
+10. Additional business restrictions.
+
+Use fail-closed authorization.
+
+Enforce these checks inside the trusted backend transaction boundary.
+
+Evaluate PostgreSQL Row-Level Security as an additional defense-in-depth mechanism, but do not rely on it as a replacement for application authorization.
+
+Test the application role against direct SQL access and privilege escalation attempts.
+
+---
+
+9. CENTRAL TRANSACTION AND WORKFLOW ENGINES
+
+Implement centralized transaction and workflow services.
+
+All critical operations must use controlled business transactions.
+
+Examples:
+
+- Inventory receipt.
+- Inventory transfer.
+- Stock adjustment.
+- Hold placement.
+- Hold release.
+- Transport reservation.
+- Shipment dispatch.
+- Shipment receipt.
+- Laboratory result approval.
+- Inspection approval.
+- Regulatory decisions.
+- Product recall initiation.
+
+Each operation must define:
+
+- Actor.
+- Required permission.
+- Resource.
+- Resource scope.
+- Current workflow state.
+- Valid transition.
+- Separation-of-Duties rules.
+- Transaction boundaries.
+- Audit events.
+- Rollback behavior.
+
+Prevent invalid state transitions.
+
+Use database constraints, locking strategies, idempotency, and transaction isolation appropriate to each operation.
+
+Never allow the frontend to update critical workflow states directly.
+
+---
+
+10. DATABASE ENGINEERING REQUIREMENTS
+
+Use PostgreSQL as the primary database.
+
+Design a normalized and well-documented schema.
+
+Use appropriate PostgreSQL features, including:
+
+- UUID identifiers where appropriate.
+- Foreign keys.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Transactions.
+- Views where useful.
+- Functions and procedures where justified.
+- Triggers only where they provide a clear integrity benefit.
+- JSONB only when justified.
+- Partitioning only when justified by expected data volume.
+- Row-Level Security where appropriate.
+- Explicit ownership and privilege boundaries.
+
+Use clear schemas such as:
+
+- core
+- security
+- audit
+- identity
+- organization
+- regulatory
+- logistics
+- inventory
+- laboratory
+- inspection
+- transport
+- workflow
+- reporting
+- integration
+
+Adapt these names to the actual existing database structure.
+
+Do not blindly create every suggested schema if equivalent structures already exist.
+
+Database migration policy
+
+- Use sequential, version-controlled migrations.
+- Never edit an already-applied migration without a documented migration strategy.
+- Never silently drop existing columns or tables.
+- Use reversible migrations where feasible.
+- Back up before risky schema changes.
+- Test migrations against a clean database and an existing database.
+- Validate foreign keys and constraints.
+- Verify that existing data remains intact.
+
+---
+
+11. USER INTERFACE AND EXPERIENCE
+
+Build a professional institutional user interface.
+
+The application must support:
+
+- Arabic as the primary language.
+- English as an additional language.
+- Full RTL and LTR support.
+- Responsive desktop, tablet, and mobile interfaces.
+- Consistent design system.
+- Accessible forms.
+- Professional data tables.
+- Advanced filters.
+- Search.
+- Pagination.
+- Export.
+- Notifications.
+- Dashboards.
+- Workflow status indicators.
+- Document previews.
+- Activity history.
+- Confirmation dialogs for sensitive actions.
+
+Create interfaces appropriate to the different institutional roles.
+
+Examples:
+
+- System Administration.
+- Executive Management.
+- Regulatory Affairs.
+- Inspection Department.
+- Laboratory Department.
+- Import and Export Department.
+- Inventory and Warehouse Department.
+- Transport Department.
+- Finance and Administration, where applicable.
+- IT and Technical Support.
+
+Do not grant permissions merely because a page exists in a user's navigation.
+
+Every API request must independently enforce authorization.
+
+Do not build decorative controls or buttons without real backend functionality.
+
+---
+
+12. API AND INTEGRATION ARCHITECTURE
+
+Build secure versioned APIs.
+
+Use a consistent response format.
+
+Provide:
+
+- Authentication middleware.
+- Authorization guards.
+- Request validation.
+- Resource resolvers.
+- Rate limiting.
+- Idempotency support.
+- Error handling.
+- Audit correlation IDs.
+- OpenAPI documentation.
+- Integration adapters.
+- Webhooks where required.
+
+External integrations must be isolated behind adapters.
+
+Never expose internal database credentials or provider secrets to frontend applications.
+
+---
+
+13. AUDIT, LOGGING AND TRACEABILITY
+
+Every sensitive operation must be traceable.
+
+Record:
+
+- Actor identity.
+- Action.
+- Resource type.
+- Resource identifier.
+- Timestamp.
+- Request ID.
+- Result.
+- Relevant scope.
+- Previous and new values when appropriate.
+- Rejection reason.
+- Approval references.
+
+Maintain separate security and operational audit events where appropriate.
+
+Protect audit records from unauthorized modification or deletion.
+
+Never log passwords, access tokens, or other secrets.
+
+Ensure failed authorization attempts are recorded even when the business transaction is rolled back.
+
+---
+
+14. SECURITY AND QUALITY ASSURANCE
+
+Apply OWASP-relevant security controls.
+
+Test at least:
+
+- SQL injection.
+- Broken access control.
+- IDOR.
+- Privilege escalation.
+- CSRF where applicable.
+- XSS.
+- Session security.
+- API abuse.
+- Unauthorized direct database operations.
+- File upload attacks.
+- Data leakage.
+- Cross-facility access.
+- Cross-department access.
+- Unauthorized workflow transitions.
+- Separation-of-Duties violations.
+- Duplicate financial or inventory operations.
+
+Create automated unit, integration, database, API, and end-to-end tests.
+
+For authorization, explicitly test:
+
+1. Authorized employee operating within their assigned facility.
+2. Authorized employee attempting to operate outside their facility.
+3. Employee attempting to access another department's records.
+4. Employee attempting to approve their own decision.
+5. Employee with a revoked role attempting an operation.
+6. Employee with an inactive account attempting an operation.
+7. Direct database function invocation by the restricted application role.
+8. Transaction rollback after failed authorization.
+9. Concurrent inventory reservations.
+10. Audit integrity after successful and rejected operations.
+
+Do not mark tests as successful unless they were actually executed.
+
+---
+
+15. OFFLINE-FIRST FIELD OPERATIONS
+
+Evaluate offline-first functionality for field inspection teams and other operational staff.
+
+If required, implement:
+
+- PWA support.
+- Service Workers.
+- IndexedDB.
+- Offline inspection forms.
+- Local draft storage.
+- Synchronization queue.
+- Idempotent synchronization.
+- Conflict detection.
+- Conflict resolution.
+- Synchronization history.
+- Secure local data handling.
+
+The server remains authoritative for permissions and final business decisions.
+
+Never allow an offline client to bypass current server-side authorization during synchronization.
+
+---
+
+16. DEVOPS, MONITORING AND BACKUPS
+
+Prepare the project for:
+
+- Local development.
+- Testing.
+- Staging.
+- Production.
+
+Implement:
+
+- Docker-based development environment.
+- Database backup.
+- Database restoration.
+- Structured logging.
+- Health checks.
+- Error monitoring.
+- Performance monitoring.
+- Dependency scanning.
+- Environment configuration.
+- Deployment documentation.
+
+Do not deploy to production without explicit approval.
+
+Do not expose local development services publicly.
+
+---
+
+17. DEVELOPMENT EXECUTION PLAN
+
+You MUST work in controlled phases.
+
+Do not attempt to generate the entire application in one uncontrolled operation.
+
+PHASE 0 — Repository and Environment Discovery
+
+- Inspect all available files.
+- Read the Professional Software Development Standard V2.0 completely.
+- Inspect all SBDMA SQL files and packages.
+- Identify duplicate files and conflicting versions.
+- Inspect the current Git status.
+- Identify existing implementations and missing components.
+- Prepare the local PostgreSQL environment.
+- Validate Docker and database connectivity.
+- Create a project inventory report.
+
+Deliverables:
+
+- PROJECT_INVENTORY.md
+- CURRENT_IMPLEMENTATION_STATUS.md
+- ARCHITECTURE_DECISIONS.md
+- ENVIRONMENT_SETUP.md
+- INITIAL_RISK_REGISTER.md
+
+Do not make destructive changes during this phase.
+
+PHASE 1 — Architecture and Requirements Validation
+
+- Finalize module boundaries.
+- Review the database schema.
+- Review API contracts.
+- Review permission catalogs.
+- Review transaction engine design.
+- Review workflow definitions.
+- Identify missing requirements.
+- Identify unresolved regulatory and institutional decisions.
+- Create an implementation roadmap.
+
+Deliverables:
+
+- SYSTEM_ARCHITECTURE.md
+- MODULE_CATALOG.md
+- DATABASE_ARCHITECTURE.md
+- SECURITY_ARCHITECTURE.md
+- WORKFLOW_ARCHITECTURE.md
+- IMPLEMENTATION_ROADMAP.md
+
+PHASE 2 — Database and Local Infrastructure
+
+- Build PostgreSQL environment.
+- Implement database migrations.
+- Implement database roles and privileges.
+- Implement reference data.
+- Implement seed data for testing.
+- Verify constraints and relationships.
+- Test backup and restoration.
+
+Do not use fabricated operational records as real institutional data.
+
+PHASE 3 — Identity and Authorization
+
+- Implement identity adapter interfaces.
+- Implement local account linking.
+- Implement role and permission services.
+- Implement resource authorization.
+- Implement organizational scope resolution.
+- Implement Separation of Duties.
+- Implement audit events.
+- Implement security integration tests.
+
+The actual identity provider connector remains dependent on discovery of the institution's provider.
+
+PHASE 4 — Core Business Engines
+
+Implement and test:
+
+- Inventory Transaction Engine.
+- Holds and Quarantine Engine.
+- Transport Transaction Engine.
+- Laboratory Workflow Engine.
+- Inspection Workflow Engine.
+- Central Workflow Engine.
+- Regulatory Decision Engine.
+
+PHASE 5 — Institutional Modules
+
+Implement the functional modules and their API integrations.
+
+Ensure modules use shared services and do not duplicate business logic.
+
+PHASE 6 — SIAMED Integration
+
+Implement the migration and integration architecture.
+
+Perform real imports only when actual SIAMED data and authorized access are provided.
+
+Produce reconciliation and data quality reports.
+
+PHASE 7 — Frontend and Control Panels
+
+Build the interfaces after the underlying services and contracts are stable.
+
+Connect all interfaces to real backend APIs.
+
+Implement role-specific navigation and workflows.
+
+PHASE 8 — Reporting and Notifications
+
+Implement actual operational reports, dashboards, and notification services.
+
+PHASE 9 — Security Hardening and Quality Assurance
+
+Execute the complete applicable test suite.
+
+Fix critical and high-severity findings.
+
+Document remaining risks.
+
+PHASE 10 — Documentation and Deployment Readiness
+
+Prepare:
+
+- Installation guide.
+- Configuration guide.
+- Database documentation.
+- API documentation.
+- User and administrator manuals.
+- Backup and restore guide.
+- Deployment guide.
+- Security report.
+- Test report.
+- Release notes.
+- Final project status report.
+
+---
+
+18. STRICT AI AGENT GOVERNANCE
+
+You must follow the AI Agent Governance requirements in Standard V2.0.
+
+In particular:
+
+- Inspect before modifying.
+- Plan before implementing.
+- Respect file ownership and task scope.
+- Preserve user modifications.
+- Never delete existing project files without approval.
+- Never overwrite existing databases.
+- Never disable security controls to bypass errors.
+- Never fabricate test results.
+- Never claim that code is complete when it is not.
+- Never invent external system capabilities.
+- Document important technical decisions.
+- Maintain a reliable project knowledge base inside the repository.
+- Use Git commits for logically separated changes when appropriate.
+- Require explicit approval for destructive or production-impacting operations.
+
+If you discover an architectural conflict, explain it and recommend a solution before making a significant change.
+
+For ordinary non-destructive technical decisions, use professional judgment and document your reasoning instead of interrupting development unnecessarily.
+
+---
+
+19. QUALITY GATES — MANDATORY
+
+Every implementation phase must pass appropriate quality gates.
+
+At minimum:
+
+- Build verification.
+- Type checking.
+- Linting.
+- Unit tests.
+- Integration tests.
+- Database tests.
+- API tests.
+- Security tests.
+- Regression tests.
+- Documentation updates.
+
+For database changes:
+
+- Test migrations.
+- Validate constraints.
+- Verify privileges.
+- Test rollback.
+- Verify data integrity.
+
+For UI changes:
+
+- Verify RTL and LTR.
+- Verify responsive layouts.
+- Verify all controls.
+- Verify loading, empty, success, and failure states.
+
+For security-sensitive changes:
+
+- Test authorized access.
+- Test unauthorized access.
+- Test scope violations.
+- Test direct API and database access.
+- Test audit records.
+- Test rollback behavior.
+
+Never bypass a failed quality gate silently.
+
+Classify every gate as:
+
+- PASSED
+- FAILED
+- NOT RUN
+- BLOCKED
+
+Explain why any gate was not completed.
+
+---
+
+20. REGULATORY AND LEGAL GOVERNANCE
+
+This system operates in a regulated pharmaceutical environment.
+
+Do not invent Yemeni laws, regulations, approval requirements, legal limits, inspection criteria, or pharmaceutical regulatory policies.
+
+Use verified official institutional or legal sources when available.
+
+For every implemented regulatory rule, record:
+
+- Rule identifier.
+- Description.
+- Legal or regulatory source.
+- Source date or version.
+- Responsible department.
+- Approval status.
+- Effective date.
+- Expiration or review date where applicable.
+
+If a rule has not been verified or formally approved, mark it as:
+
+DRAFT — PENDING INSTITUTIONAL APPROVAL
+
+Build configurable regulatory rule engines where appropriate.
+
+Do not encode unverified regulatory assumptions as permanent business logic.
+
+---
+
+21. DEFINITION OF DONE
+
+A module is NOT complete merely because its pages or database tables exist.
+
+A module can be marked COMPLETE only when:
+
+1. Its requirements are documented.
+2. Its data model is implemented.
+3. Its migrations execute successfully.
+4. Its business services are implemented.
+5. Its API contracts are implemented.
+6. Its authorization is enforced.
+7. Its transaction integrity is tested.
+8. Its audit behavior is verified.
+9. Its required user interfaces are functional.
+10. Its automated tests pass.
+11. Its documentation is updated.
+12. Its integration with dependent modules is verified.
+
+A module with missing external dependencies may be marked IMPLEMENTED — EXTERNAL INTEGRATION PENDING, but never COMPLETE.
+
+The entire system may be declared production-ready only after the required institutional integrations, security validation, operational testing, and deployment prerequisites are verified.
+
+---
+
+22. REQUIRED PROJECT REPORTS
+
+Maintain these files throughout development:
+
+- README.md
+- CHANGELOG.md
+- PROJECT_INVENTORY.md
+- CURRENT_IMPLEMENTATION_STATUS.md
+- ARCHITECTURE_DECISIONS.md
+- IMPLEMENTATION_ROADMAP.md
+- RISK_REGISTER.md
+- DATABASE_MIGRATION_STATUS.md
+- SECURITY_STATUS.md
+- TEST_EXECUTION_REPORT.md
+- QUALITY_GATE_REPORT.md
+- EXTERNAL_DEPENDENCIES.md
+- PHASE_EXIT_REPORT.md
+
+At the end of each phase, provide a detailed report containing:
+
+- Work completed.
+- Files created.
+- Files modified.
+- Database changes.
+- APIs implemented.
+- Tests actually executed.
+- Actual test results.
+- Known defects.
+- Unresolved dependencies.
+- Security risks.
+- Remaining tasks.
+- Next recommended phase.
+
+---
+
+23. IMMEDIATE FIRST INSTRUCTION
+
+START WITH PHASE 0.
+
+Do not start generating random code or creating a new database schema from scratch.
+
+First:
+
+1. Inspect the actual workspace.
+2. Read Professional_Software_Development_Standard_V2.0.txt.
+3. Locate and inspect all available SBDMA project artifacts.
+4. Inspect existing database migrations and SQL files.
+5. Identify what has already been implemented.
+6. Identify duplicate or conflicting versions.
+7. Inspect Docker availability and the local development environment.
+8. Determine the safest way to initialize PostgreSQL locally.
+9. Prepare a complete inventory and technical assessment.
+10. Present the initial findings and implementation plan.
+
+After the discovery phase, continue with the implementation roadmap in controlled stages.
+
+Do not ask the user questions whose answers can be determined by inspecting the repository, files, configuration, or development environment.
+
+Ask for human input only when a missing decision materially affects security, legal compliance, institutional policy, data integrity, or an irreversible operation.
+
+---
+
+FINAL DIRECTIVE
+
+Build SBDMA as a complete institutional-grade regulatory information system.
+
+Prioritize:
+
+1. Correctness.
+2. Security.
+3. Data integrity.
+4. Regulatory traceability.
+5. Authorization enforcement.
+6. Operational reliability.
+7. Maintainability.
+8. Scalability.
+9. Usability.
+10. Documentation.
+
+Do not optimize for the appearance of progress.
+
+Optimize for verified, measurable, and maintainable engineering results.
+
+Your mission is to deliver a real, integrated, secure, tested, and professionally documented SBDMA enterprise system — not a prototype, not a visual demonstration, and not a collection of disconnected modules.

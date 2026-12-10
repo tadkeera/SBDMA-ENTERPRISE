@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sbdma-authz-test-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sbdma_authz_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      TZ: Asia/Aden
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - sbdma_authz_test_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sbdma_authz_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    security_opt:
+      - no-new-privileges:true
+    # Isolated local TEST environment only. Never expose this port publicly.
+
+volumes:
+  sbdma_authz_test_data:

@@ -1,0 +1,7 @@
+أضف إلى src/app.module.ts:
+
+import { AuthorizationModule } from './common/authz/authorization.module';
+
+ثم أضف AuthorizationModule إلى مصفوفة imports.
+
+ملاحظة: لا تزل PermissionGuard القديم قبل نقل جميع نقاط النهاية إلى RequirePermission + AuthorizationGuard.
