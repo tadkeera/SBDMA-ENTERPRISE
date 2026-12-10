@@ -1,0 +1,5 @@
+psql:D:/SBDMA/_local/phase2_logs/reg04_kill.sql:5: FATAL:  terminating connection due to administrator command
+psql:D:/SBDMA/_local/phase2_logs/reg04_kill.sql:5: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+psql:D:/SBDMA/_local/phase2_logs/reg04_kill.sql:5: error: connection to server was lost

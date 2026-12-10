@@ -1,0 +1,29 @@
+SBDMA Phase 2 - Backend build verification (isolated copy)
+Date: 2026-12-10
+Node: v22.24.0
+npm: 10.9.9 (C:\Program Files\nodejs\npm.cmd)
+Isolated workspace: D:\SBDMA\_local\build_check_phase2\backend
+Dependency tree: reused from the Phase 1 isolated build check (node_modules present, package-lock.json)
+Canonical sources copied from:
+  D:\SBDMA\SBDMA-Enterprise\04_Backend_API\SBDMA_Backend_Services_v1.0
+  D:\SBDMA\SBDMA-Enterprise\04_Backend_API\SBDMA_Authorization_Integration_Backend_v1.0
+The canonical tree itself was not polluted with node_modules or dist.
+
+Command sequence per package:
+  (copy canonical src, package.json, tsconfig.json, nest-cli.json into isolated workspace)
+  npm.cmd run build
+
+Results:
+SBDMA_Backend_Services_v1.0 | npm run build | exit=0 | dist files=58
+SBDMA_Authorization_Integration_Backend_v1.0 | npm run build | exit=0 | dist files=79
+
+Logs:
+  raw/phase2_build_SBDMA_Backend_Services_v1.0.log
+  raw/phase2_build_SBDMA_Authorization_Integration_Backend_v1.0.log
+
+Applied canonical fixes verified by the builds:
+1. Dependency corrected to @openapitools/openapi-generator-cli@^2.15.0 (installed 2.44.1 in the isolated tree).
+2. DatabaseService query signature constrained to QueryResultRow with the type import.
+3. DatabaseService session context also sets app.facility_id (canonical source differs from the older Phase 1 isolated copy and compiles successfully).
+
+Lint: NOT RUN. eslint is not declared in package.json and no ESLint configuration exists; this remains a Phase 3 item (unchanged from Phase 1).

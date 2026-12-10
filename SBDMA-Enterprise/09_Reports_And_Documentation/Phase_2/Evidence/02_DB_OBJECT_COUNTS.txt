@@ -1,0 +1,18 @@
+SBDMA Phase 2 - Database object counts
+
+[sbdma_test] after 6 modules + Phase 2 test fixtures
+(counts exclude the disposable phase2 test schema)
+
+tables|81
+foreign_keys|165
+indexes|172
+triggers|144
+functions|69
+
+[sbdma_schema_ref] clean v2.1 schema (reference)
+
+tables|70
+foreign_keys|133
+indexes|144
+triggers|135
+functions|41

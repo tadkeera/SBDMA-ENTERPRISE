@@ -1,0 +1,21 @@
+apply_lab_disposition(p_result_id uuid, p_hold_id uuid, p_release_quantity numeric, p_reason text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+approve_lab_result(p_result_id uuid, p_decision text, p_note text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+authorize_inspection_action(p_inspection_id uuid, p_permission_code text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+begin_idempotent(p_operation_code text, p_idempotency_key text, p_request jsonb) | SECURITY DEFINER=false | config=-
+complete_idempotent(p_operation_code text, p_idempotency_key text, p_entity_id uuid) | SECURITY DEFINER=false | config=-
+current_actor() | SECURITY DEFINER=false | config=-
+decide_approval(p_approval_id uuid, p_decision text, p_note text, p_permission_code text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+destroy_stock(p_recall_case_id uuid, p_lot_id uuid, p_location_id uuid, p_quantity numeric, p_approval_id uuid, p_evidence_document_id uuid, p_reason text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+dispatch_permit_line(p_permit_line_id uuid, p_quantity numeric, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+idempotency_request_hash(p_payload jsonb) | SECURITY DEFINER=false | config=-
+open_transfer_manifest(p_permit_id uuid, p_manifest_no text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+place_hold(p_lot_id uuid, p_location_id uuid, p_quantity numeric, p_hold_no text, p_reason text, p_source_schema text, p_source_table text, p_source_id uuid, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+post_inventory(p_lot_id uuid, p_location_id uuid, p_movement_type text, p_on_hand_delta numeric, p_held_delta numeric, p_reserved_delta numeric, p_reason text, p_reference_schema text, p_reference_table text, p_reference_id uuid, p_idempotency_key text) | SECURITY DEFINER=false | config=-
+receive_permit_line(p_permit_line_id uuid, p_destination_location_id uuid, p_quantity numeric, p_receipt_id uuid, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+receive_stock(p_lot_id uuid, p_location_id uuid, p_quantity numeric, p_reference_id uuid, p_reason text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+reject_mutation() | SECURITY DEFINER=false | config=-
+release_hold(p_hold_id uuid, p_quantity numeric, p_reason text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+require_permission(p_permission_code text) | SECURITY DEFINER=false | config=-
+require_permission(p_permission_code text, p_organization_id uuid, p_organizational_unit_id uuid, p_facility_id uuid, p_entity_schema text, p_entity_table text, p_entity_id uuid) | SECURITY DEFINER=false | config=-
+reserve_stock(p_lot_id uuid, p_location_id uuid, p_quantity numeric, p_permit_line_id uuid, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog
+unreserve_stock(p_permit_line_id uuid, p_quantity numeric, p_reason text, p_idempotency_key text) | SECURITY DEFINER=true | config=search_path=pg_catalog

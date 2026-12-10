@@ -1,0 +1,12 @@
+columns_count|637
+columns_md5|0fb6490ec6e07c0717b3ee81c511fa1f
+constraints_count|327
+constraints_md5|6a4a31c65498beacd831bd3673e6104b
+functions_count|41
+functions_md5|d14ccd613cdb9bfaa6aba1b5c561081c
+indexes_count|144
+indexes_md5|b34a2e9dcf51e71b22169bc31d2ac35c
+tables_count|70
+tables_md5|2a04e7a26a3415bfa733bbfc90f91f82
+triggers_count|135
+triggers_md5|9186befe8d8fcdf15a0665bca007b0a7

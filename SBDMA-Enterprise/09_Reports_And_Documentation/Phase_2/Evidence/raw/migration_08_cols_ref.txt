@@ -1,0 +1,637 @@
+audit.events|action|text|NO|
+audit.events|actor_user_id|uuid|YES|
+audit.events|after_data|jsonb|YES|
+audit.events|before_data|jsonb|YES|
+audit.events|entity_id|uuid|YES|
+audit.events|entity_schema|text|YES|
+audit.events|entity_table|text|YES|
+audit.events|id|bigint|NO|nextval('audit.events_id_seq'::regclass)
+audit.events|ip_address|inet|YES|
+audit.events|metadata|jsonb|NO|'{}'::jsonb
+audit.events|occurred_at|timestamp with time zone|NO|clock_timestamp()
+audit.events|request_id|text|YES|
+complaints.cases|channel|text|YES|
+complaints.cases|complainant_contact|text|YES|
+complaints.cases|complainant_name|text|YES|
+complaints.cases|complaint_no|text|NO|
+complaints.cases|description|text|NO|
+complaints.cases|id|uuid|NO|gen_random_uuid()
+complaints.cases|priority|text|NO|'NORMAL'::text
+complaints.cases|received_at|timestamp with time zone|NO|now()
+complaints.cases|related_importer_id|uuid|YES|
+complaints.cases|related_product_id|uuid|YES|
+complaints.cases|status|text|NO|'RECEIVED'::text
+complaints.cases|subject|text|NO|
+core.app_users|created_at|timestamp with time zone|NO|now()
+core.app_users|display_name|text|NO|
+core.app_users|external_identity_id|text|YES|
+core.app_users|id|uuid|NO|gen_random_uuid()
+core.app_users|is_active|boolean|NO|true
+core.app_users|last_login_at|timestamp with time zone|YES|
+core.app_users|staff_id|uuid|YES|
+core.app_users|updated_at|timestamp with time zone|NO|now()
+core.app_users|username|text|NO|
+core.facilities|address|text|YES|
+core.facilities|created_at|timestamp with time zone|NO|now()
+core.facilities|facility_code|text|NO|
+core.facilities|facility_type|text|NO|
+core.facilities|governorate_code|text|YES|
+core.facilities|id|uuid|NO|gen_random_uuid()
+core.facilities|is_active|boolean|NO|true
+core.facilities|name_ar|text|NO|
+core.facilities|name_en|text|YES|
+core.facilities|organization_id|uuid|YES|
+core.facilities|updated_at|timestamp with time zone|NO|now()
+core.organizations|created_at|timestamp with time zone|NO|now()
+core.organizations|id|uuid|NO|gen_random_uuid()
+core.organizations|is_active|boolean|NO|true
+core.organizations|name_ar|text|NO|
+core.organizations|name_en|text|YES|
+core.organizations|organization_code|text|NO|
+core.organizations|organization_type|text|NO|
+core.organizations|updated_at|timestamp with time zone|NO|now()
+core.permissions|description|text|NO|
+core.permissions|id|uuid|NO|gen_random_uuid()
+core.permissions|permission_code|text|NO|
+core.role_permissions|permission_id|uuid|NO|
+core.role_permissions|role_id|uuid|NO|
+core.roles|id|uuid|NO|gen_random_uuid()
+core.roles|is_system_role|boolean|NO|false
+core.roles|role_code|text|NO|
+core.roles|role_name_ar|text|NO|
+core.roles|role_name_en|text|YES|
+core.staff|created_at|timestamp with time zone|NO|now()
+core.staff|department|text|YES|
+core.staff|employee_no|text|YES|
+core.staff|full_name_ar|text|NO|
+core.staff|full_name_en|text|YES|
+core.staff|id|uuid|NO|gen_random_uuid()
+core.staff|is_active|boolean|NO|true
+core.staff|job_title|text|YES|
+core.staff|phone|text|YES|
+core.staff|updated_at|timestamp with time zone|NO|now()
+core.user_roles|facility_id|uuid|YES|
+core.user_roles|granted_at|timestamp with time zone|NO|now()
+core.user_roles|granted_by|uuid|YES|
+core.user_roles|id|uuid|NO|gen_random_uuid()
+core.user_roles|revoked_at|timestamp with time zone|YES|
+core.user_roles|role_id|uuid|NO|
+core.user_roles|user_id|uuid|NO|
+documents.certificates|certificate_no|text|YES|
+documents.certificates|certificate_type|text|NO|
+documents.certificates|created_at|timestamp with time zone|NO|now()
+documents.certificates|document_id|uuid|YES|
+documents.certificates|expiry_date|date|YES|
+documents.certificates|id|uuid|NO|gen_random_uuid()
+documents.certificates|importer_id|uuid|YES|
+documents.certificates|issue_date|date|YES|
+documents.certificates|issuer|text|YES|
+documents.certificates|manufacturer_id|uuid|YES|
+documents.certificates|status|text|NO|'UNVERIFIED'::text
+documents.document_links|created_at|timestamp with time zone|NO|now()
+documents.document_links|document_id|uuid|NO|
+documents.document_links|entity_id|uuid|NO|
+documents.document_links|entity_schema|text|NO|
+documents.document_links|entity_table|text|NO|
+documents.document_links|id|bigint|NO|nextval('documents.document_links_id_seq'::regclass)
+documents.document_links|relationship_type|text|NO|'ATTACHMENT'::text
+documents.document_types|document_type_code|text|NO|
+documents.document_types|name_ar|text|NO|
+documents.document_types|name_en|text|YES|
+documents.document_versions|document_id|uuid|NO|
+documents.document_versions|file_size_bytes|bigint|YES|
+documents.document_versions|id|uuid|NO|gen_random_uuid()
+documents.document_versions|mime_type|text|YES|
+documents.document_versions|original_filename|text|NO|
+documents.document_versions|sha256|text|YES|
+documents.document_versions|storage_key|text|NO|
+documents.document_versions|uploaded_at|timestamp with time zone|NO|now()
+documents.document_versions|uploaded_by|uuid|YES|
+documents.document_versions|version_no|integer|NO|
+documents.documents|confidentiality|text|NO|'INTERNAL'::text
+documents.documents|created_at|timestamp with time zone|NO|now()
+documents.documents|created_by|uuid|YES|
+documents.documents|document_no|text|YES|
+documents.documents|document_type_code|text|YES|
+documents.documents|expiry_date|date|YES|
+documents.documents|id|uuid|NO|gen_random_uuid()
+documents.documents|issue_date|date|YES|
+documents.documents|issuer|text|YES|
+documents.documents|title|text|NO|
+inspection.corrective_actions|action_description|text|NO|
+inspection.corrective_actions|completed_at|timestamp with time zone|YES|
+inspection.corrective_actions|due_date|date|YES|
+inspection.corrective_actions|id|uuid|NO|gen_random_uuid()
+inspection.corrective_actions|responsible_party|text|YES|
+inspection.corrective_actions|status|text|NO|'PENDING'::text
+inspection.corrective_actions|verified_by|uuid|YES|
+inspection.corrective_actions|violation_id|uuid|NO|
+inspection.findings|description|text|NO|
+inspection.findings|evidence_document_id|uuid|YES|
+inspection.findings|finding_code|text|YES|
+inspection.findings|finding_type|text|NO|
+inspection.findings|id|uuid|NO|gen_random_uuid()
+inspection.findings|inspection_id|uuid|NO|
+inspection.findings|legal_reference|text|YES|
+inspection.findings|recorded_at|timestamp with time zone|NO|now()
+inspection.findings|recorded_by|uuid|YES|
+inspection.findings|severity|text|YES|
+inspection.inspection_team|inspection_id|uuid|NO|
+inspection.inspection_team|staff_id|uuid|NO|
+inspection.inspection_team|team_role|text|YES|
+inspection.inspections|completed_at|timestamp with time zone|YES|
+inspection.inspections|facility_id|uuid|YES|
+inspection.inspections|findings|jsonb|NO|'[]'::jsonb
+inspection.inspections|id|uuid|NO|gen_random_uuid()
+inspection.inspections|importer_id|uuid|YES|
+inspection.inspections|inspection_no|text|NO|
+inspection.inspections|inspection_type|text|NO|
+inspection.inspections|lead_inspector_id|uuid|YES|
+inspection.inspections|planned_at|timestamp with time zone|YES|
+inspection.inspections|report_document_id|uuid|YES|
+inspection.inspections|started_at|timestamp with time zone|YES|
+inspection.inspections|status|text|NO|'PLANNED'::text
+inspection.violations|created_at|timestamp with time zone|NO|now()
+inspection.violations|description|text|NO|
+inspection.violations|id|uuid|NO|gen_random_uuid()
+inspection.violations|inspection_id|uuid|YES|
+inspection.violations|legal_reference|text|YES|
+inspection.violations|severity|text|NO|
+inspection.violations|status|text|NO|'OPEN'::text
+inspection.violations|violation_code|text|YES|
+integration.code_mappings|created_at|timestamp with time zone|NO|now()
+integration.code_mappings|domain|text|NO|
+integration.code_mappings|id|uuid|NO|gen_random_uuid()
+integration.code_mappings|is_active|boolean|NO|true
+integration.code_mappings|notes|text|YES|
+integration.code_mappings|source_code|text|NO|
+integration.code_mappings|source_value|text|NO|
+integration.code_mappings|target_value|text|NO|
+integration.import_batches|batch_ref|text|NO|
+integration.import_batches|committed_at|timestamp with time zone|YES|
+integration.import_batches|entity_type|text|NO|
+integration.import_batches|error_rows|integer|NO|0
+integration.import_batches|error_summary|jsonb|NO|'{}'::jsonb
+integration.import_batches|finished_at|timestamp with time zone|YES|
+integration.import_batches|id|uuid|NO|gen_random_uuid()
+integration.import_batches|inserted_rows|integer|NO|0
+integration.import_batches|skipped_rows|integer|NO|0
+integration.import_batches|source_code|text|NO|
+integration.import_batches|source_encoding|text|YES|
+integration.import_batches|source_file_name|text|YES|
+integration.import_batches|source_sha256|text|YES|
+integration.import_batches|started_at|timestamp with time zone|NO|now()
+integration.import_batches|status|text|NO|'RECEIVED'::text
+integration.import_batches|summary|jsonb|NO|'{}'::jsonb
+integration.import_batches|total_rows|integer|NO|0
+integration.import_batches|updated_rows|integer|NO|0
+integration.import_batches|uploaded_by|uuid|YES|
+integration.import_batches|valid_rows|integer|NO|0
+integration.import_batches|validation_version|text|YES|
+integration.source_systems|integration_mode|text|NO|
+integration.source_systems|is_active|boolean|NO|true
+integration.source_systems|source_code|text|NO|
+integration.source_systems|source_name|text|NO|
+integration.staging_records|batch_id|uuid|NO|
+integration.staging_records|committed_at|timestamp with time zone|YES|
+integration.staging_records|entity_type|text|NO|
+integration.staging_records|id|bigint|NO|nextval('integration.staging_records_id_seq'::regclass)
+integration.staging_records|normalized_payload|jsonb|YES|
+integration.staging_records|planned_action|text|YES|
+integration.staging_records|processed_at|timestamp with time zone|YES|
+integration.staging_records|raw_payload|jsonb|NO|
+integration.staging_records|row_number|integer|NO|
+integration.staging_records|source_key|text|YES|
+integration.staging_records|source_payload_hash|text|YES|
+integration.staging_records|source_record_id|text|YES|
+integration.staging_records|target_entity_id|uuid|YES|
+integration.staging_records|validation_errors|jsonb|NO|'[]'::jsonb
+integration.staging_records|validation_status|text|NO|'PENDING'::text
+integration.sync_runs|cursor_after|text|YES|
+integration.sync_runs|cursor_before|text|YES|
+integration.sync_runs|details|jsonb|NO|'{}'::jsonb
+integration.sync_runs|finished_at|timestamp with time zone|YES|
+integration.sync_runs|id|uuid|NO|gen_random_uuid()
+integration.sync_runs|records_created|integer|NO|0
+integration.sync_runs|records_failed|integer|NO|0
+integration.sync_runs|records_read|integer|NO|0
+integration.sync_runs|records_updated|integer|NO|0
+integration.sync_runs|source_code|text|NO|
+integration.sync_runs|started_at|timestamp with time zone|NO|now()
+integration.sync_runs|status|text|NO|
+laboratory.test_orders|completed_at|timestamp with time zone|YES|
+laboratory.test_orders|id|uuid|NO|gen_random_uuid()
+laboratory.test_orders|laboratory_facility_id|uuid|YES|
+laboratory.test_orders|order_no|text|NO|
+laboratory.test_orders|received_at|timestamp with time zone|YES|
+laboratory.test_orders|sample_case_id|uuid|NO|
+laboratory.test_orders|status|text|NO|'RECEIVED'::text
+laboratory.test_results|analyst_id|uuid|YES|
+laboratory.test_results|approved_at|timestamp with time zone|YES|
+laboratory.test_results|approved_by|uuid|YES|
+laboratory.test_results|created_at|timestamp with time zone|NO|now()
+laboratory.test_results|id|uuid|NO|gen_random_uuid()
+laboratory.test_results|is_locked|boolean|NO|false
+laboratory.test_results|outcome|text|YES|
+laboratory.test_results|result_unit|text|YES|
+laboratory.test_results|result_value|text|YES|
+laboratory.test_results|result_version|integer|NO|1
+laboratory.test_results|reviewed_by|uuid|YES|
+laboratory.test_results|specification|text|YES|
+laboratory.test_results|test_id|uuid|NO|
+laboratory.test_results|test_order_id|uuid|NO|
+laboratory.tests|id|uuid|NO|gen_random_uuid()
+laboratory.tests|is_active|boolean|NO|true
+laboratory.tests|method_reference|text|YES|
+laboratory.tests|test_code|text|NO|
+laboratory.tests|test_name_ar|text|NO|
+laboratory.tests|test_name_en|text|YES|
+logistics.inventory_accounts|id|uuid|NO|gen_random_uuid()
+logistics.inventory_accounts|location_id|uuid|NO|
+logistics.inventory_accounts|lot_id|uuid|NO|
+logistics.inventory_accounts|quantity_held|numeric|NO|0
+logistics.inventory_accounts|quantity_on_hand|numeric|NO|0
+logistics.inventory_accounts|quantity_reserved|numeric|NO|0
+logistics.inventory_accounts|updated_at|timestamp with time zone|NO|now()
+logistics.inventory_ledger|idempotency_key|text|YES|
+logistics.inventory_ledger|id|bigint|NO|nextval('logistics.inventory_ledger_id_seq'::regclass)
+logistics.inventory_ledger|location_id|uuid|NO|
+logistics.inventory_ledger|lot_id|uuid|NO|
+logistics.inventory_ledger|movement_type|text|NO|
+logistics.inventory_ledger|occurred_at|timestamp with time zone|NO|now()
+logistics.inventory_ledger|posted_by_service|text|YES|
+logistics.inventory_ledger|quantity_delta|numeric|NO|
+logistics.inventory_ledger|reason|text|NO|
+logistics.inventory_ledger|recorded_by|uuid|YES|
+logistics.inventory_ledger|reference_id|uuid|YES|
+logistics.inventory_ledger|reference_schema|text|YES|
+logistics.inventory_ledger|reference_table|text|YES|
+logistics.inventory_ledger|transaction_id|uuid|NO|
+logistics.locations|facility_id|uuid|YES|
+logistics.locations|governorate_code|text|YES|
+logistics.locations|id|uuid|NO|gen_random_uuid()
+logistics.locations|is_active|boolean|NO|true
+logistics.locations|location_code|text|NO|
+logistics.locations|location_type|text|NO|
+logistics.locations|name_ar|text|NO|
+logistics.lots|expiry_date|date|YES|
+logistics.lots|id|uuid|NO|gen_random_uuid()
+logistics.lots|lot_number|text|NO|
+logistics.lots|manufacture_date|date|YES|
+logistics.lots|manufacturer_id|uuid|YES|
+logistics.lots|presentation_id|uuid|NO|
+logistics.lots|registration_id|uuid|YES|
+logistics.shipment_lines|accepted_quantity|numeric|YES|
+logistics.shipment_lines|created_at|timestamp with time zone|NO|now()
+logistics.shipment_lines|declared_quantity|numeric|NO|
+logistics.shipment_lines|id|uuid|NO|gen_random_uuid()
+logistics.shipment_lines|lot_id|uuid|NO|
+logistics.shipment_lines|shipment_id|uuid|NO|
+logistics.shipment_lines|unit_code|text|YES|
+logistics.shipments|arrival_date|date|YES|
+logistics.shipments|arrival_reference|text|YES|
+logistics.shipments|created_at|timestamp with time zone|NO|now()
+logistics.shipments|created_by|uuid|YES|
+logistics.shipments|id|uuid|NO|gen_random_uuid()
+logistics.shipments|importer_id|uuid|NO|
+logistics.shipments|origin_country_code|character|YES|
+logistics.shipments|port_of_entry|text|YES|
+logistics.shipments|shipment_no|text|NO|
+logistics.shipments|status|text|NO|'REGISTERED'::text
+mdm.importers|aden_warehouse_address|text|YES|
+mdm.importers|created_at|timestamp with time zone|NO|now()
+mdm.importers|email|text|YES|
+mdm.importers|governorate_code|text|YES|
+mdm.importers|has_aden_warehouse|boolean|NO|false
+mdm.importers|id|uuid|NO|gen_random_uuid()
+mdm.importers|last_synced_at|timestamp with time zone|YES|
+mdm.importers|license_expiry_date|date|YES|
+mdm.importers|license_issue_date|date|YES|
+mdm.importers|local_license_no|text|YES|
+mdm.importers|local_operational_status|text|NO|'ACTIVE'::text
+mdm.importers|name_ar|text|NO|
+mdm.importers|name_en|text|YES|
+mdm.importers|owner_name|text|YES|
+mdm.importers|phone|text|YES|
+mdm.importers|regulatory_uid|text|NO|core.make_regulatory_uid('SBDMA-IMP'::text)
+mdm.importers|risk_classification|text|NO|'UNASSESSED'::text
+mdm.importers|siamed_agent_id|text|YES|
+mdm.importers|source_last_modified_at|timestamp with time zone|YES|
+mdm.importers|source_system|text|NO|'SIAMED'::text
+mdm.importers|updated_at|timestamp with time zone|NO|now()
+mdm.manufacturers|address|text|YES|
+mdm.manufacturers|country_code|character|YES|
+mdm.manufacturers|created_at|timestamp with time zone|NO|now()
+mdm.manufacturers|id|uuid|NO|gen_random_uuid()
+mdm.manufacturers|last_synced_at|timestamp with time zone|YES|
+mdm.manufacturers|local_regulatory_status|text|NO|'ACTIVE'::text
+mdm.manufacturers|name_ar|text|YES|
+mdm.manufacturers|name_en|text|NO|
+mdm.manufacturers|regulatory_uid|text|NO|core.make_regulatory_uid('SBDMA-MFG'::text)
+mdm.manufacturers|siamed_mfg_id|text|YES|
+mdm.manufacturers|source_last_modified_at|timestamp with time zone|YES|
+mdm.manufacturers|source_system|text|NO|'SIAMED'::text
+mdm.manufacturers|updated_at|timestamp with time zone|NO|now()
+mdm.product_ingredients|created_at|timestamp with time zone|NO|now()
+mdm.product_ingredients|denominator_unit_code|text|YES|
+mdm.product_ingredients|denominator_value|numeric|YES|
+mdm.product_ingredients|id|uuid|NO|gen_random_uuid()
+mdm.product_ingredients|ingredient_id|uuid|NO|
+mdm.product_ingredients|is_primary|boolean|NO|false
+mdm.product_ingredients|presentation_id|uuid|NO|
+mdm.product_ingredients|strength_unit_code|text|YES|
+mdm.product_ingredients|strength_value|numeric|YES|
+mdm.product_presentations|atc_code|text|YES|
+mdm.product_presentations|created_at|timestamp with time zone|NO|now()
+mdm.product_presentations|dosage_form_code|text|YES|
+mdm.product_presentations|id|uuid|NO|gen_random_uuid()
+mdm.product_presentations|is_cold_chain|boolean|NO|false
+mdm.product_presentations|pack_description|text|YES|
+mdm.product_presentations|pack_quantity|numeric|YES|
+mdm.product_presentations|pack_unit_code|text|YES|
+mdm.product_presentations|prescription_type|text|YES|
+mdm.product_presentations|product_id|uuid|NO|
+mdm.product_presentations|registration_id|uuid|YES|
+mdm.product_presentations|route_code|text|YES|
+mdm.product_presentations|storage_conditions|text|YES|
+mdm.product_presentations|strength_display|text|YES|
+mdm.product_presentations|updated_at|timestamp with time zone|NO|now()
+mdm.product_registrations|created_at|timestamp with time zone|NO|now()
+mdm.product_registrations|expiry_date|date|YES|
+mdm.product_registrations|id|uuid|NO|gen_random_uuid()
+mdm.product_registrations|importer_id|uuid|YES|
+mdm.product_registrations|last_synced_at|timestamp with time zone|YES|
+mdm.product_registrations|local_regulatory_status|text|NO|'UNREVIEWED'::text
+mdm.product_registrations|manufacturer_id|uuid|YES|
+mdm.product_registrations|product_id|uuid|NO|
+mdm.product_registrations|registration_date|date|YES|
+mdm.product_registrations|siamed_reg_no|text|NO|
+mdm.product_registrations|siamed_status|text|YES|
+mdm.product_registrations|source_last_modified_at|timestamp with time zone|YES|
+mdm.product_registrations|source_payload_hash|text|YES|
+mdm.product_registrations|source_record_id|text|YES|
+mdm.product_registrations|source_snapshot|jsonb|NO|'{}'::jsonb
+mdm.product_registrations|source_system|text|NO|'SIAMED'::text
+mdm.product_registrations|updated_at|timestamp with time zone|NO|now()
+mdm.products|created_at|timestamp with time zone|NO|now()
+mdm.products|generic_display_name|text|YES|
+mdm.products|id|uuid|NO|gen_random_uuid()
+mdm.products|last_synced_at|timestamp with time zone|YES|
+mdm.products|mah_name|text|YES|
+mdm.products|regulatory_uid|text|NO|core.make_regulatory_uid('SBDMA-PRD'::text)
+mdm.products|siamed_product_id|text|YES|
+mdm.products|source_last_modified_at|timestamp with time zone|YES|
+mdm.products|source_system|text|NO|'SIAMED'::text
+mdm.products|trade_name|text|NO|
+mdm.products|updated_at|timestamp with time zone|NO|now()
+mdm.registration_history|change_type|text|NO|
+mdm.registration_history|changed_at|timestamp with time zone|NO|now()
+mdm.registration_history|id|bigint|NO|nextval('mdm.registration_history_id_seq'::regclass)
+mdm.registration_history|import_batch_id|uuid|YES|
+mdm.registration_history|new_values|jsonb|YES|
+mdm.registration_history|old_values|jsonb|YES|
+mdm.registration_history|recorded_by|uuid|YES|
+mdm.registration_history|registration_id|uuid|NO|
+mdm.registration_history|source_event_id|text|YES|
+mdm.registration_history|source_system|text|NO|
+recall.case_lots|destroyed_quantity|numeric|NO|0
+recall.case_lots|lot_id|uuid|NO|
+recall.case_lots|recall_case_id|uuid|NO|
+recall.case_lots|recovered_quantity|numeric|NO|0
+recall.case_lots|target_quantity|numeric|YES|
+recall.cases|decision_id|uuid|YES|
+recall.cases|id|uuid|NO|gen_random_uuid()
+recall.cases|initiated_at|timestamp with time zone|NO|now()
+recall.cases|reason|text|NO|
+recall.cases|recall_no|text|NO|
+recall.cases|recall_type|text|NO|
+recall.cases|status|text|NO|'DRAFT'::text
+ref.active_ingredients|atc_code|text|YES|
+ref.active_ingredients|created_at|timestamp with time zone|NO|now()
+ref.active_ingredients|id|uuid|NO|gen_random_uuid()
+ref.active_ingredients|inn_code|text|YES|
+ref.active_ingredients|name_ar|text|YES|
+ref.active_ingredients|name_en|text|NO|
+ref.active_ingredients|updated_at|timestamp with time zone|NO|now()
+ref.countries|country_code|character|NO|
+ref.countries|is_active|boolean|NO|true
+ref.countries|name_ar|text|NO|
+ref.countries|name_en|text|NO|
+ref.countries|siamed_code|text|YES|
+ref.dosage_forms|form_code|text|NO|
+ref.dosage_forms|name_ar|text|NO|
+ref.dosage_forms|name_en|text|NO|
+ref.dosage_forms|siamed_code|text|YES|
+ref.governorates|governorate_code|text|NO|
+ref.governorates|is_active|boolean|NO|true
+ref.governorates|name_ar|text|NO|
+ref.governorates|name_en|text|NO|
+ref.regulatory_statuses|domain|text|NO|
+ref.regulatory_statuses|is_terminal|boolean|NO|false
+ref.regulatory_statuses|name_ar|text|NO|
+ref.regulatory_statuses|name_en|text|YES|
+ref.regulatory_statuses|status_code|text|NO|
+ref.routes|name_ar|text|NO|
+ref.routes|name_en|text|NO|
+ref.routes|route_code|text|NO|
+ref.routes|siamed_code|text|YES|
+ref.units|name_ar|text|NO|
+ref.units|name_en|text|YES|
+ref.units|siamed_code|text|YES|
+ref.units|symbol|text|NO|
+ref.units|unit_code|text|NO|
+regulatory.decisions|approved_at|timestamp with time zone|YES|
+regulatory.decisions|approved_by|uuid|YES|
+regulatory.decisions|created_at|timestamp with time zone|NO|now()
+regulatory.decisions|decision_no|text|NO|
+regulatory.decisions|decision_type|text|NO|
+regulatory.decisions|description|text|YES|
+regulatory.decisions|document_id|uuid|YES|
+regulatory.decisions|effective_from|date|YES|
+regulatory.decisions|effective_to|date|YES|
+regulatory.decisions|id|uuid|NO|gen_random_uuid()
+regulatory.decisions|status|text|NO|'DRAFT'::text
+regulatory.decisions|title|text|NO|
+regulatory.restrictions|created_at|timestamp with time zone|NO|now()
+regulatory.restrictions|created_by|uuid|YES|
+regulatory.restrictions|decision_id|uuid|YES|
+regulatory.restrictions|effective_from|timestamp with time zone|NO|now()
+regulatory.restrictions|effective_to|timestamp with time zone|YES|
+regulatory.restrictions|id|uuid|NO|gen_random_uuid()
+regulatory.restrictions|reason|text|NO|
+regulatory.restrictions|restriction_type|text|NO|
+regulatory.restrictions|status|text|NO|'ACTIVE'::text
+regulatory.restrictions|target_id|uuid|NO|
+regulatory.restrictions|target_schema|text|NO|
+regulatory.restrictions|target_table|text|NO|
+regulatory.rule_definitions|created_at|timestamp with time zone|NO|now()
+regulatory.rule_definitions|description|text|YES|
+regulatory.rule_definitions|domain|text|NO|
+regulatory.rule_definitions|id|uuid|NO|gen_random_uuid()
+regulatory.rule_definitions|is_active|boolean|NO|true
+regulatory.rule_definitions|owner_department|text|YES|
+regulatory.rule_definitions|rule_code|text|NO|
+regulatory.rule_definitions|title_ar|text|NO|
+regulatory.rule_definitions|title_en|text|YES|
+regulatory.rule_evaluation_results|created_at|timestamp with time zone|NO|now()
+regulatory.rule_evaluation_results|evaluation_id|uuid|NO|
+regulatory.rule_evaluation_results|evidence|jsonb|NO|'{}'::jsonb
+regulatory.rule_evaluation_results|explanation|text|YES|
+regulatory.rule_evaluation_results|id|uuid|NO|gen_random_uuid()
+regulatory.rule_evaluation_results|outcome|text|NO|
+regulatory.rule_evaluation_results|reason_code|text|YES|
+regulatory.rule_evaluation_results|rule_version_id|uuid|NO|
+regulatory.rule_evaluations|correlation_id|text|YES|
+regulatory.rule_evaluations|entity_id|uuid|NO|
+regulatory.rule_evaluations|entity_schema|text|NO|
+regulatory.rule_evaluations|entity_table|text|NO|
+regulatory.rule_evaluations|evaluated_at|timestamp with time zone|NO|now()
+regulatory.rule_evaluations|evaluated_by|uuid|YES|
+regulatory.rule_evaluations|evaluation_context|jsonb|NO|'{}'::jsonb
+regulatory.rule_evaluations|id|uuid|NO|gen_random_uuid()
+regulatory.rule_evaluations|overall_outcome|text|NO|
+regulatory.rule_versions|approved_at|timestamp with time zone|YES|
+regulatory.rule_versions|approved_by|uuid|YES|
+regulatory.rule_versions|created_at|timestamp with time zone|NO|now()
+regulatory.rule_versions|decision_authority_role_id|uuid|YES|
+regulatory.rule_versions|effective_from|date|YES|
+regulatory.rule_versions|effective_to|date|YES|
+regulatory.rule_versions|evaluation_mode|text|NO|'MANUAL_REVIEW'::text
+regulatory.rule_versions|failure_action|text|NO|'REVIEW'::text
+regulatory.rule_versions|id|uuid|NO|gen_random_uuid()
+regulatory.rule_versions|legal_article_reference|text|YES|
+regulatory.rule_versions|legal_document_id|uuid|YES|
+regulatory.rule_versions|legal_instrument_date|date|YES|
+regulatory.rule_versions|legal_instrument_no|text|YES|
+regulatory.rule_versions|legal_instrument_title|text|YES|
+regulatory.rule_versions|legal_instrument_type|text|YES|
+regulatory.rule_versions|rule_expression|jsonb|NO|'{}'::jsonb
+regulatory.rule_versions|rule_id|uuid|NO|
+regulatory.rule_versions|rule_status|text|NO|'DRAFT'::text
+regulatory.rule_versions|version_no|integer|NO|
+sampling.custody_events|actor_user_id|uuid|YES|
+sampling.custody_events|condition_description|text|YES|
+sampling.custody_events|document_id|uuid|YES|
+sampling.custody_events|event_at|timestamp with time zone|NO|now()
+sampling.custody_events|event_type|text|NO|
+sampling.custody_events|from_facility_id|uuid|YES|
+sampling.custody_events|id|uuid|NO|gen_random_uuid()
+sampling.custody_events|notes|text|YES|
+sampling.custody_events|sample_case_id|uuid|NO|
+sampling.custody_events|seal_no|text|YES|
+sampling.custody_events|to_facility_id|uuid|YES|
+sampling.sample_cases|id|uuid|NO|gen_random_uuid()
+sampling.sample_cases|lot_id|uuid|NO|
+sampling.sample_cases|notes|text|YES|
+sampling.sample_cases|sample_case_no|text|NO|
+sampling.sample_cases|sample_date|timestamp with time zone|NO|now()
+sampling.sample_cases|sampled_by|uuid|YES|
+sampling.sample_cases|sampled_quantity|numeric|YES|
+sampling.sample_cases|seal_no|text|YES|
+sampling.sample_cases|shipment_id|uuid|YES|
+sampling.sample_cases|status|text|NO|'SAMPLED'::text
+sampling.sample_cases|unit_code|text|YES|
+sampling.sample_transfers|chain_of_custody|jsonb|NO|'[]'::jsonb
+sampling.sample_transfers|condition_on_receipt|text|YES|
+sampling.sample_transfers|from_facility_id|uuid|YES|
+sampling.sample_transfers|handed_over_at|timestamp with time zone|YES|
+sampling.sample_transfers|handed_over_by|uuid|YES|
+sampling.sample_transfers|id|uuid|NO|gen_random_uuid()
+sampling.sample_transfers|received_at|timestamp with time zone|YES|
+sampling.sample_transfers|received_by|uuid|YES|
+sampling.sample_transfers|sample_case_id|uuid|NO|
+sampling.sample_transfers|to_facility_id|uuid|YES|
+transport.permit_lines|dispatched_quantity|numeric|NO|0
+transport.permit_lines|id|uuid|NO|gen_random_uuid()
+transport.permit_lines|lot_id|uuid|NO|
+transport.permit_lines|permit_id|uuid|NO|
+transport.permit_lines|received_quantity|numeric|NO|0
+transport.permit_lines|requested_quantity|numeric|NO|
+transport.permit_lines|reserved_quantity|numeric|NO|0
+transport.permits|approved_at|timestamp with time zone|YES|
+transport.permits|approved_by|uuid|YES|
+transport.permits|destination_location_id|uuid|NO|
+transport.permits|id|uuid|NO|gen_random_uuid()
+transport.permits|importer_id|uuid|NO|
+transport.permits|permit_no|text|NO|
+transport.permits|requested_at|timestamp with time zone|NO|now()
+transport.permits|source_location_id|uuid|NO|
+transport.permits|status|text|NO|'DRAFT'::text
+transport.receipt_lines|condition_status|text|YES|
+transport.receipt_lines|discrepancy_reason|text|YES|
+transport.receipt_lines|id|uuid|NO|gen_random_uuid()
+transport.receipt_lines|permit_line_id|uuid|NO|
+transport.receipt_lines|receipt_id|uuid|NO|
+transport.receipt_lines|received_quantity|numeric|NO|
+transport.receipts|discrepancy_notes|text|YES|
+transport.receipts|document_id|uuid|YES|
+transport.receipts|id|uuid|NO|gen_random_uuid()
+transport.receipts|permit_id|uuid|NO|
+transport.receipts|receipt_no|text|NO|
+transport.receipts|received_at|timestamp with time zone|NO|now()
+transport.receipts|received_by|uuid|YES|
+workflow.approvals|approval_stage|text|NO|
+workflow.approvals|assigned_to|uuid|YES|
+workflow.approvals|created_at|timestamp with time zone|NO|now()
+workflow.approvals|decided_at|timestamp with time zone|YES|
+workflow.approvals|decision_note|text|YES|
+workflow.approvals|decision|text|NO|'PENDING'::text
+workflow.approvals|entity_id|uuid|NO|
+workflow.approvals|entity_schema|text|NO|
+workflow.approvals|entity_table|text|NO|
+workflow.approvals|id|uuid|NO|gen_random_uuid()
+workflow.approvals|requested_by|uuid|YES|
+workflow.definitions|created_at|timestamp with time zone|NO|now()
+workflow.definitions|entity_schema|text|NO|
+workflow.definitions|entity_table|text|NO|
+workflow.definitions|id|uuid|NO|gen_random_uuid()
+workflow.definitions|is_active|boolean|NO|false
+workflow.definitions|name_ar|text|NO|
+workflow.definitions|version_no|integer|NO|1
+workflow.definitions|workflow_code|text|NO|
+workflow.instances|closed_at|timestamp with time zone|YES|
+workflow.instances|current_state_id|uuid|NO|
+workflow.instances|entity_id|uuid|NO|
+workflow.instances|entity_schema|text|NO|
+workflow.instances|entity_table|text|NO|
+workflow.instances|id|uuid|NO|gen_random_uuid()
+workflow.instances|opened_at|timestamp with time zone|NO|now()
+workflow.instances|opened_by|uuid|YES|
+workflow.instances|workflow_definition_id|uuid|NO|
+workflow.state_history|changed_at|timestamp with time zone|NO|clock_timestamp()
+workflow.state_history|changed_by|uuid|YES|
+workflow.state_history|from_state_id|uuid|YES|
+workflow.state_history|id|bigint|NO|nextval('workflow.state_history_id_seq'::regclass)
+workflow.state_history|reason|text|YES|
+workflow.state_history|request_id|text|YES|
+workflow.state_history|rule_evaluation_id|uuid|YES|
+workflow.state_history|to_state_id|uuid|NO|
+workflow.state_history|transition_id|uuid|YES|
+workflow.state_history|workflow_instance_id|uuid|NO|
+workflow.states|id|uuid|NO|gen_random_uuid()
+workflow.states|is_initial|boolean|NO|false
+workflow.states|is_terminal|boolean|NO|false
+workflow.states|state_code|text|NO|
+workflow.states|state_name_ar|text|NO|
+workflow.states|workflow_definition_id|uuid|NO|
+workflow.tasks|assigned_by|uuid|YES|
+workflow.tasks|assigned_to|uuid|YES|
+workflow.tasks|created_at|timestamp with time zone|NO|now()
+workflow.tasks|description|text|YES|
+workflow.tasks|due_at|timestamp with time zone|YES|
+workflow.tasks|entity_id|uuid|YES|
+workflow.tasks|entity_schema|text|YES|
+workflow.tasks|entity_table|text|YES|
+workflow.tasks|id|uuid|NO|gen_random_uuid()
+workflow.tasks|status|text|NO|'OPEN'::text
+workflow.tasks|task_no|text|NO|
+workflow.tasks|title|text|NO|
+workflow.transitions|from_state_id|uuid|NO|
+workflow.transitions|id|uuid|NO|gen_random_uuid()
+workflow.transitions|is_active|boolean|NO|true
+workflow.transitions|required_permission_id|uuid|YES|
+workflow.transitions|required_rule_version_id|uuid|YES|
+workflow.transitions|requires_note|boolean|NO|false
+workflow.transitions|to_state_id|uuid|NO|
+workflow.transitions|transition_code|text|NO|
+workflow.transitions|workflow_definition_id|uuid|NO|

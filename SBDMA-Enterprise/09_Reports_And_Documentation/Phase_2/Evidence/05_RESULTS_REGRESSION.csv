@@ -1,0 +1,4 @@
+test_id,status,details
+REG-01,PASS,Failure after account update before ledger insert: account change and ledger insertion both rolled back
+REG-02,PASS,Failure after stock posting before permit-line update: posting and line update both rolled back
+REG-03,PASS,"Failure after stock-out before recall action insert: stock-out, action history and recall action all rolled back"

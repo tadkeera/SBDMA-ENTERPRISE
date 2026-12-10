@@ -1,0 +1,14 @@
+SBDMA Phase 2 - Results summary
+
+TOTAL|49|PASS|48|FAIL|1
+ENGINE_SQL|29|PASS|29|FAIL|0
+AUTHZ|14|PASS|13|FAIL|1
+REGRESSION|3|PASS|3|FAIL|0
+CONCURRENCY|3|PASS|3|FAIL|0
+
+FAILED / DOCUMENTED FINDINGS
+
+AUTHZ-06 | FAIL | EXPECTED ALLOW per documented descendant scope; actual: PERMISSION_OR_SCOPE_DENIED: inspection.close
+
+Note: AUTHZ-06 is an intentionally documented failing acceptance test that exposes the
+unit-scope defect in security.require_permission; it is not a test harness error.

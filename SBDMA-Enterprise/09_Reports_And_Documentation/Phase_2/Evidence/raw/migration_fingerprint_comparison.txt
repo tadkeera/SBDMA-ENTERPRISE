@@ -1,0 +1,22 @@
+SBDMA Phase 2 - Migration fingerprint comparison (v2.0 -> v2.1)
+Source databases: sbdma_migration_test (migrated), sbdma_schema_ref (clean v2.1)
+Raw fingerprints: migration_03_fp_v2.0.txt, migration_06_fp_post.txt, migration_04_fp_ref_v2.1.txt
+
+metric|v2.0_before|after_migration|v2.1_reference|match
+tables_count|58|70|70|YES
+tables_md5|4030268edc6590d628adf2c2c3764a06|2a04e7a26a3415bfa733bbfc90f91f82|2a04e7a26a3415bfa733bbfc90f91f82|YES
+columns_count|509|637|637|COUNT_YES_CONTENT_NO
+columns_md5|495673a7d5ace2cae6eab403c28abec2|0fb6490ec6e07c0717b3ee81c511fa1f|03f8f9e001ec8aea7f6b9e734b5de219|NO
+constraints_count|255|327|327|COUNT_YES_CONTENT_NO
+constraints_md5|a31aed7668b24695d1558021da956e6e|6a4a31c65498beacd831bd3673e6104b|240cd4eaae711586ec9c9c64175bd182|NO
+indexes_count|108|144|144|YES
+indexes_md5|61a1fa52c76ddb1547e390d802443104|b34a2e9dcf51e71b22169bc31d2ac35c|b34a2e9dcf51e71b22169bc31d2ac35c|YES
+triggers_count|40|135|135|YES
+triggers_md5|62357b64ff2de3a1662e2786fb2c4c7d|9186befe8d8fcdf15a0665bca007b0a7|9186befe8d8fcdf15a0665bca007b0a7|YES
+functions_count|39|41|41|YES
+functions_md5|b70587d79a4acfbda432cc4113326305|d14ccd613cdb9bfaa6aba1b5c561081c|d14ccd613cdb9bfaa6aba1b5c561081c|YES
+
+Exact differences (from migration_07_cols_post.txt vs migration_08_cols_ref.txt and migration_09_cons_post.txt vs migration_10_cons_ref.txt):
+1. core.user_roles.facility_id | migrated: NOT NULL | reference: NULLABLE -> MIG-01 functional defect.
+2. Check constraint name on core.user_roles | migrated: ck_user_roles_revoked | reference: user_roles_check -> cosmetic naming difference, same definition.
+No other differences.

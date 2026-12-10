@@ -1,0 +1,4 @@
+test_id,status,details
+INV-009,PASS,A_exit=0; B_exit=3; reserved=60.000; line_reserved=60.000; reserve_ledger_rows=1; loser_error=ALLOCATED_STOCK_EXCEEDS_ON_HAND=True
+INV-010,PASS,A_exit=0; B_exit=0; tx_A=cc3caee9-a7c7-4ead-a9e4-5d181ed86628; tx_B=cc3caee9-a7c7-4ead-a9e4-5d181ed86628; same_transaction=True; ledger_rows_for_key=1; on_hand_before=5.000; on_hand_after=105.000
+REG-04,PASS,killed_backend=8608; accounts=0; ledger_rows=0; idempotency_rows=0; action_history_delta=0; psql_exit=2

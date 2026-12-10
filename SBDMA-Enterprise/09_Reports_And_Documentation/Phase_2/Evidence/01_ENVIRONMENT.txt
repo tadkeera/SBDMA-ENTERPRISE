@@ -1,0 +1,15 @@
+SBDMA Phase 2 - Execution Environment
+Generated: 2026-12-10 (local time, UTC+03:00)
+Host: DESKTOP-U96HLPS
+OS: Microsoft Windows 10 Home
+PowerShell: 5.1.19041.5129
+Node: v22.24.0 (C:\Program Files\nodejs\node.exe)
+npm: 10.9.9 (C:\Program Files\nodejs\npm.cmd)
+Git: 2.47.1.windows.1
+psql client: psql (PostgreSQL) 17.2
+PostgreSQL server: PostgreSQL 17.2 on x86_64-windows, compiled by msvc-19.42.34435, 64-bit
+Connection: sbdma_test | addr=127.0.0.1/32 | port=55432
+Databases: sbdma_test (main), sbdma_migration_test (migration), sbdma_schema_ref (v2.1 reference)
+Standard SHA-256: 57555A158DA7E6A27315949F2A225DA9D91A182C02390B18EBEC652F8A432132
+Git baseline commit: 8e03a8b
+Port policy: 127.0.0.1:55432 only; port 5432 was never contacted.

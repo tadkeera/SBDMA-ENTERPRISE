@@ -1,5 +1,5 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
-import { Pool, PoolClient } from 'pg';
+import { Pool, PoolClient, QueryResultRow } from 'pg';
 
 export interface ActorContext {
   userId: string;
@@ -20,7 +20,7 @@ export class DatabaseService implements OnModuleDestroy {
     ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
   });
 
-  async query<T = unknown>(sql: string, values: unknown[] = []) {
+  async query<T extends QueryResultRow = QueryResultRow>(sql: string, values: unknown[] = []) {
     return this.pool.query<T>(sql, values);
   }
 

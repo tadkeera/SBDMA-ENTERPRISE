@@ -1,0 +1,20 @@
+=== MIG-01 expected failure on migrated schema (facility_id still NOT NULL) ===
+BEGIN
+ERROR:  null value in column "facility_id" of relation "user_roles" violates not-null constraint
+DETAIL:  Failing row contains (44444444-4444-4444-4444-444444444444, 55555555-5555-5555-5555-555555555555, null, 44444444-4444-4444-4444-444444444444, 2026-12-10 05:51:58.433337+03, bf5f2585-1fe4-4810-94fc-fcda4209ad32, null).
+expected_failure_exit=1
+
+=== Proposed corrective statement proof (transaction rolled back) ===
+BEGIN
+ALTER TABLE
+INSERT 0 1
+       ?column?       
+----------------------
+ global_assignments=1
+(1 row)
+
+ROLLBACK
+corrective_proof_exit=0
+
+=== Data preservation after migration ===
+rows=1 id_not_null=true granted_at_ok=true facility_ok=true revoked_null=true
