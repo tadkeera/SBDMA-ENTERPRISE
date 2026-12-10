@@ -1,0 +1,47 @@
+SBDMA Phase 3 - Infrastructure verification (initial batch)
+Date: 2026-12-10
+Opened under owner decision 5 after Phase 2 corrective fixes (commit a33317e).
+Environment: Node.js v22.24.0 / npm 10.9.9, direct local execution (no Docker),
+PostgreSQL 17.2 at 127.0.0.1:55432 only. Builds ran in the isolated copy
+D:\SBDMA\_local\build_check_phase2\backend; the canonical tree stays free of
+node_modules and dist.
+
+Added by this batch:
+- package-lock.json (lockfileVersion 3, 787 entries) in both backend packages
+- ESLint 8.57.1 + @typescript-eslint 7.18.0 + eslint-config-prettier 9.1.0
+- .eslintrc.js in both packages (recommended rules, prettier-compatible)
+- Jest config in package.json + typecheck script (tsc --noEmit)
+- src/common/auth/permission.guard.spec.ts in both packages (4 tests each)
+- tsconfig exclude for spec/test/dist so builds stay clean
+- DATABASE_URL port corrected 5432 -> 55432 in both .env.example files
+- .github/workflows/phase3-ci.yml (YAML validated locally with js-yaml)
+
+Results (isolated copy):
+Authorization package:
+  npm ci                       exit=0 (785 packages installed)
+  npm run typecheck            exit=0
+  npm run build                exit=0 (79 dist files)
+  npm run lint                 exit=0
+  npm test                     exit=0 (Jest 4/4 PASS)
+  npm run openapi:validate     exit=0 (contract valid)
+Services package (same package.json/lockfile; npm ci verified once above):
+  npm run typecheck            exit=0
+  npm run build                exit=0 (58 dist files)
+  npm run lint                 exit=0
+  npm test                     exit=0 (Jest 4/4 PASS)
+  npm run openapi:validate     exit=0 (contract valid)
+
+Startup smoke (Services build, PORT=3100, DATABASE_URL to 127.0.0.1:55432/sbdma_test):
+  GET /api/v1/health/live      HTTP 200 {"status":"ok"}
+  GET /api/v1/health/ready     HTTP 200 {"status":"ready","database":"reachable"}
+  Database password occurrences in app logs: 0. Test process stopped afterwards.
+
+Supply chain:
+  SBOM CycloneDX 1.5, 785 components; SHA-256 in raw/phase3_supply_chain_summary.txt
+  npm audit: moderate=30, high=0, critical=0, low=0, info=0 (786 deps audited)
+  Docker image digests: not applicable (Docker excluded by owner decision)
+
+Pending:
+  - Remote CI execution on GitHub (workflow committed; local equivalents passed)
+  - Remediation backlog for the 30 moderate audit findings
+  - Phase 3 exit report after owner review of this opening batch

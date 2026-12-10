@@ -1,0 +1,21 @@
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٣٩ ص [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٣٩ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +188ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +198ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIdentityModule dependencies initialized[39m[38;5;3m +11ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWorkflowModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHoldsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTransportModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLaboratoryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInspectionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mComplaintsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRecallModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportingModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIntegrationModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/v1/health}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/live, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/ready, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 4608  - [39m١٠‏/١٢‏/٢٠٢٦، ٧:٠٣:٤٠ ص [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1ms[39m

@@ -1,0 +1,13 @@
+SBDMA Phase 3 - startup smoke (isolated copy, Services build)
+Date: 2026-12-10
+App: node dist/main.js from D:\SBDMA\_local\build_check_phase2\backend
+Database: postgresql at 127.0.0.1:55432/sbdma_test (password from local vault file, never logged)
+Port: 3100
+
+process_exited_early=False
+live_http=200
+live_body={"status":"ok"}
+ready_http=200
+ready_body={"status":"ready","database":"reachable"}
+password_occurrences_in_app_logs=0
+stopped_after_test=True

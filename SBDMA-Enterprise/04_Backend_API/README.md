@@ -31,10 +31,12 @@ the first.
 - Scoped command services are not exposed through controllers.
 - No DTOs, validation schemas, response envelopes, or error filter mapping.
 - No idempotency result-replay service.
-- No Jest configuration or executable tests. `test/acceptance-matrix.md` is a
-  backlog, not a test matrix.
-- `.env.example` points at `localhost:5432/sbdma`. **Do not use it.** The
-  isolated local test database is `127.0.0.1:55432/sbdma_test`.
+- Jest is configured for unit tests under `src/` (initial PermissionGuard
+  suite added in Phase 3). `test/acceptance-matrix.md` is a backlog, not an
+  executable matrix.
+- `.env.example` points at `localhost:55432/sbdma` (port corrected in
+  Phase 3 for the isolated local PostgreSQL instance). The database used
+  for verification is `127.0.0.1:55432/sbdma_test`.
 
 ## Build prerequisites
 

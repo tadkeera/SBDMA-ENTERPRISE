@@ -1,0 +1,26 @@
+SBDMA Phase 3 - supply-chain summary (G-19 basic)
+Date: 2026-12-10
+Node: v22.24.0
+npm: 10.9.9
+
+Lockfiles: package-lock.json present and identical in both backend packages
+  (package.json is byte-identical between the two packages; lockfileVersion 3)
+  eslint 8.57.1, @typescript-eslint/parser 7.18.0, 787 lock entries
+  Verified by a clean npm ci in an isolated copy: exit=0, 785 packages installed
+
+SBOM: CycloneDX 1.5, 785 components (phase3_sbom.cdx.json)
+  SHA-256: 
+D09A82F62035B63AF4325881708E8AF15FE84F36DD72E8118FB97C7D7BFF6A91
+  One SBOM covers both packages because package.json and package-lock.json are identical
+
+npm audit (metadata counts only):
+  info=0 low=0 moderate=30 high=0 critical=0 total=30
+  Dependencies audited: 786
+  Full audit JSON retained locally only (not committed).
+  Remediation of the 30 moderate findings is a tracked backlog item;
+  no high or critical vulnerabilities were found.
+
+Docker image digests: not applicable - Docker excluded by owner decision;
+  native Node.js + PostgreSQL 17.2 on 127.0.0.1:55432 is the approved environment.
+
+database_password_occurrences_in_startup_logs=0
