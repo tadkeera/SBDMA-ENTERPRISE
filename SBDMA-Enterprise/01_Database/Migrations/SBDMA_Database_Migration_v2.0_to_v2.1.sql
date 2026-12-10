@@ -1,13 +1,20 @@
 -- SBDMA v2.0 -> v2.1 migration patch
 -- Apply only to a verified v2.0 database. Test on a restored staging copy first.
 -- This patch assumes the v2.0 objects exist exactly as in SBDMA_Database_Schema_v2.sql.
+-- Corrective fixes approved by the project owner on 2026-12-10 (Phase 2):
+--   * MIG-01: facility_id was part of the v2.0 composite PK and stays NOT NULL
+--     after the PK replacement; DROP NOT NULL restores organization-wide
+--     assignments (NULL means organization-wide in v2.1).
+--   * Constraint-name unification: the revoked_at CHECK is named
+--     user_roles_check, matching the clean v2.1 schema exactly.
 BEGIN;
 ALTER TABLE core.user_roles DROP CONSTRAINT user_roles_pkey;
 ALTER TABLE core.user_roles ADD COLUMN id uuid DEFAULT gen_random_uuid();
 ALTER TABLE core.user_roles ALTER COLUMN id SET NOT NULL;
 ALTER TABLE core.user_roles ADD CONSTRAINT user_roles_pkey PRIMARY KEY(id);
+ALTER TABLE core.user_roles ALTER COLUMN facility_id DROP NOT NULL;
 ALTER TABLE core.user_roles ADD COLUMN revoked_at timestamptz;
-ALTER TABLE core.user_roles ADD CONSTRAINT ck_user_roles_revoked CHECK (revoked_at IS NULL OR revoked_at >= granted_at);
+ALTER TABLE core.user_roles ADD CONSTRAINT user_roles_check CHECK (revoked_at IS NULL OR revoked_at >= granted_at);
 CREATE UNIQUE INDEX uq_user_roles_scope_active ON core.user_roles(user_id,role_id,COALESCE(facility_id,'00000000-0000-0000-0000-000000000000'::uuid)) WHERE revoked_at IS NULL;
 CREATE INDEX ix_user_roles_user_active ON core.user_roles(user_id) WHERE revoked_at IS NULL;
 

@@ -1,0 +1,13 @@
+SBDMA Phase 2 corrective fixes - cleanup verification
+Date: 2026-12-10
+Database: sbdma_test (127.0.0.1:55432), after 7 modules incl. AUTHZ-06 corrective v1.0.1
+
+
+phase2_schema|0
+phase2_app_role|0
+tables|81
+foreign_keys|165
+indexes|172
+triggers|144
+functions|69
+database|sbdma_test|port=55432

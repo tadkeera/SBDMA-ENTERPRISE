@@ -1,0 +1,25 @@
+SBDMA Phase 2 corrective fixes - MIG-01 and constraint-name proof
+Date: 2026-12-10
+Database: sbdma_migration_test (v2.0 -> corrected v2.1 migration), 127.0.0.1:55432
+
+=== Data preservation after corrected migration ===
+rows=1 id_not_null=true granted_at_ok=true facility_ok=true revoked_null=true
+
+=== facility_id nullability (expect YES) ===
+facility_id | is_nullable=YES
+
+=== CHECK constraint name (expect user_roles_check) ===
+user_roles_check | CHECK (((revoked_at IS NULL) OR (revoked_at >= granted_at)))
+
+=== Organization-wide assignment (rolled back; expect INSERT 0 1 and global_assignments=1) ===
+BEGIN
+INSERT 0 1
+       ?column?       
+----------------------
+ global_assignments=1
+(1 row)
+
+ROLLBACK
+
+=== Rows after rollback (expect 1) ===
+rows=1

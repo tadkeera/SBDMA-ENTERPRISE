@@ -1,0 +1,15 @@
+test_id,status,details
+AUTHZ-01,PASS,Facility-scoped role allowed at its own facility
+AUTHZ-02,PASS,Facility-scoped role denied at another facility
+AUTHZ-03,PASS,Location without an active facility mapping rejected
+AUTHZ-04,PASS,Organization-scoped role allowed inside its organization
+AUTHZ-05,PASS,Organization-scoped role denied outside its organization
+AUTHZ-06,PASS,Unit assignment covers a descendant unit (documented semantics)
+AUTHZ-07,PASS,Unit-scoped role denied for a sibling unit inspection
+AUTHZ-08,PASS,Laboratory role allowed at its assigned laboratory
+AUTHZ-09,PASS,Laboratory role denied at another laboratory
+AUTHZ-10,PASS,Analyst cannot approve own result
+AUTHZ-11,PASS,Analyst and reviewer must be different people
+AUTHZ-12,PASS,Requester cannot decide own approval (maker-checker)
+AUTHZ-13,PASS,Inactive user and revoked role assignment denied
+AUTHZ-14,PASS,User without the required permission denied

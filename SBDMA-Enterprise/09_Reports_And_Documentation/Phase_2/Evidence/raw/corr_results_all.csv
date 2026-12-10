@@ -1,0 +1,50 @@
+test_id,status,details
+APR-001,PASS,User without inventory.receive: rejected
+APR-002,PASS,Inactive user and revoked role assignment: rejected
+APR-003,PASS,Non-assigned approver and maker self-approval rejected; assigned approver decision recorded
+AUD-001,PASS,"Update/delete of ledger, approval decision and recall action rejected; valid destruction posted 10"
+AUTHZ-01,PASS,Facility-scoped role allowed at its own facility
+AUTHZ-02,PASS,Facility-scoped role denied at another facility
+AUTHZ-03,PASS,Location without an active facility mapping rejected
+AUTHZ-04,PASS,Organization-scoped role allowed inside its organization
+AUTHZ-05,PASS,Organization-scoped role denied outside its organization
+AUTHZ-06,PASS,Unit assignment covers a descendant unit (documented semantics)
+AUTHZ-07,PASS,Unit-scoped role denied for a sibling unit inspection
+AUTHZ-08,PASS,Laboratory role allowed at its assigned laboratory
+AUTHZ-09,PASS,Laboratory role denied at another laboratory
+AUTHZ-10,PASS,Analyst cannot approve own result
+AUTHZ-11,PASS,Analyst and reviewer must be different people
+AUTHZ-12,PASS,Requester cannot decide own approval (maker-checker)
+AUTHZ-13,PASS,Inactive user and revoked role assignment denied
+AUTHZ-14,PASS,User without the required permission denied
+INV-001,PASS,"Receive 100: on_hand=100, held=0, reserved=0, one ledger row"
+INV-002,PASS,"Hold 30: on_hand=100, held=30, available=70"
+INV-003,PASS,"Release 10: held=20, hold PARTIALLY_RELEASED"
+INV-004,PASS,"Release remaining 20: held=0, hold RELEASED"
+INV-005,PASS,"Hold 20 then reserve 60: allowed, available=20"
+INV-006,PASS,"Reserve 30 with 20 available: rejected, account and ledger unchanged"
+INV-007,PASS,"Dispatch 25 of 60 reserved: on_hand=75, reserved=35"
+INV-008,PASS,"Destruction of 1000 with 75 on hand: rejected, no partial writes"
+INV-009,PASS,A_exit=0; B_exit=3; reserved=60.000; line_reserved=60.000; reserve_ledger_rows=1; loser_error=ALLOCATED_STOCK_EXCEEDS_ON_HAND=True
+INV-010,PASS,A_exit=0; B_exit=0; tx_A=cc42358d-5894-46b2-8581-e9c4dabd08fe; tx_B=cc42358d-5894-46b2-8581-e9c4dabd08fe; same_transaction=True; ledger_rows_for_key=1; on_hand_before=5.000; on_hand_after=105.000
+INV-011,PASS,Exact replay returns original tx; changed payload and changed movement raise IDEMPOTENCY_CONFLICT; no second posting
+LAB-001,PASS,Approve without analyst or without reviewer: rejected
+LAB-002,PASS,Analyst approving own result and analyst=reviewer: rejected
+LAB-003,PASS,PASS result on matching lot: approval and partial hold release of 10 succeeded
+LAB-004,PASS,FAIL and INCONCLUSIVE results cannot release a hold
+LAB-005,PASS,Edit and delete of an approved result rejected by immutability trigger
+REC-001,PASS,Destruction without an approved decision: rejected
+REC-002,PASS,Destruction without an evidence document: rejected
+REC-003,PASS,"Destruction above available stock: rejected, no recall action"
+REG-01,PASS,Failure after account update before ledger insert: account change and ledger insertion both rolled back
+REG-02,PASS,Failure after stock posting before permit-line update: posting and line update both rolled back
+REG-03,PASS,"Failure after stock-out before recall action insert: stock-out, action history and recall action all rolled back"
+REG-04,PASS,killed_backend=1164; accounts=0; ledger_rows=0; idempotency_rows=0; action_history_delta=0; psql_exit=2
+SEC-001,PASS,Direct DML and internal post_inventory denied for the app role; approved receive function path posted 5 units
+SEC-002,PASS,Facility-scoped role allowed inside its facility and denied outside (resolver interpretation supersedes v1.0 facility-only-denied expectation)
+TRN-001,PASS,"Reserve 60 against a permit line requesting 50: rejected, no stock reservation"
+TRN-002,PASS,Unreserve 30 of dispatched quantity: rejected
+TRN-003,PASS,Dispatch 25 with 20 available to dispatch: rejected
+TRN-004,PASS,Receive 40 against 30 dispatched: rejected
+TRN-005,PASS,Receive at a location other than the permit destination: rejected
+TRN-006,PASS,Receipt from another permit rejected; correct receipt of 10 posted

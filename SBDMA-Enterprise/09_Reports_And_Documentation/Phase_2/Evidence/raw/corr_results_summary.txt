@@ -1,0 +1,15 @@
+SBDMA Phase 2 corrective fixes - verification summary
+Date: 2026-12-10
+Database: sbdma_test on 127.0.0.1:55432 (7 modules incl. AUTHZ-06 corrective v1.0.1)
+
+TOTAL|49|PASS|49|FAIL|0
+ENGINE_SQL|29|PASS|29|FAIL|0
+AUTHZ|14|PASS|14|FAIL|0
+REGRESSION|3|PASS|3|FAIL|0
+CONCURRENCY|3|PASS|3|FAIL|0
+
+AUTHZ-06 after fix:
+AUTHZ-06 | PASS | Unit assignment covers a descendant unit (documented semantics)
+
+security.require_permission source:
+CORRECTED (unit_ancestors present)
