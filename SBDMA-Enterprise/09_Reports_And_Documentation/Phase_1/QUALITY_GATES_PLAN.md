@@ -188,10 +188,12 @@
 
 | البند | النتيجة | الدليل |
 |---|---|---|
-| G-11 — بناء وتشغيل الخلفية | **PASS محلي** | `npm ci` نظيف `exit=0` (785 حزمة)، بناء الحزمتين `exit=0` (58 و79 ملف `dist`)، تشغيل `health/live` و`health/ready` بقيم 200 على 55432 |
+| G-11 — بناء وتشغيل الخلفية | **PASS** | `npm ci` نظيف `exit=0` (785 حزمة)، بناء الحزمتين `exit=0` (58 و79 ملف `dist`)، تشغيل `health/live` و`health/ready` بقيم 200 على 55432 |
 | G-19 أساسي — سلسلة التوريد | **PASS بملاحظة** | lockfile v3 في الحزمتين + SBOM ‏CycloneDX (785 مكوّناً) + `npm audit`: ‏30 متوسطة، صفر عالية/حرجة؛ المعالجة بند متابعة. صور Docker مستبعدة بقرار المالك فلا digest |
 | Lint / Typecheck / اختبار وحدة | **PASS** | ESLint 8.57.1 ‏`exit=0`، ‏`tsc --noEmit` ‏`exit=0`، Jest ‏`PermissionGuard` ‏4/4 لكل حزمة |
 | OpenAPI validate | **PASS** | الحزمتان: العقد صالح |
-| CI | **ملف ملتزم** | `.github/workflows/phase3-ci.yml` بصيغة YAML متحقق منها؛ لم يُشغّل بعيداً على GitHub بعد، والأوامر المكافئة نُفّذت محلياً |
+| CI | **PASS بعيد** | `.github/workflows/phase3-ci.yml` ملتزم؛ تشغيلا GitHub على `master` (`c1a757f`) و`main` (`1453fdc`) اكتملا بنجاح `completed/success` |
 
-التفصيل: `Phase_3/PHASE_3_OPENING.md` وأدلتها في `Phase_3/Evidence/`. تقرير إغلاق Phase 3 يُعدّ بعد مراجعة مالك المشروع.
+التفصيل: `Phase_3/PHASE_3_OPENING.md` وأدلتها في `Phase_3/Evidence/`.
+
+**إغلاق Phase 3 (2026-12-10):** اعتمد مالك المشروع إغلاق المرحلة 3 — انظر `Phase_3/PHASE_3_REPORT.md` وسجل الاعتماد `Phase_3/PHASE_3_APPROVAL_RECORD.md`. فُتحت Phase 4 وتبدأ مساء اليوم نفسه وفق `Phase_4/PHASE_4_OPENING.md` (بوابات الخروج: G-09، SEC-01..04).
