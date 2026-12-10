@@ -1,0 +1,8 @@
+SBDMA Phase 4 - GRANT/RLS verification summary
+Date: 2026-12-10
+Database: sbdma_test 127.0.0.1:55432 (runtime grants applied, harness schema dropped after export)
+
+passed=11 failed=0 total=11
+
+Applicable tests: GRANT-01..10 + I-12 (duplicate external link) = 11/11 PASS
+Detail: phase4_grants_results.csv and phase4_grants_tests.log

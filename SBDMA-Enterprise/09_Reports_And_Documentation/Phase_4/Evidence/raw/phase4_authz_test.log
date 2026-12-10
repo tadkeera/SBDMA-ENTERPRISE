@@ -1,0 +1,23 @@
+﻿
+> sbdma-backend@1.0.0 test
+> jest
+
+npm.cmd : PASS src/common/identity/database-account-linker.spec.ts (26.071 s)
+At line:1 char:860
++ ... int exit=$LASTEXITCODE"; "=== TEST ALL ==="; & $npm test 2>&1 | Tee-O ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/common...c.ts (26.071 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/common/auth/authentication.middleware.spec.ts (26.101 s)
+PASS src/common/authz/authorization-command.runner.spec.ts (5.484 s)
+PASS src/common/identity/stub-identity-provider.spec.ts (32.106 s)
+PASS src/common/identity/identity-provider.factory.spec.ts (7.803 s)
+PASS src/common/identity/oidc-identity-provider.spec.ts
+PASS src/common/auth/permission.guard.spec.ts (13.534 s)
+
+Test Suites: 7 passed, 7 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        49.866 s
+Ran all test suites.

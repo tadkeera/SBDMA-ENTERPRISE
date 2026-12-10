@@ -1,0 +1,31 @@
+﻿DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ test_id  | status |                                                          details                                                          
+----------+--------+---------------------------------------------------------------------------------------------------------------------------
+ GRANT-01 | PASS   | direct INSERT denied: permission denied for table organizations
+ GRANT-02 | PASS   | direct UPDATE denied: permission denied for table app_users
+ GRANT-03 | PASS   | history DELETE denied: permission denied for table authorization_action_history
+ GRANT-04 | PASS   | RLS hides history without actor context (0 rows)
+ GRANT-05 | PASS   | RLS shows history with actor context (32 rows)
+ GRANT-06 | PASS   | security.current_actor() callable as sbdma_app
+ GRANT-07 | PASS   | audit.security_events INSERT allowed as sbdma_app
+ GRANT-08 | PASS   | external_identities SELECT allowed (linker path)
+ GRANT-09 | PASS   | security_events SELECT denied: permission denied for table security_events
+ GRANT-10 | PASS   | catalogue INSERT denied: permission denied for table permissions
+ I-12     | PASS   | duplicate (issuer,subject) rejected: duplicate key value violates unique constraint "uq_external_identity_issuer_subject"
+(11 rows)
+
+ passed | failed | total 
+--------+--------+-------
+     11 |      0 |    11
+(1 row)
+

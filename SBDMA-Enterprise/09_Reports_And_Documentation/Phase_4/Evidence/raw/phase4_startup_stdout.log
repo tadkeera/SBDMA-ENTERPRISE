@@ -1,0 +1,23 @@
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWorkflowModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mComplaintsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRecallModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIntegrationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIdentityModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthorizationModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHoldsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTransportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLaboratoryModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInspectionModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[33m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [33m   WARN[39m [38;5;3m[LegacyRouteConverter] [39m[33mUnsupported route path: "/api/v1/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requires the use of named parameters. For example, instead of using a route like /users/* to capture all routes starting with "/users", you should use /users/*path. For more details, refer to the migration guide. Attempting to auto-convert to "/api/v1/{*path}"...[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/v1/health}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/live, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/health/ready, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 4372  - [39m١٠‏/١٢‏/٢٠٢٦، ١٠:٣٠:١٥ م [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1ms[39m

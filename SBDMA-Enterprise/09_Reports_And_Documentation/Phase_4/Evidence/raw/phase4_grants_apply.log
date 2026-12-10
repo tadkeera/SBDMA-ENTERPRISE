@@ -1,0 +1,23 @@
+﻿BEGIN
+DO
+DO
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+DROP POLICY
+psql.exe : psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Runtime_Grants_RLS_v1.0.sql:69: 
+NOTICE:  policy "sbdma_app_history_actor_select" for relation "security.authorization_action_history" does not exist, 
+skipping
+At line:1 char:462
++ ... _v1.0.sql'; & $psql -X -h 127.0.0.1 -p 55432 -U postgres -d sbdma_tes ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:D:/SBDMA/S...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CREATE POLICY
+COMMIT

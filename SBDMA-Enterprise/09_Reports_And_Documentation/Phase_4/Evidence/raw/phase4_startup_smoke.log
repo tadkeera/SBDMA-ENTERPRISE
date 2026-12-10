@@ -1,0 +1,15 @@
+SBDMA Phase 4 - authenticated startup smoke
+Date: 2026-12-10
+App: node dist/main.js (isolated Authorization package, stub identity enabled)
+Database: 127.0.0.1:55432/sbdma_test (credentials held in shell env only, never logged)
+
+process_exited_early=False
+live_public_http=200 body={"status":"ok"}
+ready_no_token_http=401 body={"code":"AUTHENTICATION_REQUIRED"}
+ready_valid_http=200 body={"status":"ready","database":"reachable"}
+ready_disabled_http=403 body={"code":"ACCOUNT_DISABLED"}
+ready_tampered_http=401 body={"code":"INVALID_TOKEN"}
+inspection_no_token_http=401 body={"code":"AUTHENTICATION_REQUIRED"}
+inspection_valid_http=404 body={"message":"Cannot GET /api/v1/inspection","error":"Not Found","statusCode":404}
+secret_or_token_occurrences_in_app_logs=0
+stopped_after_test=True
