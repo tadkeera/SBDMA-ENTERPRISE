@@ -1,0 +1,6 @@
+﻿SBDMA Phase 8 - SEC-06 production dependency audit (--omit=dev)
+Date: 
+2026-12-11
+
+PKG=SBDMA_Authorization_Integration_Backend_v1.0 audit_exit=0 prod_total=0 low=0 moderate=0 high=0 critical=0
+PKG=SBDMA_Backend_Services_v1.0 audit_exit=0 prod_total=0 low=0 moderate=0 high=0 critical=0

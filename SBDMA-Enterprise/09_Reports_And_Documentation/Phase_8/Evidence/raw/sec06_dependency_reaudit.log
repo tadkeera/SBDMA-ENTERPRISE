@@ -1,0 +1,9 @@
+﻿SBDMA Phase 8 - SEC-06 dependency re-audit after PWA upgrade
+Date: 
+2026-12-11
+
+PKG=SBDMA_Authorization_Integration_Backend_v1.0 audit_exit=1 info=0 low=0 moderate=30 high=0 critical=0 total=30
+  advisories: @jest/core:moderate, @jest/expect:moderate, @jest/globals:moderate, @jest/reporters:moderate, @jest/transform:moderate, @nestjs/cli:moderate, @typescript-eslint/eslint-plugin:moderate, @typescript-eslint/parser:moderate, @typescript-eslint/type-utils:moderate, @typescript-eslint/typescript-estree:moderate, @typescript-eslint/utils:moderate, babel-jest:moderate, babel-plugin-istanbul:moderate, create-jest:moderate, eslint:moderate, file-entry-cache:moderate, flat-cache:moderate, glob:moderate, jest:moderate, jest-circus:moderate, jest-cli:moderate, jest-config:moderate, jest-resolve-dependencies:moderate, jest-runner:moderate, jest-runtime:moderate, jest-snapshot:moderate, minimatch:moderate, rimraf:moderate, test-exclude:moderate, ts-jest:moderate
+PKG=SBDMA_Backend_Services_v1.0 audit_exit=1 info=0 low=0 moderate=30 high=0 critical=0 total=30
+  advisories: @jest/core:moderate, @jest/expect:moderate, @jest/globals:moderate, @jest/reporters:moderate, @jest/transform:moderate, @nestjs/cli:moderate, @typescript-eslint/eslint-plugin:moderate, @typescript-eslint/parser:moderate, @typescript-eslint/type-utils:moderate, @typescript-eslint/typescript-estree:moderate, @typescript-eslint/utils:moderate, babel-jest:moderate, babel-plugin-istanbul:moderate, create-jest:moderate, eslint:moderate, file-entry-cache:moderate, flat-cache:moderate, glob:moderate, jest:moderate, jest-circus:moderate, jest-cli:moderate, jest-config:moderate, jest-resolve-dependencies:moderate, jest-runner:moderate, jest-runtime:moderate, jest-snapshot:moderate, minimatch:moderate, rimraf:moderate, test-exclude:moderate, ts-jest:moderate
+PKG=sbdma-pwa audit_exit=0 info=0 low=0 moderate=0 high=0 critical=0 total=0

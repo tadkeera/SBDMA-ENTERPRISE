@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-11T03:32:44.171Z",
+  "base": "http://127.0.0.1:3101/api/v1",
+  "durationSeconds": 20.03,
+  "concurrency": 5,
+  "issued": 2320,
+  "errors": 0,
+  "errorRatePct": 0,
+  "rps": 115.8,
+  "login": {
+    "http": 201,
+    "ms": 985.2
+  },
+  "latencyMs": {
+    "p50": 40.8,
+    "p95": 78,
+    "p99": 133.3,
+    "mean": 43.1,
+    "max": 1282.2
+  },
+  "perEndpoint": {
+    "me": {
+      "count": 912,
+      "p50": 35.5,
+      "p95": 66.9,
+      "max": 1047.5
+    },
+    "inventory_accounts": {
+      "count": 944,
+      "p50": 54.8,
+      "p95": 92.3,
+      "max": 1282.2
+    },
+    "health_live": {
+      "count": 464,
+      "p50": 8.6,
+      "p95": 18.4,
+      "max": 51
+    }
+  },
+  "statusCounts": {
+    "health_live:200": 464,
+    "inventory_accounts:200": 944,
+    "me:200": 912
+  }
+}

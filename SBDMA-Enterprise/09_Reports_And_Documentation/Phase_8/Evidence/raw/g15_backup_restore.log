@@ -1,0 +1,25 @@
+﻿SBDMA Phase 8 - G-15 backup/restore drill
+Date: 
+2026-12-11
+Source: sbdma_test @ 127.0.0.1:55432
+Drill DB: sbdma_restore_drill (dropped after verification)
+
+dump_exit=0
+dump_size_bytes=569630
+dump_seconds=2.21
+restore_exit=0
+restore_seconds=3.22
+tables=91
+users=35
+products=17
+audit_events=822
+security_events=66
+fks=174
+indexes=190
+triggers=67
+drill_db_dropped=true
+source_tables=91
+source_users=35
+source_products=17
+source_audit_events=822
+source_security_events=66

@@ -1,0 +1,44 @@
+﻿SBDMA Phase 8 - G-14 audit immutability tests
+Date: 
+2026-12-11
+
+update_attempt_exit=1
+update_attempt_msg=psql.exe : ERROR:  AUDIT_APPEND_ONLY: UPDATE is forbidden on audit.security_events
+At line:1 char:462
++ ... pt ==="; $o=& $psql @db -v ON_ERROR_STOP=1 -c "UPDATE audit.security_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  AUDIT_A...security_events:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CONTEXT:  PL/pgSQL function audit.deny_mutation() line 3 at RAISE
+delete_attempt_exit=1
+delete_attempt_msg=psql.exe : ERROR:  AUDIT_APPEND_ONLY: DELETE is forbidden on audit.security_events
+At line:1 char:775
++ ... pt ==="; $o=& $psql @db -v ON_ERROR_STOP=1 -c "DELETE FROM audit.secu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  AUDIT_A...security_events:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CONTEXT:  PL/pgSQL function audit.deny_mutation() line 3 at RAISE
+truncate_attempt_exit=1
+truncate_attempt_msg=psql.exe : ERROR:  AUDIT_APPEND_ONLY: TRUNCATE is forbidden on audit.security_events
+At line:1 char:1070
++ ... pt ==="; $o=& $psql @db -v ON_ERROR_STOP=1 -c "TRUNCATE audit.securit ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  AUDIT_A...security_events:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CONTEXT:  PL/pgSQL function audit.deny_mutation() line 3 at RAISE
+insert_attempt_exit=0
+insert_attempt_msg=BEGIN
+INSERT 0 1
+ inserted_visible 
+------------------
+                1
+(1 row)
+
+ROLLBACK
+export_counts=events=822; security_events=66
+csv_size=17704
+csv_rows=66
+csv_sha256=73e9fea9039ad62f9eadb7357df7fb629177c2aaec8e20d7ddff51132be1f8b3
