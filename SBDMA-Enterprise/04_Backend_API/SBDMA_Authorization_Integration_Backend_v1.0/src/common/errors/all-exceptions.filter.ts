@@ -58,6 +58,7 @@ const CONFLICT_TOKENS = new Set([
   'RESULT_NOT_A_DISPOSITION',
   'RECALL_LOT_NOT_REGISTERED',
   'INSUFFICIENT_ON_HAND',
+  'READ_ONLY_SIAMED_RECORD',
 ]);
 
 function defaultCode(status: number): string {
@@ -86,7 +87,8 @@ function mapDbError(
   pgCode: string,
 ): { status: number; code: string } | null {
   const token = message.split(/[\s:]/)[0] ?? '';
-  if (NOT_FOUND_TOKENS.has(token)) return { status: 404, code: token };
+  if (NOT_FOUND_TOKENS.has(token) || token.endsWith('_NOT_FOUND'))
+    return { status: 404, code: token };
   if (
     FORBIDDEN_TOKENS.has(token) ||
     token.startsWith('RESOURCE_') ||

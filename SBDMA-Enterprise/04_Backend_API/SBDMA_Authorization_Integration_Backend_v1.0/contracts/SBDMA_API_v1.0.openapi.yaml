@@ -1368,6 +1368,314 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /integration/siamed/batches:
+    post:
+      tags: [Security]
+      operationId: createSiamedBatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationBatchCreateRequest" }
+      responses:
+        "201":
+          description: Import batch created (staged)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    get:
+      tags: [Security]
+      operationId: listSiamedBatches
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Import batches
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /integration/siamed/batches/{id}:
+    get:
+      tags: [Security]
+      operationId: getSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Batch detail with validation/review counts
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /integration/siamed/batches/{id}/rows:
+    post:
+      tags: [Security]
+      operationId: stageSiamedRows
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationStageRowsRequest" }
+      responses:
+        "201":
+          description: Rows staged
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    get:
+      tags: [Security]
+      operationId: listSiamedRows
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: query
+          name: validationStatus
+          schema: { type: string }
+        - in: query
+          name: reviewStatus
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+        - in: query
+          name: offset
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Staging rows (review queue)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /integration/siamed/batches/{id}/validate:
+    post:
+      tags: [Security]
+      operationId: validateSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Batch validated (per-row errors and warnings recorded)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /integration/siamed/batches/{id}/dry-run:
+    post:
+      tags: [Security]
+      operationId: dryRunSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Dry-run planned counts without modifying master data
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /integration/siamed/batches/{id}/rows/{rowId}/review:
+    post:
+      tags: [Security]
+      operationId: reviewSiamedRow
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: path
+          name: rowId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationReviewRowRequest" }
+      responses:
+        "201":
+          description: Staging row reviewed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch or row not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /integration/siamed/batches/{id}/approve:
+    post:
+      tags: [Security]
+      operationId: approveSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Batch approved by an independent approver (SoD)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /integration/siamed/batches/{id}/commit:
+    post:
+      tags: [Security]
+      operationId: commitSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Batch committed transactionally (idempotent replay returns existing counts)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /integration/siamed/batches/{id}/rollback:
+    post:
+      tags: [Security]
+      operationId: rollbackSiamedBatch
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Uncommitted batch discarded (committed batches are not rollbackable)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Batch not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /integration/notifications:
+    get:
+      tags: [Security]
+      operationId: listMyNotifications
+      responses:
+        "200":
+          description: Notifications of the caller
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /integration/notifications/{id}/read:
+    post:
+      tags: [Security]
+      operationId: markNotificationRead
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Notification marked read
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Notification not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /integration/outbox/publish:
+    post:
+      tags: [Security]
+      operationId: publishOutbox
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationPublishRequest" }
+      responses:
+        "201":
+          description: Pending outbox events published to notifications
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
 components:
   securitySchemes:
     bearerAuth:
@@ -1666,6 +1974,32 @@ components:
         decisionId: { type: string, format: uuid }
         effectiveFrom: { type: string, format: date-time }
         effectiveTo: { type: string, format: date-time }
+    IntegrationBatchCreateRequest:
+      type: object
+      required: [entityType, sourceFileName]
+      properties:
+        entityType: { type: string, enum: [PRODUCTS, MANUFACTURERS, IMPORTERS] }
+        sourceFileName: { type: string }
+        sourceSha256: { type: string }
+        sourceEncoding: { type: string }
+    IntegrationStageRowsRequest:
+      type: object
+      required: [rows]
+      properties:
+        rows:
+          type: array
+          minItems: 1
+          items: { type: object, additionalProperties: true }
+    IntegrationReviewRowRequest:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [APPROVED, REJECTED] }
+        note: { type: string }
+    IntegrationPublishRequest:
+      type: object
+      properties:
+        limit: { type: integer, minimum: 1 }
     Collection:
       type: object
       properties:

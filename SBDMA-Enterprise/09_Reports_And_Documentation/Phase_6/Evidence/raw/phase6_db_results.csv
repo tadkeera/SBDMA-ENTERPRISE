@@ -1,0 +1,7 @@
+test_id,status,details
+P6-DB-01,PASS,mirror UPDATE rejected: READ_ONLY_SIAMED_RECORD
+P6-DB-02,PASS,import_commit bypass allows mirror update in commit tx
+P6-DB-03,PASS,local product without SIAMED key remains editable
+P6-DB-04,PASS,mirror presentation UPDATE rejected: READ_ONLY_SIAMED_RECORD
+P6-DB-05,PASS,runtime role marks own notification read
+P6-DB-06,PASS,reference seeds present (matched 17 entries)

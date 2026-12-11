@@ -1,0 +1,37 @@
+﻿
+> sbdma-backend@1.0.0 test
+> jest
+
+npm.cmd : PASS src/modules/integration/scheduler.service.spec.ts (31.718 s)
+At line:1 char:420
++ ... Location $work; & 'C:\Program Files\nodejs\npm.cmd' test 2>&1 | Tee-O ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/module...c.ts (31.718 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/modules/integration/outbox-publisher.service.spec.ts (5.705 s)
+PASS src/common/identity/password-hasher.spec.ts (8.288 s)
+PASS src/modules/integration/siamed-import.service.spec.ts (49.254 s)
+PASS src/common/auth/permission.guard.spec.ts (5.208 s)
+PASS src/common/identity/session.service.spec.ts
+PASS src/common/identity/auth.service.spec.ts (53.281 s)
+PASS src/common/identity/user-admin.service.spec.ts
+PASS src/common/auth/authentication.middleware.spec.ts
+PASS src/modules/transport/transport-command.service.spec.ts
+PASS src/modules/laboratory/laboratory-command.service.spec.ts
+[31m[Nest] 2456  - [39m┘ة┘ةظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ب┘ة:┘ح┘ب ╪╡ [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] 
+[39m[31mdb detail secret xyz from pg[39m
+PASS src/common/errors/all-exceptions.filter.spec.ts
+PASS src/modules/inventory/inventory-command.service.spec.ts
+PASS src/modules/workflow/workflow-command.service.spec.ts
+PASS src/common/identity/totp.service.spec.ts
+PASS src/common/authz/authorization-command.runner.spec.ts
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due 
+to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure 
+that .unref() was called on them.
+
+Test Suites: 16 passed, 16 total
+Tests:       60 passed, 60 total
+Snapshots:   0 total
+Time:        66.451 s, estimated 71 s
+Ran all test suites.

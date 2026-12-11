@@ -1,0 +1,2 @@
+﻿رقم الصف,رقم التسجيل,الاسم التجاري,كود المصنّع,كود الوكيل,تفاصيل الأخطاء
+2,P6ETL-REG-002,BadForm Product,MFG-SM-005,IMP-01,[dosage_form_code] كود الشكل الصيدلاني 'FORMX' غير معرّف في ref_dosage_forms أو etl_code_mappings

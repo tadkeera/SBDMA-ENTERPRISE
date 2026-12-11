@@ -268,8 +268,8 @@ export class MasterDataController {
       const created = await client.query<{ id: string }>(
         `INSERT INTO mdm.product_registrations(
            product_id, siamed_reg_no, manufacturer_id, importer_id,
-           registration_date, expiry_date)
-         VALUES ($1, $2, $3, $4, $5, $6)
+           registration_date, expiry_date, source_system)
+         VALUES ($1, $2, $3, $4, $5, $6, 'LOCAL')
          RETURNING id`,
         [
           dto.productId,

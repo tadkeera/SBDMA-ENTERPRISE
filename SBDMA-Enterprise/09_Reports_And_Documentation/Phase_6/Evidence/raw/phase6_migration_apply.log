@@ -1,0 +1,63 @@
+﻿BEGIN
+ALTER TABLE
+CREATE INDEX
+ALTER TABLE
+CREATE TABLE
+CREATE INDEX
+INSERT 0 8
+INSERT 0 6
+INSERT 0 4
+INSERT 0 6
+INSERT 0 9
+INSERT 0 8
+INSERT 0 8
+INSERT 0 5
+INSERT 0 4
+CREATE FUNCTION
+DROP TRIGGER
+psql.exe : 
+psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Siamed_Integration_Schema_v1.0.sql:187: 
+NOTICE:  trigger "trg_mdm_manufacturers_readonly" for relation "mdm.manufacturers" does not exist, skipping
+At line:1 char:167
++ ... ase2_logs'; & $psql -X -h 127.0.0.1 -p 55432 -U postgres -d sbdma_tes ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:D:/SBDMA/S...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+CREATE TRIGGER
+psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Siamed_Integration_Schema_v1.0.sql:192: 
+NOTICE:  trigger "trg_mdm_importers_readonly" for relation "mdm.importers" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Siamed_Integration_Schema_v1.0.sql:197: 
+NOTICE:  trigger "trg_mdm_products_readonly" for relation "mdm.products" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Siamed_Integration_Schema_v1.0.sql:202: 
+NOTICE:  trigger "trg_mdm_presentations_readonly" for relation "mdm.product_presentations" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+psql:D:/SBDMA/SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Siamed_Integration_Schema_v1.0.sql:207: 
+NOTICE:  trigger "trg_mdm_registrations_readonly" for relation "mdm.product_registrations" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+ set_config 
+------------
+ on
+(1 row)
+
+UPDATE 2
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT

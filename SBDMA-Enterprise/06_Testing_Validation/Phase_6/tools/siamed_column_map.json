@@ -1,0 +1,131 @@
+{
+  "_description": "ملف مطابقة أعمدة ملفات FoxPro (.DBF) الصادرة من نظام سياميد (SIAMED) مع جدول stg_siamed_products. عدّل القيم (أسماء أعمدة DBF) لتتطابق مع مخرجات أمر --inspect دون الحاجة لتعديل كود بايثون.",
+  "default_encoding": "cp1256",
+  "columns": {
+    "siamed_reg_no": [
+      "REG_NO",
+      "REGNO",
+      "REGNUM",
+      "SIAMED_REG_NO"
+    ],
+    "siamed_prod_id": [
+      "PROD_ID",
+      "PRODID",
+      "CODE",
+      "SIAMED_PROD_ID"
+    ],
+    "trade_name": [
+      "TRADE_NAME",
+      "TRADENAME",
+      "BRANDNAME",
+      "DRUGNAME"
+    ],
+    "generic_name_inn": [
+      "GENERIC",
+      "GEN_NAME",
+      "GENNAME",
+      "INN",
+      "GENERIC_NAME_INN"
+    ],
+    "dosage_form_code": [
+      "DOS_FORM",
+      "DOSFORM",
+      "FORM_CODE",
+      "DOSAGE_FORM_CODE"
+    ],
+    "strength_display": [
+      "STRENGTH",
+      "CONC",
+      "DOSE",
+      "STRENGTH_DISPLAY"
+    ],
+    "pack_size": [
+      "PACK_SIZE",
+      "PACKSIZE",
+      "PACKING",
+      "PACK"
+    ],
+    "route_code": [
+      "ROUTE",
+      "ROUTE_CODE",
+      "ADMINROUTE"
+    ],
+    "atc_code": [
+      "ATC_CODE",
+      "ATCCODE",
+      "ATC"
+    ],
+    "siamed_mfg_id": [
+      "MFG_ID",
+      "MFG_CODE",
+      "MFGCODE",
+      "MANUF_ID",
+      "SIAMED_MFG_ID"
+    ],
+    "mah_name": [
+      "MAH_NAME",
+      "MAH",
+      "HOLDER"
+    ],
+    "siamed_agent_id": [
+      "AGENT_ID",
+      "AGT_CODE",
+      "IMPORTER_ID",
+      "IMPCODE",
+      "SIAMED_AGENT_ID"
+    ],
+    "reg_date_raw": [
+      "REG_DATE",
+      "REGDATE",
+      "ISSUE_DATE"
+    ],
+    "reg_expiry_date_raw": [
+      "EXP_DATE",
+      "EXPDATE",
+      "VALID_TO",
+      "REG_EXPIRY_DATE"
+    ],
+    "reg_status_raw": [
+      "REG_STATUS",
+      "STATUS",
+      "REGSTATUS"
+    ],
+    "storage_conditions": [
+      "STORAGE",
+      "STORAGE_CONDITIONS",
+      "STOR_COND"
+    ],
+    "is_cold_chain_raw": [
+      "COLD_CHAIN",
+      "IS_COLD",
+      "COLDCHAIN",
+      "IS_COLD_CHAIN"
+    ],
+    "prescription_type_raw": [
+      "RX_TYPE",
+      "PRESC_TYPE",
+      "DISP_CLASS",
+      "PRESCRIPTION_TYPE"
+    ]
+  },
+  "status_fallback_map": {
+    "REGISTERED": "REGISTERED",
+    "ACTIVE": "REGISTERED",
+    "VALID": "REGISTERED",
+    "مسجل": "REGISTERED",
+    "ساري": "REGISTERED",
+    "سارٍ": "REGISTERED",
+    "UNDER_RENEWAL": "UNDER_RENEWAL",
+    "RENEWAL": "UNDER_RENEWAL",
+    "قيد التجديد": "UNDER_RENEWAL",
+    "SUSPENDED": "SUSPENDED",
+    "موقوف": "SUSPENDED",
+    "CANCELLED": "CANCELLED",
+    "REVOKED": "CANCELLED",
+    "ملغى": "CANCELLED",
+    "ملغي": "CANCELLED",
+    "EXPIRED": "EXPIRED",
+    "منتهي": "EXPIRED",
+    "منتهٍ": "EXPIRED"
+  }
+}
