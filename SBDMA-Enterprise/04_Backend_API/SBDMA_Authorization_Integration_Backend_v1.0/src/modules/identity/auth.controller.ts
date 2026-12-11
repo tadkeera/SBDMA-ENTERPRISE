@@ -1,4 +1,5 @@
 import { Body, Controller, Headers, Post, Req } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { Request } from 'express';
 import {
   IsNotEmpty,
@@ -110,24 +111,28 @@ export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
   @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login')
   login(@Body() dto: LoginDto, @Req() req: Request) {
     return this.auth.login(dto.username, dto.password, metaOf(req), dto.mfaCode);
   }
 
   @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login/mfa')
   completeMfa(@Body() dto: CompleteMfaDto, @Req() req: Request) {
     return this.auth.completeMfa(dto.mfaToken, dto.code, metaOf(req));
   }
 
   @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('password-reset/redeem')
   redeemReset(@Body() dto: RedeemResetDto) {
     return this.auth.redeemPasswordReset(dto.token, dto.newPassword);
   }
 
   @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('bootstrap-admin')
   bootstrapAdmin(
     @Body() dto: BootstrapAdminDto,

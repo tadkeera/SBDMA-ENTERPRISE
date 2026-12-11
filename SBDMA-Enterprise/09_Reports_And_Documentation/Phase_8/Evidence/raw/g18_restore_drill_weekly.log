@@ -1,0 +1,1 @@
+﻿2026-12-11T10:43:43.3669227+03:00 status=OK source_db=sbdma_test drill_db=sbdma_restore_drill_20261211_104331 dump_mb=0.55 elapsed_s=12.06 counts_users_events_security_approvals_tables=35,824,66,21,93 drill_db_dropped=true

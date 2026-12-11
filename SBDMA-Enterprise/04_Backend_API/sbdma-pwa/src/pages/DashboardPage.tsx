@@ -30,8 +30,8 @@ export function DashboardPage() {
           </div>
         </div>
         <p>
-          <span className="badge warn">مصفوفة الأدوار v1.0 — DRAFT</span>{' '}
-          بانتظار الاعتماد المؤسسي الرسمي؛ الصلاحيات الحالية أساس أولي للتشغيل والاختبار.
+          <span className="badge ok">مصفوفة الأدوار v1.0 — APPROVED</span>{' '}
+          معتمدة كخط أساس تشغيلي بقرار مالك المشروع (2026-12-11)؛ يبقى الاعتماد القانوني النهائي للمراجعة المختصة.
         </p>
       </div>
       <div className="card">

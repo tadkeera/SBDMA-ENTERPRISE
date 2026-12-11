@@ -31,5 +31,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Unit tests live under src/ only; Playwright specs live in e2e/.
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
 });

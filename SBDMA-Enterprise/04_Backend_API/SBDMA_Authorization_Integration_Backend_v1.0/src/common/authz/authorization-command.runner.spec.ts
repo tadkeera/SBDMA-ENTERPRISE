@@ -32,10 +32,36 @@ describe('AuthorizationCommandRunner', () => {
       work as never,
     );
     expect(result).toBe('done');
-    expect(client.query).toHaveBeenCalledTimes(1);
-    expect(client.query).toHaveBeenCalledWith(
+    expect(work).toHaveBeenCalledTimes(1);
+    expect(client.query).toHaveBeenCalledTimes(2);
+    expect(client.query).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('security.sod_rules'),
+      ['user-1', 'inventory.receive', 'logistics', 'shipments', 'entity-1'],
+    );
+    expect(client.query).toHaveBeenNthCalledWith(
+      2,
       expect.stringContaining('authorization_action_history'),
       ['user-1', 'inventory.receive', 'logistics', 'shipments', 'entity-1', 'req-1'],
+    );
+  });
+
+  it('blocks a command when an active SoD pair matches the same entity', async () => {
+    const { runner, db, client } = makeRunner();
+    client.query.mockResolvedValueOnce({ rows: [{ rule_code: 'SOD-TEST' }] });
+    const work = jest.fn().mockResolvedValue('never');
+    await expect(
+      runner.run(
+        actor,
+        'inventory.approve',
+        { schema: 'logistics', table: 'shipments', id: 'entity-1' },
+        work as never,
+      ),
+    ).rejects.toThrow('SOD_POLICY_BLOCKED: inventory.approve');
+    expect(work).not.toHaveBeenCalled();
+    expect(db.query).toHaveBeenCalledWith(
+      expect.stringContaining('AUTHORIZATION_DENIED'),
+      expect.anything(),
     );
   });
 

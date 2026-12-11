@@ -11,7 +11,7 @@ export interface NavItem {
 }
 
 /**
- * Navigation catalogue mirrored from the DRAFT screen matrix. Visibility is
+ * Navigation catalogue mirrored from the approved v1.0 screen matrix. Visibility is
  * display-only: every operation is enforced again on the server.
  */
 export const NAV_ITEMS: NavItem[] = [

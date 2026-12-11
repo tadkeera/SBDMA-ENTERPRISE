@@ -4,8 +4,9 @@ import {
   NestModule,
   RequestMethod,
 } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthenticationMiddleware } from './common/auth/authentication.middleware';
 import { PermissionGuard } from './common/auth/permission.guard';
 import { AuthorizationModule } from './common/authz/authorization.module';
@@ -29,12 +30,24 @@ import { IntegrationModule } from './modules/integration/integration.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => [
+        {
+          name: 'default',
+          ttl: Number(config.get('THROTTLE_TTL_MS') ?? 60_000),
+          limit: Number(config.get('THROTTLE_LIMIT') ?? 300),
+        },
+      ],
+    }),
     DatabaseModule, HealthModule, IdentityModule, AuthorizationModule, DocumentsModule, RegulatoryModule,
     WorkflowModule, InventoryModule, HoldsModule, TransportModule,
     LaboratoryModule, InspectionModule, ComplaintsModule, RecallModule,
     ReportingModule, IntegrationModule,
   ],
   providers: [
+    // Global flood protection runs before authentication/authorization work.
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: PermissionGuard },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
   ],

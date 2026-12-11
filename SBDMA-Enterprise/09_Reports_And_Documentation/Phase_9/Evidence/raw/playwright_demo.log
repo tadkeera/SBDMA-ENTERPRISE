@@ -1,0 +1,18 @@
+
+> sbdma-pwa@1.0.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+  ok 1 [chromium-demo] ظ║ e2e\smoke.spec.ts:19:1 ظ║ unauthenticated root redirects to login (6.1s)
+  ok 2 [chromium-demo] ظ║ e2e\smoke.spec.ts:26:1 ظ║ wrong demo credentials show an error and stay on login (1.9s)
+  ok 3 [chromium-demo] ظ║ e2e\smoke.spec.ts:35:1 ظ║ demo login opens dashboard with banner, approved matrix badge and footer (2.0s)
+  ok 4 [chromium-demo] ظ║ e2e\smoke.spec.ts:54:1 ظ║ sidebar navigation reaches inventory (2.3s)
+  ok 5 [chromium-demo] ظ║ e2e\smoke.spec.ts:62:1 ظ║ logout returns to login (2.0s)
+  ok 6 [chromium-demo] ظ║ e2e\smoke.spec.ts:69:1 ظ║ document is Arabic RTL (1.9s)
+
+  6 passed (24.9s)
+
+e2e_exit=0
+result=6 passed (24.9s) chromium-demo

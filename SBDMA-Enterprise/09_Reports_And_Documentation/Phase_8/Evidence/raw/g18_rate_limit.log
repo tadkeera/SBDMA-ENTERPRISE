@@ -1,0 +1,21 @@
+﻿=== SBDMA Phase 8 - Rate Limiting Runtime Verification ===
+timestamp=2026-12-11 10:33:21
+=== health endpoint (SkipThrottle; should always be 200) ===
+health_attempt=1 status=200
+health_attempt=2 status=200
+health_attempt=3 status=200
+health_attempt=4 status=200
+health_attempt=5 status=200
+=== login endpoint (limit=10/min; 11th must be 429) ===
+login_attempt=1 status=401
+login_attempt=2 status=401
+login_attempt=3 status=401
+login_attempt=4 status=401
+login_attempt=5 status=401
+login_attempt=6 status=401
+login_attempt=7 status=401
+login_attempt=8 status=401
+login_attempt=9 status=401
+login_attempt=10 status=401
+login_attempt=11 status=429
+login_attempt=12 status=429

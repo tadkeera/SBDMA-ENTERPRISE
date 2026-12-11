@@ -21,6 +21,46 @@ export class AuthorizationCommandRunner {
   ): Promise<T> {
     try {
       return await this.db.withActorTransaction(actor, async (client) => {
+        // Approved SoD policy is enforced server-side before the command runs.
+        // A blocking pair means this actor already performed the paired action
+        // on the same entity (when the rule is entity-scoped).
+        if (target.schema && target.table && target.id) {
+          const sod = await client.query(
+            `SELECT r.rule_code
+               FROM security.sod_rules r
+               JOIN security.authorization_action_history h
+                 ON h.actor_user_id = $1
+                AND (
+                  (h.permission_code = r.first_permission_code
+                   AND $2 = r.second_permission_code)
+                  OR
+                  (h.permission_code = r.second_permission_code
+                   AND $2 = r.first_permission_code)
+                )
+                AND (
+                  (r.applies_to_same_entity
+                   AND h.entity_schema = $3
+                   AND h.entity_table = $4
+                   AND h.entity_id = $5::uuid)
+                  OR NOT r.applies_to_same_entity
+                )
+              WHERE r.is_active
+                AND r.is_blocking
+                AND (r.effective_from IS NULL OR r.effective_from <= CURRENT_DATE)
+                AND (r.effective_to IS NULL OR r.effective_to >= CURRENT_DATE)
+              LIMIT 1`,
+            [
+              actor.userId,
+              permissionCode,
+              target.schema,
+              target.table,
+              target.id,
+            ],
+          );
+          if (sod.rows.length > 0) {
+            throw new Error(`SOD_POLICY_BLOCKED: ${permissionCode}`);
+          }
+        }
         const result = await work(client);
         // Link the successful action into the append-only history inside the
         // same transaction (SEC-03). Authorization itself was already enforced

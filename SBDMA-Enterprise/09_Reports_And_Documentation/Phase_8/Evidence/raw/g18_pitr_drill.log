@@ -1,0 +1,52 @@
+2026-12-11 10:21:07.633 +03 [2472] LOG:  starting PostgreSQL 17.2 on x86_64-windows, compiled by msvc-19.42.34435, 64-bit
+2026-12-11 10:21:07.639 +03 [2472] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-12-11 10:21:07.828 +03 [1868] LOG:  database system was interrupted; last known up at 2026-12-11 09:56:33 +03
+2026-12-11 10:21:17.842 +03 [1868] LOG:  syncing data directory (fsync), elapsed time: 10.01 s, current path: ./base/29252/31027
+2026-12-11 10:21:19.951 +03 [964] FATAL:  the database system is starting up
+2026-12-11 10:21:22.150 +03 [5992] FATAL:  the database system is starting up
+The system cannot find the file specified.
+2026-12-11 10:21:23.378 +03 [1868] LOG:  starting backup recovery with redo LSN 0/8000028, checkpoint LSN 0/8000080, on timeline ID 1
+        1 file(s) copied.
+2026-12-11 10:21:23.520 +03 [1868] LOG:  could not stat file "pg_wal/RECOVERYXLOG": No such file or directory
+2026-12-11 10:21:23.520 +03 [1868] DETAIL:  "restore_command" returned a zero exit status, but stat() failed.
+2026-12-11 10:21:23.524 +03 [1868] LOG:  starting point-in-time recovery to 2026-12-11 09:56:35+03
+2026-12-11 10:21:23.549 +03 [1868] LOG:  redo starts at 0/8000028
+2026-12-11 10:21:23.567 +03 [1868] LOG:  completed backup recovery with redo LSN 0/8000028 and end LSN 0/8000158
+2026-12-11 10:21:23.567 +03 [1868] LOG:  consistent recovery state reached at 0/8000158
+2026-12-11 10:21:23.568 +03 [2472] LOG:  database system is ready to accept read-only connections
+        1 file(s) copied.
+2026-12-11 10:21:23.725 +03 [1868] LOG:  could not stat file "pg_wal/RECOVERYXLOG": No such file or directory
+2026-12-11 10:21:23.725 +03 [1868] DETAIL:  "restore_command" returned a zero exit status, but stat() failed.
+2026-12-11 10:21:23.736 +03 [1868] LOG:  recovery stopping before commit of transaction 5490, time 2026-12-11 09:58:46.337758+03
+2026-12-11 10:21:23.736 +03 [1868] LOG:  redo done at 0/9000218 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.18 s
+The system cannot find the file specified.
+2026-12-11 10:21:23.780 +03 [1868] LOG:  selected new timeline ID: 2
+The system cannot find the file specified.
+2026-12-11 10:21:23.986 +03 [1868] LOG:  archive recovery complete
+2026-12-11 10:21:24.001 +03 [10388] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-11 10:21:24.059 +03 [10388] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.009 s, sync=0.015 s, total=0.061 s; sync files=5, longest=0.005 s, average=0.003 s; distance=16384 kB, estimate=16384 kB; lsn=0/9000218, redo lsn=0/9000218
+2026-12-11 10:21:24.135 +03 [2472] LOG:  database system is ready to accept connections
+2026-12-11 10:21:39.521 +03 [2472] LOG:  received fast shutdown request
+2026-12-11 10:21:39.525 +03 [2472] LOG:  aborting any active transactions
+2026-12-11 10:21:39.566 +03 [2472] LOG:  background worker "logical replication launcher" (PID 10524) exited with exit code 1
+2026-12-11 10:21:39.567 +03 [10388] LOG:  shutting down
+2026-12-11 10:21:39.569 +03 [10388] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 10:21:39.624 +03 [10388] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.024 s, sync=0.013 s, total=0.057 s; sync files=7, longest=0.003 s, average=0.002 s; distance=0 kB, estimate=14746 kB; lsn=0/90002C8, redo lsn=0/90002C8
+2026-12-11 10:21:39.654 +03 [2472] LOG:  database system is shut down
+
+=====================================================================
+PITR DRILL RESULT (Phase 8 / G-18)
+=====================================================================
+Base backup: D:\SBDMA\_local\phase8_logs\pitr_base (92.57 MB, 46.1 s)
+Marker before backup: id=1 note=before-base-backup at 2026-12-11 09:56:31.282529+03
+Marker after backup:  id=2 note=after-base-backup  at 2026-12-11 09:58:46.314432+03
+Recovery target time: 2026-12-11 09:56:35+03
+Restore port: 55433, target dir removed after drill
+Recovery stopped before commit tx 5490 at 2026-12-11 09:58:46.337758+03
+Promoted timeline: 2
+Rows after restore: 1 (id=1 before-base-backup only); after marker absent
+pg_is_in_recovery=false
+Measured RTO: 16.50 s (postmaster start 10:21:07.633 -> ready 10:21:24.135)
+Archive: archived_count=7, failed_count=0 (as of drill completion)
+RPO bound configured by archive_timeout: <= 60 s; measured restore point 09:56:35 vs last pre-target commit 09:56:31 = 0 s data loss
+=====================================================================

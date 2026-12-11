@@ -30,6 +30,10 @@ coverage/
 npm-debug.log*
 yarn-error.log*
 
+# Playwright runtime artifacts (Phase 9 E2E)
+test-results/
+playwright-report/
+
 # Python / tooling caches (future use)
 __pycache__/
 .venv/

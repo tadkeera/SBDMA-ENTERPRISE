@@ -23,6 +23,12 @@
 | `raw/pwa_typecheck_after_upgrade.log` | فحص الأنواع بعد ترقية Vite/Vitest/Router |
 | `raw/pwa_test_after_upgrade.log` | Vitest ‏12/12 بعد الترقية |
 | `raw/pwa_build_after_upgrade.log` | بناء Vite 8 الإنتاجي |
+| `raw/g18_pitr_drill.log` | اختبار PITR فعلي: قاعدة أساسية 92.57MB/46.1s، استعادة إلى `2026-12-11 09:56:35+03` على Timeline 2، ‏`rows=1` و`has_after_marker=0`، RTO ‏16.50s |
+| `raw/g18_rate_limit.log` | تحديد المعدل فعليًا: 10 محاولات دخول `401` ثم `429`، و`/health/live` دائمًا `200` |
+| `raw/g18_sod_verification.log` | مصفوفة v1.0 ‏`APPROVED`، 8 قواعد `SOD-*` نشطة، منع الاعتماد الذاتي `SEGREGATION_OF_DUTIES_VIOLATION` ومنع نفس الكيان `SOD_POLICY_BLOCKED` |
+| `raw/g18_monitoring_metrics.log` | لقطة رصد من `ops.monitoring_metrics`: ‏`status=OK`، ‏`matrix_v1=APPROVED`، ‏`active_sod_rules=8`، ‏`wal_failed=0` |
+| `raw/g18_backup_basebackup.log` | نسخة أساسية `base_20261211_103810`: ‏76.63MB في 48.14s مع `backup_label=True` |
+| `raw/g18_restore_drill_weekly.log` | اختبار استعادة أسبوعي: نسخ واستعادة في 12.06s وتطابق الأعداد ثم حذف قاعدة الحفر |
 
 ## أدوات إعادة التنفيذ
 
@@ -30,16 +36,23 @@
 |---|---|
 | `../Tools/g17_load_test.mjs` | مولّد الحمل (5 عمال، 20 ثانية، مزيج قراءة) |
 | `../Tools/g17_setup_user.cjs` | إعادة تعيين كلمة مرور مستخدم اختباري مؤقتة — لا تُكتب على القرص |
+| `../../../06_Testing_Validation/Phase_8/monitoring.ps1` | فحص الرصد الدوري (كل 15 دقيقة) |
+| `../../../06_Testing_Validation/Phase_8/backup_pitr.ps1` | النسخ الأساسي اليومي عبر `pg_basebackup` |
+| `../../../06_Testing_Validation/Phase_8/restore_drill.ps1` | اختبار الاستعادة الأسبوعي مع مطابقة الأعداد |
+| `../../../06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql` | فحوص المصفوفة وSoD والاعتماد الذاتي |
+| `../PHASE_8_APPROVAL_RECORD.md` | سجل اعتماد وإغلاق المرحلة 8 وقرارات المالك |
 
-## الترحيل المرتبط
+## الترحيلات المرتبطة
 
-`../../../05_Security_Authorization/Database/SBDMA_Phase8_Audit_Immutability_v1.0.sql`
+- `../../../05_Security_Authorization/Database/SBDMA_Phase8_Audit_Immutability_v1.0.sql`
+- `../../../05_Security_Authorization/Database/SBDMA_Phase8_Matrix_SoD_Activation_v1.0.sql`
+- `../../../05_Security_Authorization/Database/SBDMA_Phase8_Monitoring_Metrics_v1.0.sql`
 
 ## حدود الأدلة
 
 - قياسات الحمل على جهاز تطوير محلي عبر loopback؛ ليست ضمان سعة إنتاجية.
-- لا PITR/WAL؛ النسخ المنطقي هو خط الأساس الحالي.
-- المراجعة الأمنية داخلية؛ لا اختبار اختراق خارجي ولا Playwright E2E بعد.
+- PITR/WAL مفعّل (`archive_mode=on`، `archive_timeout=60s`) ومختبر باستعادة فعلية؛ أهداف الإنتاج النهائية لـRPO/RTO تحتاج تأكيد المالك.
+- المراجعة الأمنية داخلية؛ اختبار الاختراق الخارجي مؤجل بقرار المالك إلى ما قبل الإطلاق الإنتاجي، وPlaywright E2E منوط بـPhase 9.
 - أدلة الحمل استُخدم فيها مستخدم اختباري اصطناعي وكلمة مرور مؤقتة لم تُسجَّل.
 - ملف النسخة `sbdma_test_phase8.dump` بقي خارج المستودع في `_local/phase8_logs/` (569,630 بايت) لأنه ليس أصلاً مصدرياً.
 

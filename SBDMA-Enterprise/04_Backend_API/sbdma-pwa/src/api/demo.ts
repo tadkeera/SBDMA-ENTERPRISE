@@ -490,7 +490,7 @@ function route(method: string, path: string, body: unknown): unknown {
     ];
   }
   if (method === 'GET' && path === '/security/matrix/versions') {
-    return [{ version: 'v1.0', status: 'DRAFT' }];
+    return [{ version: 'v1.0', status: 'APPROVED' }];
   }
 
   // SIAMED integration.

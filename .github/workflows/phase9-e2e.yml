@@ -1,0 +1,42 @@
+name: Phase 9 E2E (Playwright)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  e2e-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: SBDMA-Enterprise/04_Backend_API/sbdma-pwa/package-lock.json
+
+      - name: npm ci
+        working-directory: SBDMA-Enterprise/04_Backend_API/sbdma-pwa
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Playwright Chromium
+        working-directory: SBDMA-Enterprise/04_Backend_API/sbdma-pwa
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright E2E (demo mode)
+        working-directory: SBDMA-Enterprise/04_Backend_API/sbdma-pwa
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            SBDMA-Enterprise/04_Backend_API/sbdma-pwa/playwright-report
+            SBDMA-Enterprise/04_Backend_API/sbdma-pwa/test-results
+          retention-days: 7
+          if-no-files-found: ignore
