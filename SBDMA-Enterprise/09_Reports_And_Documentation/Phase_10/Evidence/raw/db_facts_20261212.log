@@ -1,0 +1,30 @@
+﻿SBDMA Phase 10 - DB facts verification 2026-12-12
+database=sbdma_test
+schemas=20
+tables=93
+users=35 staff=34 roles=33 permissions=141 screens=72 role_screens=90
+matrix=APPROVED
+sod_active=8
+fk=174
+workflow_tables=7
+delegation_tables=0
+ri_roles=0
+audit=832 security=66 action_history=255
+audit=4
+complaints=1
+core=9
+documents=5
+engine=6
+inspection=5
+integration=6
+laboratory=3
+logistics=6
+mdm=7
+ops=2
+recall=2
+ref=7
+regulatory=6
+sampling=3
+security=10
+transport=4
+workflow=7
