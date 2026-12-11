@@ -1,0 +1,25 @@
+﻿=== SBDMA Phase 9 - Gates Rerun (G-04/G-06/G-08/G-14/G-15 spot verification) ===
+timestamp=2026-12-12 01:51:52
+=== object counts ===
+tables=93
+foreign_keys=174
+triggers=158
+functions_app_schemas=34
+matrix_v1=APPROVED
+active_sod=8
+audit_events=827 security_events=66 users=35
+=== SoD verification (Phase 8 script) ===
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql:47: NOTICE:  PASS: matrix APPROVED, 8 active SOD-* rules, all permission codes exist
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql:88: NOTICE:  PASS: self-approval blocked (SEGREGATION_OF_DUTIES_VIOLATION)
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql:136: NOTICE:  PASS: same-entity paired action blocked (SOD_POLICY_BLOCKED)
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql:136: NOTICE:  PASS: different-entity paired action allowed
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_8/SBDMA_Phase8_SoD_Verification_v1.0.sql:140: NOTICE:  ALL PHASE 8 SOD CHECKS PASSED
+sod_exit=0
+=== audit immutability probe (UPDATE must be rejected, rolled back) ===
+BEGIN
+ERROR:  AUDIT_APPEND_ONLY: UPDATE is forbidden on audit.security_events
+CONTEXT:  PL/pgSQL function audit.deny_mutation() line 3 at RAISE
+probe_exit=1 (non-zero with AUDIT_APPEND_ONLY expected)
+=== weekly restore drill (restore_drill.ps1) ===
+2026-12-12T01:52:02.7414449+03:00 status=OK source_db=sbdma_test drill_db=sbdma_restore_drill_20261212_015154 dump_mb=0.55 elapsed_s=7.84 counts_users_events_security_approvals_tables=35,827,66,21,93 drill_db_dropped=true
+restore_drill_exit=0

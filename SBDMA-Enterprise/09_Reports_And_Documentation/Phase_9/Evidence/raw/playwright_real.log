@@ -1,0 +1,12 @@
+
+> sbdma-pwa@1.0.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium-real] ظ║ e2e\real.spec.ts:18:1 ظ║ real login opens dashboard, navigates inventory and logs out (7.2s)
+
+  1 passed (14.2s)
+
+e2e_exit=0
