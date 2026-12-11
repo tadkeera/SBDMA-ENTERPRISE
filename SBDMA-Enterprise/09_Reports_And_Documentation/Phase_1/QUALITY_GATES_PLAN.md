@@ -249,4 +249,4 @@
 | G-12 | **PASS** |
 | G-14 (بدء) | **بدأ ومستمر** — الاكتمال في Phase 8/9 |
 
-التفصيل: `Phase_5/PHASE_5_REPORT.md` (بانتظار اعتماد مالك المشروع).
+التفصيل: `Phase_5/PHASE_5_REPORT.md`. اعتمد مالك المشروع إغلاق Phase 5 بتاريخ 2026-12-11 (`Phase_5/PHASE_5_APPROVAL_RECORD.md`).
