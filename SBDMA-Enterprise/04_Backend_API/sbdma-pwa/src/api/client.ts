@@ -1,0 +1,264 @@
+const BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
+  'http://localhost:3000/api/v1';
+
+const TOKEN_KEY = 'sbdma_token';
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function getStoredToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setStoredToken(token: string | null): void {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
+export function newIdempotencyKey(prefix = 'key'): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
+interface RequestOptions {
+  body?: unknown;
+  idempotencyKey?: string;
+  auth?: boolean;
+}
+
+async function request<T>(
+  method: string,
+  path: string,
+  opts: RequestOptions = {},
+): Promise<T> {
+  const headers: Record<string, string> = {};
+  const token = opts.auth === false ? null : getStoredToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey;
+  let body: string | undefined;
+  if (opts.body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(opts.body);
+  }
+  const res = await fetch(`${BASE_URL}${path}`, { method, headers, body });
+  const text = await res.text();
+  let parsed: unknown = null;
+  if (text) {
+    try {
+      parsed = JSON.parse(text) as unknown;
+    } catch {
+      parsed = text;
+    }
+  }
+  if (!res.ok) {
+    const errObj = (
+      parsed as { error?: { code?: string; message?: string } } | null
+    )?.error;
+    const code =
+      errObj?.code ??
+      (parsed as { code?: string } | null)?.code ??
+      'HTTP_ERROR';
+    throw new ApiError(res.status, code, errObj?.message ?? code);
+  }
+  return parsed as T;
+}
+
+export const api = {
+  get<T>(path: string): Promise<T> {
+    return request<T>('GET', path);
+  },
+  post<T>(path: string, body?: unknown, opts?: RequestOptions): Promise<T> {
+    return request<T>('POST', path, { ...opts, body });
+  },
+  patch<T>(path: string, body?: unknown, opts?: RequestOptions): Promise<T> {
+    return request<T>('PATCH', path, { ...opts, body });
+  },
+};
+
+export interface ActorDto {
+  userId: string;
+  staffId: string;
+  permissions: string[];
+}
+
+export type LoginResult =
+  | {
+      status: 'SUCCESS';
+      accessToken: string;
+      userId: string;
+      staffId: string;
+      mustChangePassword: boolean;
+    }
+  | { status: 'MFA_REQUIRED'; mfaToken: string };
+
+type Row = Record<string, unknown>;
+
+export const authApi = {
+  login: (username: string, password: string, mfaCode?: string) =>
+    request<LoginResult>('POST', '/auth/login', {
+      body: { username, password, mfaCode },
+      auth: false,
+    }),
+  completeMfa: (mfaToken: string, code: string) =>
+    request<Extract<LoginResult, { status: 'SUCCESS' }>>(
+      'POST',
+      '/auth/login/mfa',
+      { body: { mfaToken, code }, auth: false },
+    ),
+  logout: () => api.post('/auth/logout'),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    api.post('/auth/change-password', { currentPassword, newPassword }),
+  enrollMfa: () =>
+    api.post<{ secret: string; otpauthUrl: string }>('/auth/mfa/enroll'),
+  confirmMfa: (code: string) => api.post('/auth/mfa/confirm', { code }),
+  disableMfa: (password: string, code: string) =>
+    api.post('/auth/mfa/disable', { password, code }),
+  redeemReset: (token: string, newPassword: string) =>
+    request('POST', '/auth/password-reset/redeem', {
+      body: { token, newPassword },
+      auth: false,
+    }),
+};
+
+export const meApi = {
+  me: () => api.get<ActorDto>('/me'),
+  permissions: () => api.get<{ permissions: string[] }>('/me/permissions'),
+};
+
+export const masterDataApi = {
+  organizations: () => api.get<Row[]>('/master-data/organizations'),
+  facilities: () => api.get<Row[]>('/master-data/facilities'),
+  importers: () => api.get<Row[]>('/master-data/importers'),
+  products: () => api.get<Row[]>('/master-data/products'),
+  registrations: () => api.get<Row[]>('/master-data/registrations'),
+  createManufacturer: (body: unknown) => api.post('/master-data/manufacturers', body),
+  createImporter: (body: unknown) => api.post('/master-data/importers', body),
+  createProduct: (body: unknown) => api.post('/master-data/products', body),
+  createRegistration: (body: unknown) => api.post('/master-data/registrations', body),
+  updateRegistration: (id: string, body: unknown) =>
+    api.patch(`/master-data/registrations/${id}`, body),
+};
+
+export const inventoryApi = {
+  accounts: (params: { lot_id?: string; location_id?: string }) => {
+    const qs = new URLSearchParams();
+    if (params.lot_id) qs.set('lot_id', params.lot_id);
+    if (params.location_id) qs.set('location_id', params.location_id);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return api.get<{ data: Row[]; meta: Record<string, unknown> }>(
+      `/inventory/accounts${suffix}`,
+    );
+  },
+  receive: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/receipts', body, { idempotencyKey }),
+  placeHold: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/holds', body, { idempotencyKey }),
+  partialRelease: (holdId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/holds/${holdId}/partial-release`, body, { idempotencyKey }),
+  shipments: () => api.get<Row[]>('/inventory/shipments'),
+  createShipment: (body: unknown) => api.post('/inventory/shipments', body),
+};
+
+export const transportApi = {
+  approveAndReserve: (permitId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/transport/permits/${permitId}/approve-and-reserve`, body, {
+      idempotencyKey,
+    }),
+  createManifest: (permitId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/transport/permits/${permitId}/manifests`, body, { idempotencyKey }),
+  dispatch: (manifestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/transport/manifests/${manifestId}/dispatch`, body, { idempotencyKey }),
+  receipt: (body: unknown, idempotencyKey: string) =>
+    api.post('/transport/receipts', body, { idempotencyKey }),
+  unreserve: (lineId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/transport/permit-lines/${lineId}/unreserve`, body, { idempotencyKey }),
+};
+
+export const laboratoryApi = {
+  createResult: (body: unknown) => api.post('/laboratory/results', body),
+  review: (resultId: string, body?: unknown) =>
+    api.post(`/laboratory/results/${resultId}/review`, body ?? {}),
+  approve: (resultId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/laboratory/results/${resultId}/approve`, body, { idempotencyKey }),
+  disposition: (resultId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/laboratory/results/${resultId}/disposition`, body, { idempotencyKey }),
+};
+
+export const workflowApi = {
+  decide: (approvalId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/workflow/approvals/${approvalId}/decide`, body, { idempotencyKey }),
+  tasks: () => api.get<Row[]>('/workflow/tasks'),
+  approvals: () => api.get<Row[]>('/workflow/approvals'),
+};
+
+export const inspectionApi = {
+  list: () => api.get<Row[]>('/inspection/inspections'),
+  get: (id: string) => api.get<Row>(`/inspection/inspections/${id}`),
+  create: (body: unknown) => api.post('/inspection/inspections', body),
+  start: (id: string) => api.post(`/inspection/inspections/${id}/start`),
+  team: (id: string, body: unknown) =>
+    api.post(`/inspection/inspections/${id}/team`, body),
+  violation: (id: string, body: unknown) =>
+    api.post(`/inspection/inspections/${id}/violations`, body),
+  complete: (id: string) => api.post(`/inspection/inspections/${id}/complete`),
+};
+
+export const complaintsApi = {
+  list: () => api.get<Row[]>('/complaints/cases'),
+  create: (body: unknown) => api.post('/complaints/cases', body),
+};
+
+export const documentsApi = {
+  list: () => api.get<Row[]>('/documents'),
+  create: (body: unknown) => api.post('/documents', body),
+};
+
+export const securityApi = {
+  listUsers: () => api.get<Row[]>('/security/users'),
+  createUser: (body: unknown) => api.post('/security/users', body),
+  effectivePermissions: (userId: string) =>
+    api.get<Row>(`/security/users/${userId}/effective-permissions`),
+  assignRoles: (userId: string, body: unknown) =>
+    api.post(`/security/users/${userId}/roles`, body),
+  revokeRole: (userId: string, body: unknown) =>
+    api.post(`/security/users/${userId}/roles/revoke`, body),
+  setStatus: (userId: string, body: unknown) =>
+    api.patch(`/security/users/${userId}/status`, body),
+  issueReset: (userId: string) =>
+    api.post(`/security/users/${userId}/password-reset`),
+  listRoles: () => api.get<Row[]>('/security/roles'),
+  createRole: (body: unknown) => api.post('/security/roles', body),
+  setRolePermissions: (roleId: string, body: unknown) =>
+    api.post(`/security/roles/${roleId}/permissions`, body),
+  matrixScreens: () => api.get<Row[]>('/security/matrix/screens'),
+  matrixVersions: () => api.get<Row[]>('/security/matrix/versions'),
+};
+
+export const integrationApi = {
+  createBatch: (body: unknown) => api.post('/integration/siamed/batches', body),
+  listBatches: () => api.get<Row[]>('/integration/siamed/batches'),
+  getBatch: (id: string) => api.get<Row>(`/integration/siamed/batches/${id}`),
+  stageRows: (id: string, body: unknown) =>
+    api.post(`/integration/siamed/batches/${id}/rows`, body),
+  listRows: (id: string) =>
+    api.get<Row[]>(`/integration/siamed/batches/${id}/rows?limit=100`),
+  validate: (id: string) => api.post(`/integration/siamed/batches/${id}/validate`),
+  dryRun: (id: string) => api.post(`/integration/siamed/batches/${id}/dry-run`),
+  reviewRow: (id: string, rowId: string, body: unknown) =>
+    api.post(`/integration/siamed/batches/${id}/rows/${rowId}/review`, body),
+  approve: (id: string) => api.post(`/integration/siamed/batches/${id}/approve`),
+  commit: (id: string) => api.post(`/integration/siamed/batches/${id}/commit`),
+  rollback: (id: string) => api.post(`/integration/siamed/batches/${id}/rollback`),
+  notifications: () => api.get<Row[]>('/integration/notifications'),
+  markRead: (id: string) => api.post(`/integration/notifications/${id}/read`),
+  publishOutbox: (body?: unknown) => api.post('/integration/outbox/publish', body ?? {}),
+};

@@ -1,0 +1,10 @@
+﻿npm.cmd : npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster 
+implementation
+At line:1 char:230
++ ... == NPM INSTALL ==="; & $npm install --no-audit --no-fund 2>&1 | Tee-O ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn deprec... implementation:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+added 188 packages in 3m

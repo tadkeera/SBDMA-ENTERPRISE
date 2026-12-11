@@ -1,0 +1,10 @@
+SBDMA Phase 7 - PWA preview smoke
+Date: 
+2026-12-11
+Preview: vite preview http://127.0.0.1:4173/
+
+http=200
+rtl_ok=True
+title_ok=True
+bundle_ebda3_hits=1
+stopped_after_test=True
