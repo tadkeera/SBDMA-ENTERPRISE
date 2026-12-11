@@ -19,6 +19,17 @@
 | `raw/phase5_startup_smoke.log` | دخان HTTP تكامل 22/22 (كل الشرائح) |
 | `raw/phase5_startup_stdout.log` / `phase5_startup_stderr.log` | سجلات التطبيق الخام أثناء الدخان |
 
+## أدلة استكمال Phase 5b
+
+| الملف | المحتوى |
+|---|---|
+| `raw/phase5b_authz_typecheck.log` / `phase5b_authz_lint.log` / `phase5b_authz_build.log` | فحص وبناء ولينت بعد الاستكمال |
+| `raw/phase5b_authz_test.log` | Jest ‏55/55 في 13 حزمة |
+| `raw/phase5b_openapi_validate.log` | تحقق العقد بعد إضافة كل مسارات 5b |
+| `raw/phase5b_support_apply.log` | تطبيق ترحيل دعم Phase 5b |
+| `raw/phase5b_startup_smoke.log` | دخان HTTP ‏35/35 شامل الشرائح المتبقية |
+| `raw/phase5b_startup_stdout.log` / `phase5b_startup_stderr.log` | سجلات التطبيق الخام لدخان 5b |
+
 ## حدود الأدلة
 
 - كل التنفيذ محلي عبر Node.js دون Docker على PostgreSQL `127.0.0.1:55432` فقط، ببيانات اصطناعية مولدة لكل تشغيل.

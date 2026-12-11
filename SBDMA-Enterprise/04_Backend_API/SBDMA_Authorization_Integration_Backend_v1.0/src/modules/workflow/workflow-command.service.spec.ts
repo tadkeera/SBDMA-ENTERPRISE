@@ -38,9 +38,15 @@ describe('WorkflowCommandService.decideApproval', () => {
       ),
     };
     const outbox = { record: jest.fn().mockResolvedValue(undefined) };
+    const db = {
+      query: jest.fn().mockResolvedValue({
+        rows: [{ id: 'task-1', title: 'smoke task' }],
+      }),
+    };
     const service = new WorkflowCommandService(
       runner as never,
       outbox as never,
+      db as never,
     );
 
     const result = await service.decideApproval(actor, {
@@ -64,6 +70,26 @@ describe('WorkflowCommandService.decideApproval', () => {
     expect(outbox.record).toHaveBeenCalledWith(
       client,
       expect.objectContaining({ eventType: 'workflow.approval.decided' }),
+    );
+  });
+
+  it('lists only tasks assigned to or by the actor', async () => {
+    const db = {
+      query: jest.fn().mockResolvedValue({
+        rows: [{ id: 'task-1', title: 'smoke task' }],
+      }),
+    };
+    const service = new WorkflowCommandService(
+      {} as never,
+      {} as never,
+      db as never,
+    );
+    await expect(service.listTasks(actor)).resolves.toEqual([
+      { id: 'task-1', title: 'smoke task' },
+    ]);
+    expect(db.query).toHaveBeenCalledWith(
+      expect.stringContaining('assigned_to = $1 OR assigned_by = $1'),
+      ['approver-1'],
     );
   });
 });

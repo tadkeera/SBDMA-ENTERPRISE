@@ -114,6 +114,16 @@ export class TransportReceiptDto {
   evidenceDocumentIds?: string[];
 }
 
+export class UnreserveDto {
+  @IsString()
+  @Matches(QUANTITY_PATTERN)
+  quantity: string;
+
+  @IsString()
+  @MinLength(3)
+  reason: string;
+}
+
 @Controller('transport')
 export class TransportController {
   constructor(private readonly transport: TransportCommandService) {}
@@ -194,5 +204,22 @@ export class TransportController {
       evidenceDocumentIds: dto.evidenceDocumentIds,
       idempotencyKey: requireIdempotencyKey(key),
     });
+  }
+
+  @Post('permit-lines/:lineId/unreserve')
+  @RequirePermission('transport.cancel_reservation')
+  async unreserve(
+    @Actor() actor: AuthenticatedActor,
+    @Param('lineId') lineId: string,
+    @Body() dto: UnreserveDto,
+    @Headers('idempotency-key') key?: string,
+  ) {
+    const transactionId = await this.transport.unreserveStock(actor, {
+      permitLineId: lineId,
+      quantity: Number(dto.quantity),
+      reason: dto.reason,
+      idempotencyKey: requireIdempotencyKey(key),
+    });
+    return { transactionId, permitLineId: lineId, quantity: dto.quantity };
   }
 }

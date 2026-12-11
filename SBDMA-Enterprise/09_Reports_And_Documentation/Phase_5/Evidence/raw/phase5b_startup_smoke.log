@@ -1,0 +1,55 @@
+SBDMA Phase 5 - domain APIs startup smoke
+Date: 2026-12-11
+App: node dist/main.js (isolated Authorization package, local DB auth, Phase 5 slices)
+Database: 127.0.0.1:55432/sbdma_test (credentials held in shell env only, never logged)
+process_exited_early=False
+failures=0
+
+STEP live_public PASS http=200
+STEP login_admin PASS http=201
+STEP me_endpoint PASS http=200
+STEP masterdata_facilities PASS http=200
+STEP inventory_receive PASS http=201
+STEP inventory_receive_replay_same_tx PASS http=201 same=True
+STEP inventory_place_hold PASS http=201
+STEP inventory_partial_release PASS http=201
+STEP inventory_accounts PASS http=200
+STEP missing_idempotency_key_400 PASS http=400
+STEP excessive_hold_409 PASS http=409 body={"error":{"code":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","message":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","retryable":false},"meta":{"request_id":"76a4f65e-0c2b-49a4-a231-
+STEP transport_approve_and_reserve PASS http=201
+STEP transport_create_manifest PASS http=201
+STEP transport_dispatch_manifest PASS http=201
+STEP transport_receipt PASS http=201
+STEP transport_unreserve_line PASS http=201 body={"transactionId":"85563e70-61bb-4a00-95a9-59ed5cedfd62","permitLineId":"adbcf881-6c03-4f57-a4dd-bece9ce7243c","quantity":"40"}
+STEP laboratory_approve PASS http=201
+STEP laboratory_disposition_release PASS http=201
+STEP workflow_decide PASS http=201
+STEP inspection_create PASS http=201 body={"inspectionId":"b5771ee0-e3a9-4694-af25-0ad2c5bdf266"}
+STEP inspection_start PASS http=201
+STEP inspection_add_team_member PASS http=201
+STEP inspection_add_violation PASS http=201
+STEP inspection_complete PASS http=201
+STEP complaint_create PASS http=201
+STEP document_create PASS http=201
+STEP masterdata_create_manufacturer PASS http=201 body={"manufacturerId":"74f529ae-fb32-4cf3-8420-553c3f28ed9e"}
+STEP masterdata_create_importer PASS http=201
+STEP masterdata_create_product_draft PASS http=201
+STEP masterdata_create_registration_draft PASS http=201 body={"registrationId":"3dc21efc-646a-4dff-8259-3e0c98bcf88a"}
+STEP masterdata_patch_registration PASS http=200
+STEP inventory_create_shipment PASS http=201 body={"shipmentId":"1453c88e-6236-405b-b099-3a7f35ea47cc"}
+STEP admin_create_analyst_user PASS http=201
+STEP admin_create_reviewer_user PASS http=201
+STEP login_analyst PASS http=201
+STEP laboratory_create_result_by_analyst PASS http=201 body={"resultId":"f357ba20-e79a-4e6e-a6d2-6c5ebdc36273"}
+STEP login_reviewer PASS http=201
+STEP laboratory_review_by_reviewer PASS http=201
+STEP laboratory_review_self_blocked_409 PASS http=409 body={"error":{"code":"SEGREGATION_OF_DUTIES_VIOLATION","message":"SEGREGATION_OF_DUTIES_VIOLATION","retryable":false},"meta":{"request_id":"09f7
+STEP laboratory_approve_api_created_result PASS http=201
+STEP workflow_list_tasks PASS http=200
+STEP workflow_list_approvals PASS http=200
+STEP regulatory_create_decision PASS http=201 body={"decisionId":"0040ad86-3ba8-49f6-926f-e7abff6ed107"}
+STEP regulatory_list_decisions PASS http=200
+STEP regulatory_create_restriction PASS http=201
+STEP recall_destruction PASS http=201 body={"transactionId":"7bd05460-9194-43f3-9c85-82d29dacbebe","recallId":"62f666cc-e5b9-4380-bded-c242f06e16f2","quantity":"10"}
+STEP no_secrets_in_app_logs PASS hits=0
+stopped_after_test=True

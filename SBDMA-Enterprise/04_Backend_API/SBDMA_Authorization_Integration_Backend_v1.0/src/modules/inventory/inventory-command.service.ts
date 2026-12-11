@@ -3,6 +3,7 @@ import { PoolClient } from 'pg';
 import { AuthenticatedActor } from '../../common/auth/actor.decorator';
 import { AuthorizationCommandRunner } from '../../common/authz/authorization-command.runner';
 import { DatabaseService } from '../../common/database/database.service';
+import { OutboxService } from '../../common/outbox/outbox.service';
 
 export interface ListAccountsQuery {
   lotId?: string;
@@ -16,6 +17,7 @@ export class InventoryCommandService {
   constructor(
     private readonly runner: AuthorizationCommandRunner,
     private readonly db: DatabaseService,
+    private readonly outbox: OutboxService,
   ) {}
 
   receiveStock(actor: AuthenticatedActor, input: {
@@ -120,6 +122,83 @@ export class InventoryCommandService {
       page: query.page,
       pageSize: query.pageSize,
     };
+  }
+
+  createShipment(
+    actor: AuthenticatedActor,
+    input: {
+      shipmentNo: string;
+      importerId: string;
+      arrivalReference?: string;
+      arrivalDate?: string;
+      originCountryCode?: string;
+      portOfEntry?: string;
+      lines: Array<{ lotId: string; declaredQuantity: number; unitCode?: string }>;
+    },
+  ): Promise<{ shipmentId: string }> {
+    return this.runner.run(actor, 'import.create', {}, async (client) => {
+      await client.query('SELECT engine.require_permission($1)', ['import.create']);
+      const created = await client.query<{ id: string }>(
+        `INSERT INTO logistics.shipments(
+           shipment_no, importer_id, arrival_reference, arrival_date,
+           origin_country_code, port_of_entry, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id`,
+        [
+          input.shipmentNo,
+          input.importerId,
+          input.arrivalReference ?? null,
+          input.arrivalDate ?? null,
+          input.originCountryCode ?? null,
+          input.portOfEntry ?? null,
+          actor.userId,
+        ],
+      );
+      const shipmentId = created.rows[0].id;
+      for (const line of input.lines) {
+        await client.query(
+          `INSERT INTO logistics.shipment_lines(
+             shipment_id, lot_id, declared_quantity, unit_code)
+           VALUES ($1, $2, $3, $4)`,
+          [shipmentId, line.lotId, line.declaredQuantity, line.unitCode ?? null],
+        );
+      }
+      await client.query(
+        `INSERT INTO audit.security_events(
+           event_type, outcome, actor_user_id, request_id, reason_code, details)
+         VALUES ('ADMIN_SECURITY_CHANGE', 'SUCCESS', $1, $2, 'SHIPMENT_CREATED', $3::jsonb)`,
+        [
+          actor.userId,
+          actor.requestId,
+          JSON.stringify({ action: 'SHIPMENT_CREATED', shipmentId }),
+        ],
+      );
+      await this.outbox.record(client, {
+        aggregateSchema: 'logistics',
+        aggregateTable: 'shipments',
+        aggregateId: shipmentId,
+        eventType: 'inventory.shipment.registered',
+        payload: { shipmentId, shipmentNo: input.shipmentNo, lines: input.lines.length },
+      });
+      return { shipmentId };
+    });
+  }
+
+  async listShipments(
+    status?: string,
+    limit = 100,
+  ): Promise<Array<Record<string, unknown>>> {
+    const safeLimit = Math.min(200, Math.max(1, limit));
+    const result = await this.db.query(
+      `SELECT id, shipment_no, importer_id, arrival_reference, arrival_date,
+              origin_country_code, port_of_entry, status, created_at
+         FROM logistics.shipments
+        WHERE ($1::text IS NULL OR status = $1)
+        ORDER BY created_at DESC
+        LIMIT $2`,
+      [status ?? null, safeLimit],
+    );
+    return result.rows as Array<Record<string, unknown>>;
   }
 
   private async linkEvidence(

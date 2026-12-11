@@ -762,6 +762,612 @@ paths:
               schema: { $ref: "#/components/schemas/Collection" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /master-data/organizations:
+    get:
+      tags: [Security]
+      operationId: listOrganizations
+      responses:
+        "200":
+          description: Master organizations
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /master-data/facilities:
+    get:
+      tags: [Security]
+      operationId: listFacilities
+      responses:
+        "200":
+          description: Master facilities
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /master-data/importers:
+    get:
+      tags: [Security]
+      operationId: listImporters
+      responses:
+        "200":
+          description: Master importers
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createImporter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImporterCreateRequest" }
+      responses:
+        "201":
+          description: Importer created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /master-data/manufacturers:
+    post:
+      tags: [Security]
+      operationId: createManufacturer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ManufacturerCreateRequest" }
+      responses:
+        "201":
+          description: Manufacturer created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /master-data/products:
+    get:
+      tags: [Security]
+      operationId: listProducts
+      responses:
+        "200":
+          description: Master products
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createProductDraft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductCreateRequest" }
+      responses:
+        "201":
+          description: Product draft created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /master-data/registrations:
+    get:
+      tags: [Security]
+      operationId: listRegistrations
+      responses:
+        "200":
+          description: Product registrations
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createRegistrationDraft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationCreateRequest" }
+      responses:
+        "201":
+          description: Registration draft created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /master-data/registrations/{id}:
+    patch:
+      tags: [Security]
+      operationId: updateRegistrationDraft
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationUpdateRequest" }
+      responses:
+        "200":
+          description: Registration updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Registration not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /inventory/shipments:
+    get:
+      tags: [Inventory]
+      operationId: listShipments
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Shipments
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inventory]
+      operationId: createShipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShipmentCreateRequest" }
+      responses:
+        "201":
+          description: Shipment registered with its lines
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /laboratory/results:
+    post:
+      tags: [Laboratory]
+      operationId: createLaboratoryResult
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LabResultCreateRequest" }
+      responses:
+        "201":
+          description: Result recorded by the analyst
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Test order not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /laboratory/results/{resultId}/review:
+    post:
+      tags: [Laboratory]
+      operationId: reviewLaboratoryResult
+      parameters:
+        - in: path
+          name: resultId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LabReviewRequest" }
+      responses:
+        "201":
+          description: Result reviewed by an independent reviewer
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Result not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /transport/permit-lines/{lineId}/unreserve:
+    post:
+      tags: [Transport]
+      operationId: unreservePermitLine
+      parameters:
+        - in: path
+          name: lineId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UnreserveRequest" }
+      responses:
+        "201":
+          description: Reservation released
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Permit line not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /inspection/inspections:
+    get:
+      tags: [Inspection]
+      operationId: listInspections
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: facilityId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Inspections
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inspection]
+      operationId: createInspection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InspectionCreateRequest" }
+      responses:
+        "201":
+          description: Inspection created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /inspection/inspections/{id}:
+    get:
+      tags: [Inspection]
+      operationId: getInspection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Inspection detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Inspection not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /inspection/inspections/{id}/violations:
+    post:
+      tags: [Inspection]
+      operationId: addInspectionViolation
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InspectionViolationRequest" }
+      responses:
+        "201":
+          description: Violation recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /inspection/inspections/{id}/start:
+    post:
+      tags: [Inspection]
+      operationId: startInspection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Inspection started
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Inspection not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /inspection/inspections/{id}/complete:
+    post:
+      tags: [Inspection]
+      operationId: completeInspection
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Inspection completed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Inspection not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /inspection/inspections/{id}/team:
+    post:
+      tags: [Inspection]
+      operationId: addInspectionTeamMember
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InspectionTeamRequest" }
+      responses:
+        "201":
+          description: Team member assigned (idempotent)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /complaints/cases:
+    get:
+      tags: [Security]
+      operationId: listComplaintCases
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Complaint cases
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createComplaintCase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ComplaintCreateRequest" }
+      responses:
+        "201":
+          description: Complaint case created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /documents:
+    get:
+      tags: [Security]
+      operationId: listDocuments
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Documents
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createDocument
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DocumentCreateRequest" }
+      responses:
+        "201":
+          description: Document created with first version
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /workflow/tasks:
+    get:
+      tags: [Workflow]
+      operationId: listMyTasks
+      responses:
+        "200":
+          description: Tasks assigned to or by the caller
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /workflow/approvals:
+    get:
+      tags: [Workflow]
+      operationId: listMyApprovals
+      responses:
+        "200":
+          description: Approvals assigned to or requested by the caller
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /regulatory/decisions:
+    get:
+      tags: [Security]
+      operationId: listRegulatoryDecisions
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Regulatory decisions
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createRegulatoryDecision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegulatoryDecisionCreateRequest" }
+      responses:
+        "201":
+          description: Regulatory decision created (draft)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /regulatory/restrictions:
+    get:
+      tags: [Security]
+      operationId: listRegulatoryRestrictions
+      parameters:
+        - in: query
+          name: targetSchema
+          schema: { type: string }
+        - in: query
+          name: targetTable
+          schema: { type: string }
+        - in: query
+          name: targetId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Regulatory restrictions
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Security]
+      operationId: createRegulatoryRestriction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegulatoryRestrictionCreateRequest" }
+      responses:
+        "201":
+          description: Regulatory restriction created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
 components:
   securitySchemes:
     bearerAuth:
@@ -898,6 +1504,168 @@ components:
         permissionCodes:
           type: array
           items: { type: string }
+    ShipmentLineInput:
+      type: object
+      required: [lotId, declaredQuantity]
+      properties:
+        lotId: { type: string, format: uuid }
+        declaredQuantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        unitCode: { type: string }
+    ShipmentCreateRequest:
+      type: object
+      required: [shipmentNo, importerId, lines]
+      properties:
+        shipmentNo: { type: string }
+        importerId: { type: string, format: uuid }
+        arrivalReference: { type: string }
+        arrivalDate: { type: string, format: date }
+        originCountryCode: { type: string }
+        portOfEntry: { type: string }
+        lines:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/ShipmentLineInput" }
+    LabResultCreateRequest:
+      type: object
+      required: [testOrderId, testId]
+      properties:
+        testOrderId: { type: string, format: uuid }
+        testId: { type: string, format: uuid }
+        resultValue: { type: string }
+        resultUnit: { type: string }
+        specification: { type: string }
+    LabReviewRequest:
+      type: object
+      properties:
+        note: { type: string }
+    UnreserveRequest:
+      type: object
+      required: [quantity, reason]
+      properties:
+        quantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+    ManufacturerCreateRequest:
+      type: object
+      required: [nameEn]
+      properties:
+        nameAr: { type: string }
+        nameEn: { type: string }
+        countryCode: { type: string }
+    ImporterCreateRequest:
+      type: object
+      required: [nameAr]
+      properties:
+        nameAr: { type: string }
+        nameEn: { type: string }
+        localLicenseNo: { type: string }
+        governorateCode: { type: string }
+    ProductCreateRequest:
+      type: object
+      required: [tradeName]
+      properties:
+        tradeName: { type: string }
+        genericDisplayName: { type: string }
+        mahName: { type: string }
+    RegistrationCreateRequest:
+      type: object
+      required: [productId, siamedRegNo]
+      properties:
+        productId: { type: string, format: uuid }
+        siamedRegNo: { type: string }
+        manufacturerId: { type: string, format: uuid }
+        importerId: { type: string, format: uuid }
+        registrationDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+    RegistrationUpdateRequest:
+      type: object
+      properties:
+        localRegulatoryStatus: { type: string, enum: [UNREVIEWED, VALIDATED, RESTRICTED, SUSPENDED, CANCELLED] }
+        expiryDate: { type: string, format: date }
+        siamedStatus: { type: string }
+    InspectionCreateRequest:
+      type: object
+      required: [inspectionNo, facilityId, inspectionType]
+      properties:
+        inspectionNo: { type: string }
+        importerId: { type: string, format: uuid }
+        facilityId: { type: string, format: uuid }
+        inspectionType: { type: string }
+        plannedAt: { type: string, format: date-time }
+        leadInspectorId: { type: string, format: uuid }
+        teamStaffIds:
+          type: array
+          items: { type: string, format: uuid }
+    InspectionViolationRequest:
+      type: object
+      required: [severity, description]
+      properties:
+        violationCode: { type: string }
+        severity: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL] }
+        description: { type: string }
+        legalReference: { type: string }
+    InspectionTeamRequest:
+      type: object
+      required: [staffId]
+      properties:
+        staffId: { type: string, format: uuid }
+        teamRole: { type: string }
+    ComplaintCreateRequest:
+      type: object
+      required: [complaintNo, subject, description]
+      properties:
+        complaintNo: { type: string }
+        channel: { type: string }
+        complainantName: { type: string }
+        complainantContact: { type: string }
+        subject: { type: string }
+        description: { type: string }
+        relatedImporterId: { type: string, format: uuid }
+        relatedProductId: { type: string, format: uuid }
+        priority: { type: string, enum: [LOW, NORMAL, HIGH, URGENT] }
+    DocumentVersionInput:
+      type: object
+      required: [storageKey, originalFilename]
+      properties:
+        storageKey: { type: string }
+        originalFilename: { type: string }
+        mimeType: { type: string }
+        fileSizeBytes: { type: integer, minimum: 0 }
+        sha256: { type: string }
+    DocumentCreateRequest:
+      type: object
+      required: [title, version]
+      properties:
+        documentTypeCode: { type: string }
+        documentNo: { type: string }
+        title: { type: string }
+        issuer: { type: string }
+        issueDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        confidentiality: { type: string, enum: [PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED] }
+        version: { $ref: "#/components/schemas/DocumentVersionInput" }
+    RegulatoryDecisionCreateRequest:
+      type: object
+      required: [decisionNo, decisionType, title]
+      properties:
+        decisionNo: { type: string }
+        decisionType: { type: string }
+        title: { type: string }
+        description: { type: string }
+        effectiveFrom: { type: string, format: date }
+        effectiveTo: { type: string, format: date }
+        documentId: { type: string, format: uuid }
+    RegulatoryRestrictionCreateRequest:
+      type: object
+      required: [restrictionType, targetSchema, targetTable, targetId, reason]
+      properties:
+        restrictionType: { type: string }
+        targetSchema: { type: string }
+        targetTable: { type: string }
+        targetId: { type: string, format: uuid }
+        reason: { type: string }
+        decisionId: { type: string, format: uuid }
+        effectiveFrom: { type: string, format: date-time }
+        effectiveTo: { type: string, format: date-time }
     Collection:
       type: object
       properties:

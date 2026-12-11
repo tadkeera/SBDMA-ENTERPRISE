@@ -1,7 +1,9 @@
 import { Body, Controller, Get, Headers, Param, Post, Query } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import {
+  ArrayMinSize,
   IsArray,
+  IsDateString,
   IsInt,
   IsOptional,
   IsString,
@@ -117,6 +119,49 @@ export class ListAccountsQueryDto {
   page_size?: number;
 }
 
+export class ShipmentLineDto {
+  @IsUUID()
+  lotId: string;
+
+  @IsString()
+  @Matches(QUANTITY_PATTERN)
+  declaredQuantity: string;
+
+  @IsOptional()
+  @IsString()
+  unitCode?: string;
+}
+
+export class CreateShipmentDto {
+  @IsString()
+  shipmentNo: string;
+
+  @IsUUID()
+  importerId: string;
+
+  @IsOptional()
+  @IsString()
+  arrivalReference?: string;
+
+  @IsOptional()
+  @IsDateString()
+  arrivalDate?: string;
+
+  @IsOptional()
+  @IsString()
+  originCountryCode?: string;
+
+  @IsOptional()
+  @IsString()
+  portOfEntry?: string;
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ValidateNested({ each: true })
+  @Type(() => ShipmentLineDto)
+  lines: ShipmentLineDto[];
+}
+
 @Controller('inventory')
 export class InventoryController {
   constructor(
@@ -205,5 +250,32 @@ export class InventoryController {
       idempotencyKey: requireIdempotencyKey(key),
     });
     return { transactionId, holdId, quantity: dto.quantity };
+  }
+
+  @Get('shipments')
+  @RequirePermission('inventory.view')
+  shipments(@Query('status') status?: string, @Query('limit') limit?: string) {
+    return this.inventory.listShipments(status, Number(limit ?? 100));
+  }
+
+  @Post('shipments')
+  @RequirePermission('import.create')
+  createShipment(
+    @Actor() actor: AuthenticatedActor,
+    @Body() dto: CreateShipmentDto,
+  ) {
+    return this.inventory.createShipment(actor, {
+      shipmentNo: dto.shipmentNo,
+      importerId: dto.importerId,
+      arrivalReference: dto.arrivalReference,
+      arrivalDate: dto.arrivalDate,
+      originCountryCode: dto.originCountryCode,
+      portOfEntry: dto.portOfEntry,
+      lines: dto.lines.map((l) => ({
+        lotId: l.lotId,
+        declaredQuantity: Number(l.declaredQuantity),
+        unitCode: l.unitCode,
+      })),
+    });
   }
 }

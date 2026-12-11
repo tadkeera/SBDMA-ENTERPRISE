@@ -1,4 +1,4 @@
-import { Body, Controller, Headers, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Post } from '@nestjs/common';
 import { IsIn, IsString, MinLength } from 'class-validator';
 import { Actor, AuthenticatedActor } from '../../common/auth/actor.decorator';
 import { requireIdempotencyKey } from '../../common/auth/idempotency-key';
@@ -33,5 +33,17 @@ export class WorkflowController {
       idempotencyKey: requireIdempotencyKey(key),
     });
     return { decisionId, approvalId, decision: dto.decision };
+  }
+
+  @Get('tasks')
+  @RequirePermission('workflow.tasks.view')
+  tasks(@Actor() actor: AuthenticatedActor) {
+    return this.workflow.listTasks(actor);
+  }
+
+  @Get('approvals')
+  @RequirePermission('workflow.approvals.view')
+  approvals(@Actor() actor: AuthenticatedActor) {
+    return this.workflow.listApprovals(actor);
   }
 }

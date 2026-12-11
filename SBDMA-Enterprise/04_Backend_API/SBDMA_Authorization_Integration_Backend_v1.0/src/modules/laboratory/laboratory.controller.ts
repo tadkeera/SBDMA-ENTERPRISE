@@ -46,6 +46,32 @@ export class LabDispositionDto {
   reason: string;
 }
 
+export class CreateResultDto {
+  @IsUUID()
+  testOrderId: string;
+
+  @IsUUID()
+  testId: string;
+
+  @IsOptional()
+  @IsString()
+  resultValue?: string;
+
+  @IsOptional()
+  @IsString()
+  resultUnit?: string;
+
+  @IsOptional()
+  @IsString()
+  specification?: string;
+}
+
+export class ReviewResultDto {
+  @IsOptional()
+  @IsString()
+  note?: string;
+}
+
 @Controller('laboratory')
 export class LaboratoryController {
   constructor(private readonly laboratory: LaboratoryCommandService) {}
@@ -84,5 +110,29 @@ export class LaboratoryController {
       idempotencyKey: requireIdempotencyKey(key),
     });
     return { transactionId, resultId, holdId: dto.holdId, quantity: dto.quantity };
+  }
+
+  @Post('results')
+  @RequirePermission('laboratory.create')
+  createResult(
+    @Actor() actor: AuthenticatedActor,
+    @Body() dto: CreateResultDto,
+  ) {
+    return this.laboratory.createResult(actor, {
+      testOrderId: dto.testOrderId,
+      testId: dto.testId,
+      resultValue: dto.resultValue,
+      resultUnit: dto.resultUnit,
+      specification: dto.specification,
+    });
+  }
+
+  @Post('results/:resultId/review')
+  @RequirePermission('laboratory.review')
+  review(
+    @Actor() actor: AuthenticatedActor,
+    @Param('resultId') resultId: string,
+  ) {
+    return this.laboratory.reviewResult(actor, { resultId });
   }
 }

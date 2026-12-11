@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { AuthorizationCommandRunner } from '../../common/authz/authorization-command.runner';
+import { OutboxService } from '../../common/outbox/outbox.service';
 import { AuthService } from '../../common/identity/auth.service';
 import { PasswordHasher } from '../../common/identity/password-hasher';
 import { RoleAdminService } from '../../common/identity/roles-admin.service';
@@ -30,6 +32,8 @@ import { MasterDataController } from './master-data.controller';
     AuthService,
     UserAdminService,
     RoleAdminService,
+    AuthorizationCommandRunner,
+    OutboxService,
   ],
   exports: [SessionService, AuthService],
 })

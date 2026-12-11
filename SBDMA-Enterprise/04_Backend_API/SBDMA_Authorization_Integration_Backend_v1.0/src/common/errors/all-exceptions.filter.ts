@@ -99,6 +99,7 @@ function mapDbError(
   if (pgCode === '23505') return { status: 409, code: 'UNIQUE_VIOLATION' };
   if (pgCode === '23503') return { status: 409, code: 'INTEGRITY_CONFLICT' };
   if (pgCode === '23514') return { status: 400, code: 'CHECK_VIOLATION' };
+  if (pgCode === '23502') return { status: 400, code: 'NOT_NULL_VIOLATION' };
   return null;
 }
 

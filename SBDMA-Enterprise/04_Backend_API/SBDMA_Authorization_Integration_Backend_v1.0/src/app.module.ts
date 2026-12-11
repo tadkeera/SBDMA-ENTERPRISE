@@ -12,6 +12,7 @@ import { AuthorizationModule } from './common/authz/authorization.module';
 import { AllExceptionsFilter } from './common/errors/all-exceptions.filter';
 import { DatabaseModule } from './common/database/database.module';
 import { DocumentsModule } from './modules/documents/documents.module';
+import { RegulatoryModule } from './modules/regulatory/regulatory.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { WorkflowModule } from './modules/workflow/workflow.module';
@@ -28,7 +29,7 @@ import { IntegrationModule } from './modules/integration/integration.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    DatabaseModule, HealthModule, IdentityModule, AuthorizationModule, DocumentsModule,
+    DatabaseModule, HealthModule, IdentityModule, AuthorizationModule, DocumentsModule, RegulatoryModule,
     WorkflowModule, InventoryModule, HoldsModule, TransportModule,
     LaboratoryModule, InspectionModule, ComplaintsModule, RecallModule,
     ReportingModule, IntegrationModule,

@@ -2,12 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { AuthenticatedActor } from '../../common/auth/actor.decorator';
 import { AuthorizationCommandRunner } from '../../common/authz/authorization-command.runner';
 import { OutboxService } from '../../common/outbox/outbox.service';
+import { DatabaseService } from '../../common/database/database.service';
 
 @Injectable()
 export class WorkflowCommandService {
   constructor(
     private readonly runner: AuthorizationCommandRunner,
     private readonly outbox: OutboxService,
+    private readonly db: DatabaseService,
   ) {}
 
   decideApproval(
@@ -38,5 +40,36 @@ export class WorkflowCommandService {
         return r.rows[0].result_id;
       },
     );
+  }
+
+  async listTasks(
+    actor: AuthenticatedActor,
+  ): Promise<Array<Record<string, unknown>>> {
+    const result = await this.db.query(
+      `SELECT id, task_no, title, description, entity_schema, entity_table,
+              entity_id, assigned_to, assigned_by, due_at, status, created_at
+         FROM workflow.tasks
+        WHERE assigned_to = $1 OR assigned_by = $1
+        ORDER BY due_at ASC NULLS LAST, created_at DESC
+        LIMIT 100`,
+      [actor.userId],
+    );
+    return result.rows as Array<Record<string, unknown>>;
+  }
+
+  async listApprovals(
+    actor: AuthenticatedActor,
+  ): Promise<Array<Record<string, unknown>>> {
+    const result = await this.db.query(
+      `SELECT id, entity_schema, entity_table, entity_id, approval_stage,
+              requested_by, assigned_to, decision, decision_note,
+              decided_at, created_at
+         FROM workflow.approvals
+        WHERE assigned_to = $1 OR requested_by = $1
+        ORDER BY created_at DESC
+        LIMIT 100`,
+      [actor.userId],
+    );
+    return result.rows as Array<Record<string, unknown>>;
   }
 }
