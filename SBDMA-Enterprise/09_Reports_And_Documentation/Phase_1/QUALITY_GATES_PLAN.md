@@ -260,4 +260,4 @@
 | G-13 — استيراد SIAMED | **PASS على النطاق الملفاتي** | دورة دفعة كاملة (staging/تحقق/مراجعة/اعتماد SoD/التزام/تراجع) + ETL ‏DBF مجرب؛ الاتصال الحي معلق لغياب التفويض والوثائق الرسمية |
 | G-18 (جزء) — إشعارات وأحداث خلفية | **جزئي PASS** | Outbox معاملاتي + ناشر + إشعارات + مجدول اختياري عاملة ومختبرة |
 
-التفصيل: `Phase_6/PHASE_6_PROGRESS_REPORT.md` و`Phase_6/SIAMED_ARCHITECTURE.md` (بانتظار اعتماد مالك المشروع).
+التفصيل: `Phase_6/PHASE_6_PROGRESS_REPORT.md` و`Phase_6/SIAMED_ARCHITECTURE.md`. اعتمد مالك المشروع إغلاق Phase 6 بتاريخ 2026-12-11 (`Phase_6/PHASE_6_APPROVAL_RECORD.md`).
