@@ -1,0 +1,73 @@
+SBDMA Phase 5 - domain APIs startup smoke
+Date: 2026-12-11
+App: node dist/main.js (isolated Authorization package, local DB auth, Phase 5 slices)
+Database: 127.0.0.1:55432/sbdma_test (credentials held in shell env only, never logged)
+process_exited_early=False
+failures=0
+
+STEP live_public PASS http=200
+STEP login_admin PASS http=201
+STEP me_endpoint PASS http=200
+STEP masterdata_facilities PASS http=200
+STEP inventory_receive PASS http=201
+STEP inventory_receive_replay_same_tx PASS http=201 same=True
+STEP inventory_place_hold PASS http=201
+STEP inventory_partial_release PASS http=201
+STEP inventory_accounts PASS http=200
+STEP missing_idempotency_key_400 PASS http=400
+STEP excessive_hold_409 PASS http=409 body={"error":{"code":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","message":"ALLOCATED_STOCK_EXCEEDS_ON_HAND","retryable":false},"meta":{"request_id":"10a017f2-8071-4e19-839d-
+STEP transport_approve_and_reserve PASS http=201
+STEP transport_create_manifest PASS http=201
+STEP transport_dispatch_manifest PASS http=201
+STEP transport_receipt PASS http=201
+STEP transport_unreserve_line PASS http=201 body={"transactionId":"d29d90a2-61f0-4ef4-9e5f-4a031aa6b5aa","permitLineId":"694b5397-48d1-469d-af3b-57b6a8aa65c1","quantity":"40"}
+STEP laboratory_approve PASS http=201
+STEP laboratory_disposition_release PASS http=201
+STEP workflow_decide PASS http=201
+STEP inspection_create PASS http=201 body={"inspectionId":"7ec2a680-7d3a-4460-876b-9285821c9ca2"}
+STEP inspection_start PASS http=201
+STEP inspection_add_team_member PASS http=201
+STEP inspection_add_violation PASS http=201
+STEP inspection_complete PASS http=201
+STEP complaint_create PASS http=201
+STEP document_create PASS http=201
+STEP masterdata_create_manufacturer PASS http=201 body={"manufacturerId":"0ef9471a-14ab-4208-b3b5-9bdd12673c72"}
+STEP masterdata_create_importer PASS http=201
+STEP masterdata_create_product_draft PASS http=201
+STEP masterdata_create_registration_draft PASS http=201 body={"registrationId":"0082db40-dc32-4090-87d5-a853e02202ab"}
+STEP masterdata_patch_registration PASS http=200
+STEP inventory_create_shipment PASS http=201 body={"shipmentId":"ae2bbdd0-8a71-4b2f-8437-842ace3ad5e9"}
+STEP admin_create_analyst_user PASS http=201
+STEP admin_create_reviewer_user PASS http=201
+STEP login_analyst PASS http=201
+STEP laboratory_create_result_by_analyst PASS http=201 body={"resultId":"e89214c9-87cb-4d1e-9706-082642661188"}
+STEP login_reviewer PASS http=201
+STEP laboratory_review_by_reviewer PASS http=201
+STEP laboratory_review_self_blocked_409 PASS http=409 body={"error":{"code":"SEGREGATION_OF_DUTIES_VIOLATION","message":"SEGREGATION_OF_DUTIES_VIOLATION","retryable":false},"meta":{"request_id":"dec5
+STEP laboratory_approve_api_created_result PASS http=201
+STEP workflow_list_tasks PASS http=200
+STEP workflow_list_approvals PASS http=200
+STEP regulatory_create_decision PASS http=201 body={"decisionId":"4c175d4c-1bca-4028-96f2-27853c7eb608"}
+STEP regulatory_list_decisions PASS http=200
+STEP regulatory_create_restriction PASS http=201
+STEP siamed_admin_create_creator_user PASS http=201
+STEP siamed_login_creator PASS http=201
+STEP siamed_create_batch PASS http=201
+STEP siamed_stage_rows PASS http=201
+STEP siamed_validate_detects_errors PASS http=201 errors=2 valid=2
+STEP siamed_list_rows PASS http=200 count=4
+STEP siamed_review_row_1 PASS http=201
+STEP siamed_review_row_2 PASS http=201
+STEP siamed_review_row_3 PASS http=201
+STEP siamed_review_row_4 PASS http=201
+STEP siamed_approve_self_blocked_409 PASS http=409
+STEP siamed_approve_by_admin PASS http=201
+STEP siamed_commit_batch PASS http=201 body={"batchId":"f5ade00b-3654-4bf9-b302-0677a32ced4d","inserted":1,"updated":1,"alreadyCommitted":false}
+STEP siamed_commit_visible_products PASS http=200
+STEP siamed_mirror_patch_rejected_409 PASS http=409 body={"error":{"code":"READ_ONLY_SIAMED_RECORD","message":"READ_ONLY_SIAMED_RECORD","retryable":false},"meta":{"request_id":"5b1e240d-f6db-448b-890c-44d22690fcf5","s
+STEP outbox_publish PASS http=201 processed=79
+STEP notifications_received_by_creator PASS http=200
+STEP siamed_rollback_uncommitted_batch PASS http=201
+STEP recall_destruction PASS http=201 body={"transactionId":"53966718-5a17-453f-a6dc-4d73e63a180c","recallId":"264e4ff7-26fb-4406-8b59-43459acc03d8","quantity":"10"}
+STEP no_secrets_in_app_logs PASS hits=0
+stopped_after_test=True
