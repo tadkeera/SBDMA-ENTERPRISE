@@ -102,5 +102,5 @@
 ---
 
 <div dir="rtl" align="center">
-تطوير: <a href="https://ebda3-k.com">إبداع للاستضافة</a>
+تطوير: <a href="https://link.gettap.co/tadkrah">تذكرة للحلول البرمجية</a>
 </div>

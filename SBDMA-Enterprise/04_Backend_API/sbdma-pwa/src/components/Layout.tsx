@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { isDemoMode } from '../api/demo';
 import { visibleNavItems } from '../lib/permissions';
 import { formatNumber } from '../lib/format';
 
@@ -9,11 +10,11 @@ export function Footer() {
       <span>
         تطوير:{' '}
         <a
-          href="https://ebda3-k.com"
+          href="https://link.gettap.co/tadkrah"
           target="_blank"
           rel="noopener noreferrer"
         >
-          إبداع للاستضافة
+          تذكرة للحلول البرمجية
         </a>
       </span>
     </footer>
@@ -46,6 +47,12 @@ export function Layout() {
         </nav>
       </aside>
       <div className="main-col">
+        {isDemoMode() ? (
+          <div className="demo-banner" role="note">
+            نسخة عرض تجريبي على GitHub Pages — جميع البيانات اصطناعية ولا يوجد
+            اتصال بخادم إنتاجي. للتشغيل الحقيقي شغّل الخلفية محلياً.
+          </div>
+        ) : null}
         <header className="topbar">
           <span className="topbar-title">منظومة الرقابة الدوائية الموحدة</span>
           <span className="topbar-user">

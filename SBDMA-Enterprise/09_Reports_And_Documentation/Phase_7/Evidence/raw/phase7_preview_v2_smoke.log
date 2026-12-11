@@ -1,0 +1,4 @@
+﻿http://127.0.0.1:4173/SBDMA-ENTERPRISE/ => http=200 len=1140 has_rtl=True
+http://localhost:4173/SBDMA-ENTERPRISE/ => http=200 len=1140 has_rtl=True
+http://localhost:4173/SBDMA-ENTERPRISE/inventory => http=200 len=1140 has_rtl=True
+http://localhost:4173/SBDMA-ENTERPRISE/manifest.webmanifest => http=200 len=1140 has_rtl=True

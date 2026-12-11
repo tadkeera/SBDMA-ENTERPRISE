@@ -23,9 +23,10 @@ function ProtectedLayout() {
 }
 
 export default function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route element={<ProtectedLayout />}>

@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --mode demo",
+    "dev:demo": "vite --mode demo",
+    "dev:real": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build && node scripts/postbuild-pages.mjs",
     "preview": "vite preview",
+    "preview:pages": "vite preview --base=/SBDMA-ENTERPRISE/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

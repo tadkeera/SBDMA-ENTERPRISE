@@ -1,13 +1,15 @@
 import { FormEvent, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+import { isDemoMode } from '../api/demo';
 import { useAuth } from '../auth/AuthContext';
 import { Footer } from '../components/Layout';
 import { errorMessage } from '../components/States';
 
 export function LoginPage() {
   const { token, login, completeMfa } = useAuth();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const demo = isDemoMode();
+  const [username, setUsername] = useState(demo ? 'demo' : '');
+  const [password, setPassword] = useState(demo ? 'demo' : '');
   const [mfaCode, setMfaCode] = useState('');
   const [mfaToken, setMfaToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,6 +54,12 @@ export function LoginPage() {
           <strong>SBDMA</strong>
           <span>الهيئة العليا للأدوية والمستلزمات الطبية</span>
         </div>
+        {demo ? (
+          <div className="demo-hint" role="note">
+            نسخة العرض التجريبي على GitHub Pages — بيانات اصطناعية بالكامل.
+            الدخول: <b dir="ltr">demo / demo</b>
+          </div>
+        ) : null}
         {error ? (
           <div className="state error" role="alert" style={{ padding: '10px 0' }}>
             <p>{error}</p>

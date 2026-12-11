@@ -48,6 +48,6 @@
 
 <div dir="rtl" align="right">
 
-تطوير: <a href="https://ebda3-k.com" target="_blank" rel="noopener noreferrer">إبداع للاستضافة</a>
+تطوير: <a href="https://link.gettap.co/tadkrah" target="_blank" rel="noopener noreferrer">تذكرة للحلول البرمجية</a>
 
 </div>

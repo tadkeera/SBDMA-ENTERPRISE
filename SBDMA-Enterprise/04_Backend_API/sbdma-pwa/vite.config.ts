@@ -2,10 +2,31 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
+const proxy = {
+  '/api': {
+    target: 'http://127.0.0.1:3000',
+    changeOrigin: true,
+  },
+};
+
 export default defineConfig({
+  // GitHub Pages builds pass VITE_BASE=/SBDMA-ENTERPRISE/.
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
-  server: { port: 5173, host: '127.0.0.1' },
-  preview: { port: 4173, host: '127.0.0.1' },
+  server: {
+    port: 5173,
+    strictPort: true,
+    // Bind all interfaces so both http://localhost:5173 and
+    // http://127.0.0.1:5173 work (Windows IPv6 localhost issue).
+    host: true,
+    proxy,
+  },
+  preview: {
+    port: 4173,
+    strictPort: true,
+    host: true,
+    proxy,
+  },
   test: {
     environment: 'jsdom',
     globals: true,

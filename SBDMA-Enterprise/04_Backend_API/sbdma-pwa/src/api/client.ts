@@ -1,6 +1,11 @@
+import { demoRequest, isDemoMode } from './demo';
+
+/**
+ * Same-origin by default so the Vite dev proxy (`/api` -> :3000) avoids CORS.
+ * A full URL can be supplied at build time for split deployments.
+ */
 const BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
-  'http://localhost:3000/api/v1';
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api/v1';
 
 const TOKEN_KEY = 'sbdma_token';
 
@@ -40,6 +45,9 @@ async function request<T>(
   path: string,
   opts: RequestOptions = {},
 ): Promise<T> {
+  if (isDemoMode()) {
+    return demoRequest<T>(method, path, opts.body);
+  }
   const headers: Record<string, string> = {};
   const token = opts.auth === false ? null : getStoredToken();
   if (token) headers.Authorization = `Bearer ${token}`;

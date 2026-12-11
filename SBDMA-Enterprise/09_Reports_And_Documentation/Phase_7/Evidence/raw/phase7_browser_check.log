@@ -1,0 +1,13 @@
+SBDMA Phase 7 - real browser check (Chromium in-app)
+Date: 2026-12-11
+URL: http://localhost:5173/ (dev demo mode)
+
+login_credentials: demo / demo (synthetic demo only; no real password recorded)
+login_result: dashboard reached ("لوحة المتابعة")
+navigation_links: 12
+html: lang=ar dir=rtl
+footer_text: تطوير: تذكرة للحلول البرمجية
+footer_href: https://link.gettap.co/tadkrah
+demo_banner: visible and explicit that all data is synthetic
+inventory_screen: heading "المخزون", 1 synthetic account row rendered
+console_errors: 0

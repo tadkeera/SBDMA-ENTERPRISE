@@ -1,0 +1,7 @@
+﻿SBDMA Phase 7 - local dev smoke (fixed)
+Date: 
+2026-12-11
+
+http://localhost:5173/ => http=200 dir_rtl=False title=True
+http://127.0.0.1:5173/ => http=200 dir_rtl=False title=True
+dev_stopped=True

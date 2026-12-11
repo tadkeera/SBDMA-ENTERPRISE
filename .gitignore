@@ -10,6 +10,7 @@ _staging/
 .env
 .env.*
 !.env.example
+!.env.demo
 *.pass
 *.password
 *.secret

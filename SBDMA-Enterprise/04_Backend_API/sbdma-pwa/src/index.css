@@ -107,6 +107,26 @@ body {
   font-weight: 800;
 }
 
+.demo-banner {
+  background: #fffbeb;
+  color: #92400e;
+  border-bottom: 1px solid #fcd34d;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.demo-hint {
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary);
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+
 .topbar-user {
   color: var(--muted);
   font-size: 13px;
