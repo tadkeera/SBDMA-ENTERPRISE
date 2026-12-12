@@ -1,0 +1,11 @@
+
+> sbdma-backend@1.0.0 test
+> jest --runInBand
+
+[31m[Nest] 2372  - [39m١٢‏/١٢‏/٢٠٢٦، ٦:٢٨:٢٥ ص [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31mdb detail secret xyz from pg[39m
+
+Test Suites: 19 passed, 19 total
+Tests:       79 passed, 79 total
+Snapshots:   0 total
+Time:        70.324 s, estimated 110 s
+Ran all test suites.

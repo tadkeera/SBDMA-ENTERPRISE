@@ -11,6 +11,7 @@ const SECTIONS: Array<{ path: string; heading: string }> = [
   { path: '/inventory', heading: 'المخزون' },
   { path: '/transport', heading: 'النقل والتصاريح' },
   { path: '/import', heading: 'الاستيراد والتصدير' },
+{ path: '/registration', heading: 'تسجيل الأدوية' },
   { path: '/laboratory', heading: 'المختبر' },
   { path: '/workflow', heading: 'سير العمل' },
   { path: '/inspection', heading: 'التفتيش' },

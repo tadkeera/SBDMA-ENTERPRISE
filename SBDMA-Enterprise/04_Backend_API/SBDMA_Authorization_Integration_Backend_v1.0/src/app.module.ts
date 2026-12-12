@@ -27,6 +27,7 @@ import { RecallModule } from './modules/recall/recall.module';
 import { ReportingModule } from './modules/reporting/reporting.module';
 import { IntegrationModule } from './modules/integration/integration.module';
 import { ImportModule } from './modules/import/import.module';
+import { RegistrationModule } from './modules/registration/registration.module';
 
 @Module({
   imports: [
@@ -44,7 +45,7 @@ import { ImportModule } from './modules/import/import.module';
     DatabaseModule, HealthModule, IdentityModule, AuthorizationModule, DocumentsModule, RegulatoryModule,
     WorkflowModule, InventoryModule, HoldsModule, TransportModule,
     LaboratoryModule, InspectionModule, ComplaintsModule, RecallModule,
-    ReportingModule, IntegrationModule, ImportModule,
+    ReportingModule, IntegrationModule, ImportModule, RegistrationModule,
   ],
   providers: [
     // Global flood protection runs before authentication/authorization work.

@@ -1,0 +1,64 @@
+PASS provisioned 5 synthetic users and logged in [suffix=febc76]
+PASS unauthenticated summary is rejected [HTTP 401]
+PASS registration summary is reachable after login [HTTP 200]
+PASS create registration application [HTTP 201]
+PASS created application is DRAFT [DRAFT]
+PASS created application has an identifier [REG-20261212-926659A8]
+PASS idempotent create replay accepted [HTTP 201]
+PASS idempotent replay returns the same application [replayed=true]
+PASS renewal without previous application is rejected [HTTP 400 code=PREVIOUS_APPLICATION_REQUIRED]
+PASS update draft application [HTTP 200]
+PASS submit application [HTTP 201]
+PASS submitted status is SUBMITTED [SUBMITTED]
+PASS creator cannot review (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS independent review forwards application [HTTP 201]
+PASS reviewed status is UNDER_REVIEW [UNDER_REVIEW]
+PASS reviewer records technical review [HTTP 201]
+PASS technical review outcome is RECOMMENDED [RECOMMENDED]
+PASS reviewer cannot approve (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS approver approves application [HTTP 201]
+PASS approved status is APPROVED [APPROVED]
+PASS approval records a decision [12b1e586-1495-4a55-a4d7-9d9b4996b6df]
+PASS approving an already approved application is rejected [HTTP 409 code=REGISTRATION_APPLICATION_NOT_APPROVABLE]
+PASS issue registration certificate [HTTP 201]
+PASS certificate status is ISSUED [ISSUED]
+PASS second certificate cannot be issued while one is issued [HTTP 409 code=REGISTRATION_APPLICATION_NOT_CERTIFIABLE]
+PASS attach dossier document [HTTP 201]
+PASS dossier document is PENDING [PENDING]
+PASS creator cannot verify dossier document [HTTP 403 code=PERMISSION_DENIED]
+PASS reviewer verifies dossier document [HTTP 201]
+PASS dossier document is VERIFIED [VERIFIED]
+PASS close registered application [HTTP 201]
+PASS final status is CLOSED [CLOSED]
+PASS read final application file [HTTP 200]
+PASS application file status is CLOSED [CLOSED]
+PASS application file contains one of each lifecycle record [{"certificates":1,"application_documents":1,"technical_reviews":1,"decisions":1,"history":12}]
+PASS append-only status history is present [history=12]
+PASS renewal application referencing previous is created [HTTP 201]
+PASS renewal application is DRAFT [DRAFT]
+PASS renewal probe cancelled [HTTP 201]
+PASS SoD probe creates application [HTTP 201]
+PASS SoD probe submits application [HTTP 201]
+PASS SoD blocks create/review by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS SoD probe application cancelled [HTTP 201]
+PASS second SoD probe creates application [HTTP 201]
+PASS second SoD probe submits application [HTTP 201]
+PASS SoD probe reviews application created by another actor [HTTP 201]
+PASS SoD blocks review/approve by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS independent approver rejects second SoD probe [HTTP 201]
+PASS delete probe creates draft [HTTP 201]
+PASS creator cannot soft-delete application [HTTP 403 code=PERMISSION_DENIED]
+PASS administrator soft-deletes draft [HTTP 200]
+PASS soft-deleted application is no longer readable [HTTP 404 code=REGISTRATION_APPLICATION_NOT_FOUND]
+
+SUMMARY
+main_application_no=REG-20261212-926659A8
+main_application_id=da47f980-aad0-48db-82bc-490bef6d254a
+certificate_id=348bce87-c47e-4ed2-a51c-75495df5bb18
+application_document_id=24490141-6ffb-42e6-a702-122ae7d03260
+final_status=CLOSED
+history_entries=12
+suffix=febc76
+RESULT pass=52 fail=0
+
+CLEANUP synthetic users deactivated, role grants revoked, evidence rows retained for traceability.

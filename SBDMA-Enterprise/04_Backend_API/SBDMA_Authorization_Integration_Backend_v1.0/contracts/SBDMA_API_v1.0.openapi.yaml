@@ -16,6 +16,7 @@ tags:
   - name: Inventory
   - name: Sampling
   - name: Laboratory
+  - name: Registration
   - name: Import
   - name: Transport
   - name: Inspection
@@ -1369,6 +1370,572 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /registration/summary:
+    get:
+      tags: [Registration]
+      operationId: getRegistrationSummary
+      description: Counts of registration applications grouped by type and status (registration.view).
+      responses:
+        "200":
+          description: Counts of registration applications grouped by type and status (registration.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /registration/applications:
+    get:
+      tags: [Registration]
+      operationId: listRegistrationApplications
+      description: Lists registration applications with product master data (registration.view).
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [DRAFT, SUBMITTED, UNDER_REVIEW, APPROVED, REGISTERED, CLOSED, REJECTED, CANCELLED] }
+        - in: query
+          name: applicationType
+          schema: { type: string, enum: [NEW, RENEWAL, VARIATION] }
+        - in: query
+          name: productId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        "200":
+          description: Lists registration applications with product master data (registration.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Registration]
+      operationId: createRegistrationApplication
+      description: Creates a DRAFT registration application for an existing product (registration.create). RENEWAL and VARIATION require previousApplicationId.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationApplicationCreate" }
+      responses:
+        "201":
+          description: Creates a DRAFT registration application for an existing product (registration.create). RENEWAL and VARIATION require previousApplicationId.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Product, manufacturer, importer or previous application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}:
+    get:
+      tags: [Registration]
+      operationId: getRegistrationApplication
+      description: Full application file with documents, technical reviews, decisions, certificates and status history (registration.view).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Registration application file
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    patch:
+      tags: [Registration]
+      operationId: updateRegistrationApplication
+      description: Updates a DRAFT application only (registration.update).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationApplicationUpdate" }
+      responses:
+        "200":
+          description: Application updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Registration]
+      operationId: deleteRegistrationApplication
+      description: Soft-deletes a DRAFT or CANCELLED application for administrative recovery (registration.delete).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationReason" }
+      responses:
+        "200":
+          description: Soft-deletes a DRAFT or CANCELLED application for administrative recovery (registration.delete).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/submit:
+    post:
+      tags: [Registration]
+      operationId: submitRegistrationApplication
+      description: Moves DRAFT to SUBMITTED (registration.submit).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationReason" }
+      responses:
+        "201":
+          description: Moves DRAFT to SUBMITTED (registration.submit).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/review:
+    post:
+      tags: [Registration]
+      operationId: reviewRegistrationApplication
+      description: Records the independent review of a SUBMITTED application (registration.review). FORWARD moves to UNDER_REVIEW; RETURN moves back to DRAFT. Creator cannot review own application (SoD).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationReviewDecision" }
+      responses:
+        "201":
+          description: Records the independent review of a SUBMITTED application (registration.review). FORWARD moves to UNDER_REVIEW; RETURN moves back to DRAFT. Creator cannot review own application (SoD).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/approve:
+    post:
+      tags: [Registration]
+      operationId: approveRegistrationApplication
+      description: Approves an UNDER_REVIEW application and records an ACTIVE decision (registration.approve). Reviewer and creator cannot approve (SoD).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationDecision" }
+      responses:
+        "201":
+          description: Approves an UNDER_REVIEW application and records an ACTIVE decision (registration.approve). Reviewer and creator cannot approve (SoD).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/reject:
+    post:
+      tags: [Registration]
+      operationId: rejectRegistrationApplication
+      description: Rejects a SUBMITTED or UNDER_REVIEW application with a mandatory reason and records a REJECTED decision (registration.approve).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationDecision" }
+      responses:
+        "201":
+          description: Rejects a SUBMITTED or UNDER_REVIEW application with a mandatory reason and records a REJECTED decision (registration.approve).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/cancel:
+    post:
+      tags: [Registration]
+      operationId: cancelRegistrationApplication
+      description: Cancels a DRAFT or SUBMITTED application with a mandatory reason (registration.update).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationReason" }
+      responses:
+        "201":
+          description: Cancels a DRAFT or SUBMITTED application with a mandatory reason (registration.update).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/close:
+    post:
+      tags: [Registration]
+      operationId: closeRegistrationApplication
+      description: Closes a REGISTERED application (registration.approve).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationReason" }
+      responses:
+        "201":
+          description: Closes a REGISTERED application (registration.approve).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/certificates:
+    post:
+      tags: [Registration]
+      operationId: issueRegistrationCertificate
+      description: Issues the single issued registration certificate for an APPROVED application and moves it to REGISTERED (registration.approve).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationCertificateIssue" }
+      responses:
+        "201":
+          description: Issues the single issued registration certificate for an APPROVED application and moves it to REGISTERED (registration.approve).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/certificates:
+    get:
+      tags: [Registration]
+      operationId: listRegistrationCertificates
+      description: Lists issued registration certificates (registration.view).
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [ISSUED, EXPIRED, REVOKED] }
+        - in: query
+          name: applicationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+      responses:
+        "200":
+          description: Lists issued registration certificates (registration.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /registration/certificates/{certificateId}/revoke:
+    post:
+      tags: [Registration]
+      operationId: revokeRegistrationCertificate
+      description: Revokes an ISSUED certificate with a mandatory reason (registration.approve).
+      parameters:
+        - in: path
+          name: certificateId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationCertificateRevoke" }
+      responses:
+        "201":
+          description: Revokes an ISSUED certificate with a mandatory reason (registration.approve).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Certificate not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/documents:
+    post:
+      tags: [Registration]
+      operationId: addRegistrationApplicationDocument
+      description: Links an existing document or creates a document record and attaches it to the application as a dossier document pending verification (registration.create).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationApplicationDocumentCreate" }
+      responses:
+        "201":
+          description: Links an existing document or creates a document record and attaches it to the application as a dossier document pending verification (registration.create).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application, certificate or document not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/documents:
+    get:
+      tags: [Registration]
+      operationId: listRegistrationApplicationDocuments
+      description: Lists application dossier documents and verification status (registration.view).
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [PENDING, VERIFIED, REJECTED] }
+        - in: query
+          name: applicationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+      responses:
+        "200":
+          description: Lists application dossier documents and verification status (registration.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /registration/documents/{applicationDocumentId}/verify:
+    post:
+      tags: [Registration]
+      operationId: verifyRegistrationApplicationDocument
+      description: Verifies or rejects a PENDING application document (registration.review).
+      parameters:
+        - in: path
+          name: applicationDocumentId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationDocumentVerify" }
+      responses:
+        "201":
+          description: Verifies or rejects a PENDING application document (registration.review).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application document not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /registration/applications/{applicationId}/technical-reviews:
+    post:
+      tags: [Registration]
+      operationId: recordRegistrationTechnicalReview
+      description: Records the technical assessment outcome for an UNDER_REVIEW application (registration.review).
+      parameters:
+        - in: path
+          name: applicationId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegistrationTechnicalReviewCreate" }
+      responses:
+        "201":
+          description: Records the technical assessment outcome for an UNDER_REVIEW application (registration.review).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Application not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
   /import/summary:
     get:
       tags: [Import]
@@ -2953,6 +3520,81 @@ components:
         decision: { type: string, enum: [APPROVED, REJECTED, CONDITIONAL] }
         conditions: { type: string }
         validUntil: { type: string, format: date }
+    RegistrationApplicationCreate:
+      type: object
+      required: [productId]
+      properties:
+        applicationType: { type: string, enum: [NEW, RENEWAL, VARIATION], default: NEW }
+        priority: { type: string, enum: [NORMAL, URGENT], default: NORMAL }
+        productId: { type: string, format: uuid }
+        manufacturerId: { type: string, format: uuid }
+        importerId: { type: string, format: uuid }
+        mahName: { type: string }
+        applicantName: { type: string }
+        previousApplicationId: { type: string, format: uuid }
+        requestedValidityYears: { type: integer, minimum: 1, maximum: 10 }
+        justification: { type: string }
+    RegistrationApplicationUpdate:
+      type: object
+      properties:
+        priority: { type: string, enum: [NORMAL, URGENT] }
+        mahName: { type: string }
+        applicantName: { type: string }
+        requestedValidityYears: { type: integer, minimum: 1, maximum: 10 }
+        justification: { type: string }
+    RegistrationReviewDecision:
+      type: object
+      required: [notes]
+      properties:
+        notes: { type: string, minLength: 3 }
+        decision: { type: string, enum: [FORWARD, RETURN], default: FORWARD }
+    RegistrationDecision:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+        conditions: { type: string }
+        validUntil: { type: string, format: date }
+    RegistrationReason:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+    RegistrationCertificateIssue:
+      type: object
+      required: [validFrom, validTo]
+      properties:
+        validFrom: { type: string, format: date }
+        validTo: { type: string, format: date }
+        conditions: { type: string }
+    RegistrationCertificateRevoke:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+    RegistrationApplicationDocumentCreate:
+      type: object
+      properties:
+        documentId: { type: string, format: uuid }
+        certificateId: { type: string, format: uuid }
+        documentTypeCode: { type: string }
+        documentNo: { type: string }
+        title: { type: string }
+        issuer: { type: string }
+        issueDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+    RegistrationDocumentVerify:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [VERIFIED, REJECTED] }
+        notes: { type: string }
+    RegistrationTechnicalReviewCreate:
+      type: object
+      required: [outcome]
+      properties:
+        outcome: { type: string, enum: [RECOMMENDED, NOT_RECOMMENDED, CONDITIONAL] }
+        findings: { type: string }
     Error:
       type: object
       properties:

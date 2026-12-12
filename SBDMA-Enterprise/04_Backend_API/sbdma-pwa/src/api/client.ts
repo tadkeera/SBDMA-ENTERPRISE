@@ -296,6 +296,53 @@ export const importApi = {
     api.post(`/import/requests/${requestId}/releases`, body, { idempotencyKey }),
 };
 
+export const registrationApi = {
+  summary: () => api.get<Row[]>('/registration/summary'),
+  listApplications: (params: {
+    status?: string;
+    applicationType?: string;
+    productId?: string;
+    search?: string;
+  } = {}) => api.get<Row[]>(`/registration/applications${importQuery(params)}`),
+  getApplication: (id: string) => api.get<Row>(`/registration/applications/${id}`),
+  createApplication: (body: unknown, idempotencyKey: string) =>
+    api.post('/registration/applications', body, { idempotencyKey }),
+  updateApplication: (id: string, body: unknown, idempotencyKey: string) =>
+    api.patch(`/registration/applications/${id}`, body, { idempotencyKey }),
+  submit: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/submit`, body, { idempotencyKey }),
+  review: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/review`, body, { idempotencyKey }),
+  approve: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/approve`, body, { idempotencyKey }),
+  reject: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/reject`, body, { idempotencyKey }),
+  cancel: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/cancel`, body, { idempotencyKey }),
+  close: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/close`, body, { idempotencyKey }),
+  remove: (id: string, body: unknown, idempotencyKey: string) =>
+    api.del(`/registration/applications/${id}`, body, { idempotencyKey }),
+  issueCertificate: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${id}/certificates`, body, { idempotencyKey }),
+  listCertificates: (params: { status?: string; applicationId?: string } = {}) =>
+    api.get<Row[]>(`/registration/certificates${importQuery(params)}`),
+  revokeCertificate: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/certificates/${id}/revoke`, body, { idempotencyKey }),
+  listDocuments: (params: { status?: string; applicationId?: string } = {}) =>
+    api.get<Row[]>(`/registration/documents${importQuery(params)}`),
+  addDocument: (applicationId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${applicationId}/documents`, body, {
+      idempotencyKey,
+    }),
+  verifyDocument: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/documents/${id}/verify`, body, { idempotencyKey }),
+  recordTechnicalReview: (applicationId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/registration/applications/${applicationId}/technical-reviews`, body, {
+      idempotencyKey,
+    }),
+};
+
 export const securityApi = {
   listUsers: () => api.get<Row[]>('/security/users'),
   createUser: (body: unknown) => api.post('/security/users', body),

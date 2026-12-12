@@ -29,6 +29,7 @@ describe('visibleNavItems (screen visibility by permission)', () => {
       'security.users.manage',
       'integration.view',
       'import.view',
+      'registration.view',
     ];
     const keys = visibleNavItems({ permissions: all }).map((i) => i.key);
     expect(keys.length).toBeGreaterThanOrEqual(11);
@@ -41,6 +42,15 @@ describe('visibleNavItems (screen visibility by permission)', () => {
     expect(
       visibleNavItems({ permissions: ['documents.view'] }).map((i) => i.key),
     ).not.toContain('import');
+  });
+
+  it('requires a registration permission for the registration navigation item', () => {
+    expect(
+      visibleNavItems({ permissions: ['registration.review'] }).map((i) => i.key),
+    ).toContain('registration');
+    expect(
+      visibleNavItems({ permissions: ['documents.view'] }).map((i) => i.key),
+    ).not.toContain('registration');
   });
 
   it('hasPermission checks membership exactly', () => {

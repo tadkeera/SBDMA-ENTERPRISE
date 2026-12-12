@@ -46,6 +46,10 @@ const ID = {
   importRequestTwo: 'a2a2a2a2-2222-4222-8222-a2a2a2a2a2a2',
   importPermit: 'b1b1b1b1-1111-4111-8111-b1b1b1b1b1b1',
   importDocument: 'c1c1c1c1-1111-4111-8111-c1c1c1c1c1c1',
+  registrationApplication: 'a3a3a3a3-1111-4111-8111-a3a3a3a3a3a3',
+  registrationApplicationTwo: 'a4a4a4a4-1111-4111-8111-a4a4a4a4a4a4',
+  registrationCertificate: 'b3b3b3b3-1111-4111-8111-b3b3b3b3b3b3',
+  registrationDocument: 'c3c3c3c3-1111-4111-8111-c3c3c3c3c3c3',
 };
 
 const ALL_PERMISSIONS = [
@@ -82,6 +86,13 @@ const ALL_PERMISSIONS = [
   'import.review',
   'import.approve',
   'import.delete',
+  'registration.view',
+  'registration.create',
+  'registration.update',
+  'registration.submit',
+  'registration.review',
+  'registration.approve',
+  'registration.delete',
 ];
 
 export const demoActor: ActorDto = {
@@ -238,6 +249,66 @@ const state = {
       created_at: NOW,
     },
   ] as Row[],
+  registrationApplications: [
+    {
+      id: ID.registrationApplication,
+      application_no: 'REG-DEMO-0001',
+      application_type: 'NEW',
+      priority: 'NORMAL',
+      product_id: ID.product,
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      mah_name: 'شركة أدوية تجريبية',
+      applicant_name: 'وكيل تجريبي',
+      previous_application_id: null,
+      requested_validity_years: 5,
+      status: 'DRAFT',
+      created_at: NOW,
+      updated_at: NOW,
+    },
+    {
+      id: ID.registrationApplicationTwo,
+      application_no: 'REG-DEMO-0002',
+      application_type: 'RENEWAL',
+      priority: 'NORMAL',
+      product_id: ID.product,
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      mah_name: 'شركة أدوية تجريبية',
+      applicant_name: 'وكيل تجريبي',
+      previous_application_id: ID.registrationApplication,
+      requested_validity_years: 5,
+      status: 'APPROVED',
+      created_at: NOW,
+      updated_at: NOW,
+    },
+  ] as Row[],
+  registrationCertificates: [
+    {
+      id: ID.registrationCertificate,
+      certificate_no: 'CRT-DEMO-0001',
+      application_id: ID.registrationApplicationTwo,
+      application_no: 'REG-DEMO-0002',
+      application_type: 'RENEWAL',
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      status: 'ISSUED',
+      valid_from: '2026-12-12',
+      valid_to: '2031-12-12',
+      conditions: 'بيانات اصطناعية للعرض فقط',
+      issued_at: NOW,
+    },
+  ] as Row[],
+  registrationDocuments: [
+    {
+      id: ID.registrationDocument,
+      application_id: ID.registrationApplication,
+      application_no: 'REG-DEMO-0001',
+      document_id: ID.document,
+      document_title: 'ملف فني تجريبي (بيانات اصطناعية)',
+      document_type_code: 'PRODUCT_DOSSIER',
+      document_no: 'DOSSIER-DEMO-0001',
+      verification_status: 'PENDING',
+      created_at: NOW,
+    },
+  ] as Row[],
   users: [
     {
       id: ID.userId,
@@ -302,6 +373,13 @@ function findImportRequest(requestId: string): Row {
   return (
     state.importRequests.find((r) => r['id'] === requestId) ??
     state.importRequests[0]
+  );
+}
+
+function findRegistrationApplication(applicationId: string): Row {
+  return (
+    state.registrationApplications.find((r) => r['id'] === applicationId) ??
+    state.registrationApplications[0]
   );
 }
 
@@ -810,6 +888,251 @@ function route(method: string, path: string, body: unknown): unknown {
     }
     return {
       shipmentDocumentId: importDocumentVerify[1],
+      status: bodyObj['decision'] ?? 'VERIFIED',
+      replayed: false,
+    };
+  }
+
+  // Registration.
+  if (method === 'GET' && path === '/registration/summary') {
+    const counts: Row[] = [];
+    state.registrationApplications.forEach((application) => {
+      const key = `${String(application['application_type'])}|${String(
+        application['status'],
+      )}`;
+      const found = counts.find((c) => c['key'] === key);
+      if (found) {
+        found['count'] = Number(found['count'] ?? 0) + 1;
+      } else {
+        counts.push({
+          key,
+          application_type: application['application_type'],
+          status: application['status'],
+          count: 1,
+        });
+      }
+    });
+    return counts;
+  }
+  if (method === 'GET' && path === '/registration/applications') {
+    return state.registrationApplications;
+  }
+  if (method === 'POST' && path === '/registration/applications') {
+    const product = state.products.find(
+      (p) => p['id'] === bodyObj['productId'],
+    );
+    const application = {
+      id: `reg-${Date.now()}`,
+      application_no: `REG-DEMO-${String(
+        state.registrationApplications.length + 1,
+      ).padStart(4, '0')}`,
+      application_type: bodyObj['applicationType'] ?? 'NEW',
+      priority: bodyObj['priority'] ?? 'NORMAL',
+      product_id: bodyObj['productId'] ?? ID.product,
+      product_name: product?.['trade_name'] ?? 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      mah_name: bodyObj['mahName'] ?? null,
+      applicant_name: bodyObj['applicantName'] ?? null,
+      previous_application_id: bodyObj['previousApplicationId'] ?? null,
+      requested_validity_years: bodyObj['requestedValidityYears'] ?? null,
+      justification: bodyObj['justification'] ?? null,
+      status: 'DRAFT',
+      created_at: NOW,
+      updated_at: NOW,
+    };
+    state.registrationApplications = [application, ...state.registrationApplications];
+    return {
+      applicationId: application.id,
+      applicationNo: application.application_no,
+      status: 'DRAFT',
+      replayed: false,
+    };
+  }
+  const registrationApplicationItem = path.match(
+    /^\/registration\/applications\/([^/]+)$/,
+  );
+  if (method === 'GET' && registrationApplicationItem) {
+    const application = findRegistrationApplication(registrationApplicationItem[1]);
+    return {
+      ...application,
+      application_documents: state.registrationDocuments.filter(
+        (d) => d['application_id'] === application['id'],
+      ),
+      technical_reviews: [],
+      decisions: [],
+      certificates: state.registrationCertificates.filter(
+        (c) => c['application_id'] === application['id'],
+      ),
+      history: [
+        {
+          id: `hist-${String(application['id'])}`,
+          entity_type: 'APPLICATION',
+          action: 'CREATE',
+          from_status: null,
+          to_status: 'DRAFT',
+          occurred_at: NOW,
+        },
+      ],
+    };
+  }
+  if (method === 'PATCH' && registrationApplicationItem) {
+    const application = findRegistrationApplication(registrationApplicationItem[1]);
+    [
+      'priority',
+      'mahName',
+      'applicantName',
+      'requestedValidityYears',
+      'justification',
+    ].forEach((field) => {
+      if (bodyObj[field] !== undefined) {
+        const column: Record<string, string> = {
+          priority: 'priority',
+          mahName: 'mah_name',
+          applicantName: 'applicant_name',
+          requestedValidityYears: 'requested_validity_years',
+          justification: 'justification',
+        };
+        application[column[field]] = bodyObj[field];
+      }
+    });
+    application['updated_at'] = NOW;
+    return {
+      applicationId: application['id'],
+      status: application['status'],
+      replayed: false,
+    };
+  }
+  if (method === 'DELETE' && registrationApplicationItem) {
+    const application = findRegistrationApplication(registrationApplicationItem[1]);
+    state.registrationApplications = state.registrationApplications.filter(
+      (r) => r['id'] !== application['id'],
+    );
+    return {
+      applicationId: application['id'],
+      status: application['status'],
+      replayed: false,
+    };
+  }
+  const registrationAction = path.match(
+    /^\/registration\/applications\/([^/]+)\/(submit|review|approve|reject|cancel|close)$/,
+  );
+  if (method === 'POST' && registrationAction) {
+    const application = findRegistrationApplication(registrationAction[1]);
+    const action = registrationAction[2];
+    const nextStatus: Record<string, string> = {
+      submit: 'SUBMITTED',
+      review: bodyObj['decision'] === 'RETURN' ? 'DRAFT' : 'UNDER_REVIEW',
+      approve: 'APPROVED',
+      reject: 'REJECTED',
+      cancel: 'CANCELLED',
+      close: 'CLOSED',
+    };
+    application['status'] = nextStatus[action] ?? application['status'];
+    application['updated_at'] = NOW;
+    const result: Row = {
+      applicationId: application['id'],
+      status: application['status'],
+      replayed: false,
+    };
+    if (action === 'approve' || action === 'reject') {
+      result['decisionId'] = `dec-${Date.now()}`;
+    }
+    return result;
+  }
+  const registrationCertificateIssue = path.match(
+    /^\/registration\/applications\/([^/]+)\/certificates$/,
+  );
+  if (method === 'POST' && registrationCertificateIssue) {
+    const application = findRegistrationApplication(registrationCertificateIssue[1]);
+    const certificate = {
+      id: `crt-${Date.now()}`,
+      certificate_no: `CRT-DEMO-${String(
+        state.registrationCertificates.length + 1,
+      ).padStart(4, '0')}`,
+      application_id: application['id'],
+      application_no: application['application_no'],
+      application_type: application['application_type'],
+      product_name: application['product_name'],
+      status: 'ISSUED',
+      valid_from: bodyObj['validFrom'] ?? null,
+      valid_to: bodyObj['validTo'] ?? null,
+      conditions: bodyObj['conditions'] ?? null,
+      issued_at: NOW,
+    };
+    state.registrationCertificates = [certificate, ...state.registrationCertificates];
+    application['status'] = 'REGISTERED';
+    return {
+      certificateId: certificate.id,
+      certificateNo: certificate.certificate_no,
+      status: 'ISSUED',
+      replayed: false,
+    };
+  }
+  const registrationDocumentAdd = path.match(
+    /^\/registration\/applications\/([^/]+)\/documents$/,
+  );
+  if (method === 'POST' && registrationDocumentAdd) {
+    const application = findRegistrationApplication(registrationDocumentAdd[1]);
+    const document = {
+      id: `rdoc-${Date.now()}`,
+      application_id: application['id'],
+      application_no: application['application_no'],
+      document_id: bodyObj['documentId'] ?? ID.document,
+      document_title: bodyObj['title'] ?? 'مستند تسجيل تجريبي',
+      document_type_code: bodyObj['documentTypeCode'] ?? 'PRODUCT_DOSSIER',
+      document_no: bodyObj['documentNo'] ?? 'DOC-DEMO-NEW',
+      verification_status: 'PENDING',
+      created_at: NOW,
+    };
+    state.registrationDocuments = [document, ...state.registrationDocuments];
+    return {
+      applicationDocumentId: document.id,
+      documentId: document.document_id,
+      status: 'PENDING',
+      replayed: false,
+    };
+  }
+  const registrationTechnicalReview = path.match(
+    /^\/registration\/applications\/([^/]+)\/technical-reviews$/,
+  );
+  if (method === 'POST' && registrationTechnicalReview) {
+    return {
+      technicalReviewId: `trev-${Date.now()}`,
+      outcome: bodyObj['outcome'] ?? 'RECOMMENDED',
+      replayed: false,
+    };
+  }
+  if (method === 'GET' && path === '/registration/certificates') {
+    return state.registrationCertificates;
+  }
+  const registrationCertificateRevoke = path.match(
+    /^\/registration\/certificates\/([^/]+)\/revoke$/,
+  );
+  if (method === 'POST' && registrationCertificateRevoke) {
+    const certificate = state.registrationCertificates.find(
+      (c) => c['id'] === registrationCertificateRevoke[1],
+    );
+    if (certificate) certificate['status'] = 'REVOKED';
+    return {
+      certificateId: registrationCertificateRevoke[1],
+      status: 'REVOKED',
+      replayed: false,
+    };
+  }
+  if (method === 'GET' && path === '/registration/documents') {
+    return state.registrationDocuments;
+  }
+  const registrationDocumentVerify = path.match(
+    /^\/registration\/documents\/([^/]+)\/verify$/,
+  );
+  if (method === 'POST' && registrationDocumentVerify) {
+    const document = state.registrationDocuments.find(
+      (d) => d['id'] === registrationDocumentVerify[1],
+    );
+    if (document) {
+      document['verification_status'] = bodyObj['decision'] ?? 'VERIFIED';
+    }
+    return {
+      applicationDocumentId: registrationDocumentVerify[1],
       status: bodyObj['decision'] ?? 'VERIFIED',
       replayed: false,
     };

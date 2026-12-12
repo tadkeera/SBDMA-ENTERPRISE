@@ -1,0 +1,39 @@
+BEGIN
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: structural checks (6 tables, 3 SoD rules, reviewer/approver mappings)
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: creator inserted application and CREATE history
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: renewal without previous application rejected
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: creator review blocked by SOD-REG-CREATE-REVIEW
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: creator approval blocked by SOD-REG-CREATE-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: independent reviewer allowed and technical review recorded
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: reviewer approval blocked by SOD-REG-REVIEW-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: independent approver allowed and ACTIVE decision recorded
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: one issued certificate per application enforced
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: status_history update rejected
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  PASS: 8 registration document types present
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:310: NOTICE:  ALL PHASE 13 DATABASE LIFECYCLE CHECKS PASSED
+DO
+SET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444441
+(1 row)
+
+ first_execution_marker 
+------------------------
+ 
+(1 row)
+
+ complete_idempotent 
+---------------------
+ 
+(1 row)
+
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_13/SBDMA_Phase13_Registration_Verification_v1.0.sql:334: NOTICE:  PASS: status_history UPDATE denied by table privilege
+DO
+RESET
+                           runtime_idempotency_check                            
+--------------------------------------------------------------------------------
+ PASS: sbdma_app executed begin/complete idempotent under the actor transaction
+(1 row)
+
+ROLLBACK

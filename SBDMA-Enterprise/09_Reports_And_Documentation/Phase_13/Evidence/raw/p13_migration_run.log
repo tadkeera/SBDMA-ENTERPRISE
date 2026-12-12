@@ -1,0 +1,63 @@
+BEGIN
+CREATE SCHEMA
+COMMENT
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMENT
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+COMMENT
+CREATE TABLE
+CREATE INDEX
+COMMENT
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMENT
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMENT
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_applications_updated_at" for relation "registration.applications" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_applications_audit" for relation "registration.applications" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_application_documents_updated_at" for relation "registration.application_documents" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_application_documents_audit" for relation "registration.application_documents" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_technical_reviews_updated_at" for relation "registration.technical_reviews" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_technical_reviews_audit" for relation "registration.technical_reviews" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_decisions_updated_at" for relation "registration.decisions" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_decisions_audit" for relation "registration.decisions" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_certificates_updated_at" for relation "registration.certificates" does not exist, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:312: NOTICE:  trigger "trg_certificates_audit" for relation "registration.certificates" does not exist, skipping
+DO
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:314: NOTICE:  trigger "trg_registration_status_history_append_only" for relation "registration.status_history" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+INSERT 0 8
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+INSERT 0 0
+INSERT 0 6
+INSERT 0 5
+INSERT 0 3
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase13_Registration_v1.0.sql:539: NOTICE:  PHASE13_REGISTRATION_READY: 6 tables, 7 permissions, 3 active SoD rules, document types=8, idempotency write granted
+DO
+COMMIT

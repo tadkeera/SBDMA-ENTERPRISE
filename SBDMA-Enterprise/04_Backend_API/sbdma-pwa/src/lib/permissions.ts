@@ -35,6 +35,17 @@ export const NAV_ITEMS: NavItem[] = [
     anyOf: ['import.view', 'import.create', 'import.review', 'import.approve'],
   },
   {
+    key: 'registration',
+    label: 'تسجيل الأدوية',
+    path: '/registration',
+    anyOf: [
+      'registration.view',
+      'registration.create',
+      'registration.review',
+      'registration.approve',
+    ],
+  },
+  {
     key: 'laboratory',
     label: 'المختبر',
     path: '/laboratory',
