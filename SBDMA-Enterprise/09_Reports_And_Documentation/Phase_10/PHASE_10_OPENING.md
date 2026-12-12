@@ -2,7 +2,7 @@
 
 **المرحلة:** 10 — التوثيق والتسليم
 **تاريخ الفتح:** 2026-12-12
-**الحالة:** **جارية** — فُتحت بعد إغلاق Phase 9 واعتمادها (`../Phase_9/PHASE_9_APPROVAL_RECORD.md`) وبموافقة مالك المشروع على الإغلاق والانتقال في التوجيه نفسه.
+**الحالة:** **مغلقة ومعتمدة (2026-12-12)** — اعتمدها مالك المشروع (`PHASE_10_APPROVAL_RECORD.md`)؛ فُتحت بعد إغلاق Phase 9 واعتمادها (`../Phase_9/PHASE_9_APPROVAL_RECORD.md`) وبموافقة مالك المشروع على الإغلاق والانتقال في التوجيه نفسه.
 **الأساس التنفيذي:** الملفات المرفقة من المالك (2026-12-12) بوصفها المواصفات المرجعية الأصلية الواجب تنفيذها والتحقق منها:
 `SBDMA RI Roles & Permissions Matrix v1.0`، ‏`SBDMA_RI_Authorization_Database_Design`، ‏`SBDMA_RI_Screen-Level_Authorization_Matrix`، ‏`IMPLEMENTATION (Auth Service v2.0)`، ‏`SBDMA_UNIFIED_WORKFLOW_&_APPROVAL_ENGINE`، ‏`SBDMA_API_Contracts_&_Integration_Blueprint`، ‏`SBDMA_Enterprise_Frontend…`، ‏`SBDMA_Enterprise_QA_&_Compliance`، ‏`SBDMA_Production_Infrastructure_&_Deployment`، وملاحظة أهداف RPO/RTO المقترحة. نُسخ نصوصها محفوظة لدى المالك خارج المستودع؛ هذه الوثيقة ومصفوفة المطابقة (`SPEC_COMPLIANCE_MATRIX.md`) هما مرجع التنفيذ داخل المستودع.
 

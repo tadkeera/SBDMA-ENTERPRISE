@@ -317,7 +317,7 @@
 
 ---
 
-## 18. نتائج Phase 10 (مكتملة تقنيًا — بانتظار اعتماد المالك، 2026-12-12)
+## 18. نتائج Phase 10 (مغلقة ومعتمدة، 2026-12-12)
 
 | البوابة | النتيجة | الدليل |
 |---|---|---|
@@ -326,4 +326,19 @@
 | G-20 — اعتماد مؤسسي/قانوني | **BLOCKED خارجي** | لا وثائق رسمية؛ `Phase_10/EXTERNAL_REQUIREMENTS_AR.md` |
 | جاهزية إنتاج | **DEPLOYMENT PREPARED — NOT YET DEPLOYED** | `Phase_10/PRODUCTION_READINESS_AR.md` — CONDITIONALLY READY |
 
-**الخلاصة:** Phase 10 **مكتملة تقنيًا** وبانتظار اعتماد المالك لإغلاق المشروع تسليميًا. الإطلاق الإنتاجي مشروط بـG-20 واختبار الاختراق والبنية التحتية. التفصيل: `Phase_10/PHASE_10_PROGRESS_REPORT.md`.
+**الخلاصة:** Phase 10 **مغلقة ومعتمدة** تسليميًا (DEPLOYMENT PREPARED). الإطلاق الإنتاجي مشروط بـG-20 واختبار الاختراق والبنية التحتية. التفصيل: `Phase_10/PHASE_10_PROGRESS_REPORT.md` و`Phase_10/PHASE_10_APPROVAL_RECORD.md`.
+
+---
+
+## 19. نتائج Phase 11 (مكتملة تقنيًا — بانتظار اعتماد المالك، 2026-12-12)
+
+| البند | النتيجة | الدليل |
+|---|---|---|
+| RPO/RTO إنتاجيان | **معتمدان**: ‏RPO ≤15د / RTO ≤4س + نسخ خارج موقع إلزامية | `Phase_11/RPO_RTO_POLICY_AR.md` |
+| نسخ خارج موقع | **PASS (تجربة فعلية)** | `Phase_11/Evidence/raw/g11_offserver_copy.log` — ‏1,936 ملفًا + SHA-256 |
+| التفويض (قاعدة + إنفاذ) | **PASS ‏5/5 فحوص SQL** | `Phase_11/Evidence/raw/g11_delegation_verification.log` |
+| التفويض (واجهات) | **PASS** إنشاء ‏201 / اعتماد ذاتي ‏403 / إلغاء ‏201 | `Phase_11/Evidence/raw/g11_delegation_http.log` + Jest ‏68/68 |
+| RI-DDG | **مزروع** (‏9 صلاحيات عرض، لا مستخدم) | ترحيل `SBDMA_Phase11_Delegation_v1.0.sql` |
+| تحديث المطابقة | **تم** (قسم 10) | `Phase_10/SPEC_COMPLIANCE_MATRIX.md` |
+
+**الخلاصة:** أُغلقت فجوات التفويض وRI-DDG وRPO/RTO بأدلة؛ الباقي خارجي أو واجهة مستخدم موثقة. التفصيل: `Phase_11/PHASE_11_PROGRESS_REPORT.md`.

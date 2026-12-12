@@ -1,0 +1,22 @@
+BEGIN
+psql.exe : 
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  PASS: precondition - delegate denied without delegation
+At line:1 char:268
++ ... ation.log'; & $psql @db -X -v ON_ERROR_STOP=1 -f 'D:\SBDMA\SBDMA-Ente ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:D:/SBDMA/S...hout delegation:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  PASS: pending delegation does not authorize
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  PASS: active in-window delegation authorizes
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  PASS: expired delegation does not authorize
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  PASS: revoked delegation does not authorize
+psql:D:/SBDMA/SBDMA-Enterprise/06_Testing_Validation/Phase_11/SBDMA_Phase11_Delegation_Verification_v1.0.sql:98: 
+NOTICE:  ALL PHASE 11 DELEGATION CHECKS PASSED
+DO
+ROLLBACK

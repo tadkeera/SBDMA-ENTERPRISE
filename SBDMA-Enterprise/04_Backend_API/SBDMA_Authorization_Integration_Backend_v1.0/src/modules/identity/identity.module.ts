@@ -6,8 +6,10 @@ import { PasswordHasher } from '../../common/identity/password-hasher';
 import { RoleAdminService } from '../../common/identity/roles-admin.service';
 import { SessionService } from '../../common/identity/session.service';
 import { TotpService } from '../../common/identity/totp.service';
+import { DelegationsService } from '../../common/identity/delegations.service';
 import { UserAdminService } from '../../common/identity/user-admin.service';
 import { AuthController } from './auth.controller';
+import { DelegationsController } from './delegations.controller';
 import {
   MatrixController,
   RolesAdminController,
@@ -20,6 +22,7 @@ import { MasterDataController } from './master-data.controller';
   controllers: [
     AuthController,
     UsersAdminController,
+    DelegationsController,
     RolesAdminController,
     MatrixController,
     MeController,
@@ -31,6 +34,7 @@ import { MasterDataController } from './master-data.controller';
     SessionService,
     AuthService,
     UserAdminService,
+    DelegationsService,
     RoleAdminService,
     AuthorizationCommandRunner,
     OutboxService,

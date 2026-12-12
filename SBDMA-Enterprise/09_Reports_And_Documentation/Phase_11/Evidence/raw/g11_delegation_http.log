@@ -1,0 +1,5 @@
+﻿=== Phase 11 delegation HTTP smoke retry ===
+timestamp=2026-12-12 03:19:33
+create_status=201 id=792ae68d-e07c-4e2e-ac21-79e95ff967a8 status=PENDING_APPROVAL
+self_approve_status=403 (403 expected)
+revoke_status=201 (POST created semantics; REVOKED expected)
