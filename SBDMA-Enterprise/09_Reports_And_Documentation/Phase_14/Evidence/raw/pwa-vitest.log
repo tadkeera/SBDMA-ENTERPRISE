@@ -1,0 +1,17 @@
+
+> sbdma-pwa@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/SBDMA/SBDMA-Enterprise/04_Backend_API/sbdma-pwa
+
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  07:31:54
+   Duration  30.32s (environment 77%, setup 12%, transform 5%, import 4%, tests 1%, worker 1%)
+
+Environment  jsdom was created 4 times · 48.74s total, 77% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

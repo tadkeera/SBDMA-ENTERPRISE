@@ -1,0 +1,68 @@
+PASS provisioned 4 synthetic users and logged in [suffix=7ca5da]
+PASS create lot [HTTP 201]
+PASS lot created with identifier [LOT-P14-7ca5da]
+PASS create child storage location under warehouse [HTTP 201]
+PASS child location created with identifier [a879dad0-2ffe-4e62-a416-f3d80be1e7d7]
+PASS receive stock [HTTP 201]
+PASS idempotent receive replay accepted [HTTP 201]
+PASS receive replay returns same transaction [27d9a2db-1845-4402-86d7-df4b7605ae25]
+PASS on-hand is 200 after receive [200.000]
+PASS issue stock [HTTP 201]
+PASS issue replay returns same transaction [31f96524-3950-44c8-a8ed-c5414cfa86bf]
+PASS on-hand is 150 after issue (no double-post) [150.000]
+PASS issue beyond available rejected [HTTP 409 code=INSUFFICIENT_AVAILABLE]
+PASS transfer stock between locations [HTTP 201]
+PASS destination on-hand is 40 after transfer [40.000]
+PASS adjust stock down [HTTP 201]
+PASS adjust stock up [HTTP 201]
+PASS on-hand is 110 after transfer and adjustments [110.000]
+PASS quarantine stock [HTTP 201]
+PASS quarantined bucket is 25 [25.000]
+PASS available excludes quarantined [85.000]
+PASS partially release quarantine [HTTP 201]
+PASS quarantined bucket is 15 after partial release [15.000]
+PASS request hold (pending approval) [HTTP 201]
+PASS requested hold is PENDING_APPROVAL [PENDING_APPROVAL]
+PASS held bucket unchanged while pending [0.000]
+PASS warehouse officer cannot approve hold (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS SoD probe requests hold [HTTP 201]
+PASS SoD blocks hold request/approve by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS independent controller rejects SoD hold [HTTP 201]
+PASS controller approves hold [HTTP 201]
+PASS held bucket is 20 after approval [20.000]
+PASS partially release hold [HTTP 201]
+PASS held bucket is 12 after partial release [12.000]
+PASS fully release hold [HTTP 201]
+PASS held bucket is 0 after full release [0.000]
+PASS read hold detail with decision history [HTTP 200]
+PASS hold detail status is RELEASED [RELEASED]
+PASS hold decision history has >= 4 events [events=4]
+PASS create stock count [HTTP 201]
+PASS stock count snapshots the lot line [lines=1]
+PASS all stock count lines recorded [lines=1]
+PASS warehouse cannot apply stock count (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS reviewer reviews stock count [HTTP 201]
+PASS SoD probe creates stock count [HTTP 201]
+PASS SoD probe reviews own stock count [HTTP 201]
+PASS SoD blocks review/apply by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS independent controller applies zero-variance count [HTTP 201]
+PASS controller applies stock count variance [HTTP 201]
+PASS on-hand decreased by exactly 3 after apply [110 -> 107.000]
+PASS list ledger for lot [HTTP 200]
+PASS ledger contains ISSUE/TRANSFER_OUT/ADJUSTMENT/QUARANTINE/HOLD movements [ADJUSTMENT,RELEASE_HOLD,HOLD,RELEASE_QUARANTINE,QUARANTINE,TRANSFER_IN,TRANSFER_OUT,ISSUE,RECEIPT]
+PASS read lot traceability file [HTTP 200]
+PASS trace file lot number matches [LOT-P14-7ca5da]
+PASS trace includes accounts at both locations [accounts=2]
+PASS trace includes ledger timeline [ledger=12]
+
+SUMMARY
+lot_number=LOT-P14-7ca5da
+lot_id=56399b84-a6bc-4b37-81f0-e74e75630d3e
+location_id=a879dad0-2ffe-4e62-a416-f3d80be1e7d7
+hold_id=7cfdef6e-1fd2-4be5-8464-b0306146a46c
+quarantine_id=1d3ad251-164d-4776-9394-31006809f101
+stock_count_id=c2efdf44-5b3a-4261-aef1-68b2ec99078c
+suffix=7ca5da
+RESULT pass=56 fail=0
+
+CLEANUP synthetic users deactivated, role grants revoked, evidence rows retained for traceability.

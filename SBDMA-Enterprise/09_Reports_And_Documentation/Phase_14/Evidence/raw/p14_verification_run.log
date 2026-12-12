@@ -1,0 +1,41 @@
+BEGIN
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: structural checks (Phase 14 tables, quarantined bucket, 16 permissions, 4 SoD rules)
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: receive and issue posted through the ledger engine
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: issue beyond available quantity rejected
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: transfer and adjustment posted
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: quarantine and partial release post the quarantined bucket
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: hold approval blocked for requester by SOD-INV-HOLD-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: independent approver activated the requested hold
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: partial release recorded with full hold decision history
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: hold rejection recorded without stock movement
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: stock-count apply blocked for creator by SOD-INV-RECONCILE-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: stock count variance applied through ADJUSTMENT ledger rows
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: inventory ledger update rejected (append-only)
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  PASS: hold decision history update rejected (append-only)
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:286: NOTICE:  ALL PHASE 14 DATABASE LIFECYCLE CHECKS PASSED
+DO
+SET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444441
+(1 row)
+
+ first_execution_marker 
+------------------------
+ 
+(1 row)
+
+ complete_idempotent 
+---------------------
+ 
+(1 row)
+
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_14/SBDMA_Phase14_Inventory_Holds_Verification_v1.0.sql:310: NOTICE:  PASS: hold_events UPDATE denied by table privilege
+DO
+RESET
+                           runtime_idempotency_check                            
+--------------------------------------------------------------------------------
+ PASS: sbdma_app executed begin/complete idempotent under the actor transaction
+(1 row)
+
+ROLLBACK

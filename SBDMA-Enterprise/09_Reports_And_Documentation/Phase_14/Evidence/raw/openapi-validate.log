@@ -1,0 +1,5 @@
+
+> sbdma-backend@1.0.0 openapi:validate
+> swagger-cli validate contracts/SBDMA_API_v1.0.openapi.yaml
+
+contracts/SBDMA_API_v1.0.openapi.yaml is valid

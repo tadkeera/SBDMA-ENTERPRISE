@@ -54,8 +54,17 @@ const ID = {
 
 const ALL_PERMISSIONS = [
   'inventory.view',
+  'inventory.create',
   'inventory.receive',
+  'inventory.issue',
+  'inventory.transfer',
+  'inventory.adjust',
+  'inventory.reconcile',
+  'inventory.quarantine',
+  'inventory.release_quarantine',
   'inventory.hold',
+  'inventory.approve',
+  'inventory.review',
   'transport.approve',
   'transport.dispatch',
   'transport.receive',
@@ -125,10 +134,124 @@ const state = {
     {
       lot_id: ID.lot,
       location_id: ID.location,
+      lot_number: 'LOT-DEMO-001',
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      location_code: 'LOC-DEMO-WH',
+      location_name: 'مستودع تجريبي',
+      location_type: 'WAREHOUSE',
+      expiry_date: '2028-06-30',
       quantity_on_hand: '1200.000',
       quantity_held: '200.000',
       quantity_reserved: '100.000',
+      quantity_quarantined: '50.000',
+      quantity_available: '850.000',
       updated_at: NOW,
+    },
+  ] as Row[],
+  inventoryLocations: [
+    {
+      id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      name_ar: 'مستودع تجريبي رئيسي',
+      location_type: 'WAREHOUSE',
+      parent_location_id: null,
+      is_active: true,
+    },
+    {
+      id: ID.destination,
+      location_code: 'LOC-DEMO-CHILD',
+      name_ar: 'منطقة تخزين فرعية تجريبية',
+      location_type: 'OTHER',
+      parent_location_id: ID.location,
+      is_active: true,
+    },
+  ] as Row[],
+  inventoryLots: [
+    {
+      id: ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      presentation_id: ID.product,
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      manufacture_date: '2026-01-01',
+      expiry_date: '2028-06-30',
+    },
+  ] as Row[],
+  inventoryLedger: [
+    {
+      id: 1,
+      lot_id: ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      movement_type: 'RECEIPT',
+      quantity_delta: '1200.000',
+      on_hand_delta: '1200.000',
+      held_delta: '0.000',
+      reserved_delta: '0.000',
+      quarantined_delta: '0.000',
+      reason: 'استلام افتتاحي تجريبي',
+      occurred_at: NOW,
+    },
+    {
+      id: 2,
+      lot_id: ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      movement_type: 'HOLD',
+      quantity_delta: '200.000',
+      on_hand_delta: '0.000',
+      held_delta: '200.000',
+      reserved_delta: '0.000',
+      quarantined_delta: '0.000',
+      reason: 'تحريز تجريبي',
+      occurred_at: NOW,
+    },
+  ] as Row[],
+  holds: [
+    {
+      id: ID.hold,
+      hold_no: 'HLD-DEMO-0001',
+      lot_id: ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      quantity: '200.000',
+      released_quantity: '0.000',
+      remaining_quantity: '200.000',
+      hold_reason: 'اشتباه جودة (بيانات اصطناعية)',
+      reason_code: 'QUALITY_SUSPECT',
+      legal_reference: 'REF-DEMO-LEGAL',
+      scope_type: 'QUANTITY',
+      status: 'PENDING_APPROVAL',
+      created_at: NOW,
+    },
+  ] as Row[],
+  quarantines: [
+    {
+      id: 'qua-demo-1',
+      quarantine_no: 'QUA-DEMO-0001',
+      lot_id: ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      quantity: '50.000',
+      released_quantity: '0.000',
+      remaining_quantity: '50.000',
+      status: 'ACTIVE',
+      reason: 'حجر احترازي تجريبي',
+      legal_reference: 'REF-DEMO-LEGAL',
+      created_at: NOW,
+    },
+  ] as Row[],
+  stockCounts: [
+    {
+      id: 'cnt-demo-1',
+      count_no: 'CNT-DEMO-0001',
+      location_id: ID.location,
+      location_code: 'LOC-DEMO-WH',
+      status: 'DRAFT',
+      created_at: NOW,
     },
   ] as Row[],
   tasks: [
@@ -489,15 +612,226 @@ function route(method: string, path: string, body: unknown): unknown {
   if (method === 'GET' && path === '/inventory/accounts') {
     return { data: state.accounts, meta: { count: state.accounts.length } };
   }
+  if (method === 'GET' && path === '/inventory/locations') {
+    return state.inventoryLocations;
+  }
+  if (method === 'POST' && path === '/inventory/locations') {
+    const location = {
+      id: `loc-${Date.now()}`,
+      location_code: bodyObj['locationCode'] ?? 'LOC-DEMO-NEW',
+      name_ar: bodyObj['nameAr'] ?? 'موقع تجريبي',
+      location_type: bodyObj['locationType'] ?? 'OTHER',
+      parent_location_id: bodyObj['parentLocationId'] ?? null,
+      is_active: true,
+    };
+    state.inventoryLocations = [location, ...state.inventoryLocations];
+    return { locationId: location.id };
+  }
+  if (method === 'GET' && path === '/inventory/lots') {
+    return state.inventoryLots;
+  }
+  if (method === 'POST' && path === '/inventory/lots') {
+    const lot = {
+      id: `lot-${Date.now()}`,
+      lot_number: bodyObj['lotNumber'] ?? 'LOT-DEMO-NEW',
+      presentation_id: bodyObj['presentationId'] ?? ID.product,
+      product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+      manufacture_date: bodyObj['manufactureDate'] ?? null,
+      expiry_date: bodyObj['expiryDate'] ?? null,
+    };
+    state.inventoryLots = [lot, ...state.inventoryLots];
+    return { lotId: lot.id };
+  }
+  const lotTrace = path.match(/^\/inventory\/lots\/([^/]+)\/trace$/);
+  if (method === 'GET' && lotTrace) {
+    const lot =
+      state.inventoryLots.find((l) => l['id'] === lotTrace[1]) ??
+      state.inventoryLots[0];
+    return {
+      ...lot,
+      accounts: state.accounts.filter((a) => a['lot_id'] === lot['id']),
+      ledger: state.inventoryLedger.filter((l) => l['lot_id'] === lot['id']),
+      holds: state.holds.filter((h) => h['lot_id'] === lot['id']),
+      quarantines: state.quarantines.filter((q) => q['lot_id'] === lot['id']),
+    };
+  }
+  if (method === 'GET' && path === '/inventory/ledger') {
+    return state.inventoryLedger;
+  }
   if (method === 'POST' && path === '/inventory/receipts') {
     return { transactionId: `txn-${Date.now()}`, status: 'POSTED' };
   }
+  if (method === 'POST' && path === '/inventory/issues') {
+    return { transactionId: `txn-${Date.now()}`, status: 'ISSUED' };
+  }
+  if (method === 'POST' && path === '/inventory/transfers') {
+    return { transactionId: `txn-${Date.now()}`, status: 'TRANSFERRED' };
+  }
+  if (method === 'POST' && path === '/inventory/adjustments') {
+    return { transactionId: `txn-${Date.now()}`, status: 'ADJUSTED' };
+  }
+  if (method === 'GET' && path === '/inventory/holds') {
+    return state.holds;
+  }
   if (method === 'POST' && path === '/inventory/holds') {
-    return { holdId: ID.hold, status: 'ACTIVE' };
+    const hold = {
+      id: `hold-${Date.now()}`,
+      hold_no: bodyObj['holdNo'] ?? 'HLD-DEMO-NEW',
+      lot_id: bodyObj['lotId'] ?? ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: bodyObj['locationId'] ?? ID.location,
+      location_code: 'LOC-DEMO-WH',
+      quantity: bodyObj['quantity'] ?? '0.000',
+      released_quantity: '0.000',
+      remaining_quantity: bodyObj['quantity'] ?? '0.000',
+      hold_reason: bodyObj['reason'] ?? '',
+      reason_code: bodyObj['reasonCode'] ?? null,
+      legal_reference: bodyObj['legalReference'] ?? null,
+      scope_type: bodyObj['scopeType'] ?? 'QUANTITY',
+      status: 'PENDING_APPROVAL',
+      created_at: NOW,
+    };
+    state.holds = [hold, ...state.holds];
+    return { holdId: hold.id, status: 'PENDING_APPROVAL' };
+  }
+  const holdItem = path.match(/^\/inventory\/holds\/([^/]+)$/);
+  if (method === 'GET' && holdItem) {
+    const hold =
+      state.holds.find((h) => h['id'] === holdItem[1]) ?? state.holds[0];
+    return {
+      ...hold,
+      events: [
+        {
+          id: `evt-${String(hold['id'])}`,
+          hold_id: hold['id'],
+          event_type: 'REQUESTED',
+          quantity: hold['quantity'],
+          reason: hold['hold_reason'],
+          occurred_at: NOW,
+        },
+      ],
+    };
+  }
+  const holdApprove = path.match(/^\/inventory\/holds\/([^/]+)\/approve$/);
+  if (method === 'POST' && holdApprove) {
+    const hold = state.holds.find((h) => h['id'] === holdApprove[1]);
+    if (hold) hold['status'] = 'ACTIVE';
+    return { holdId: holdApprove[1], status: 'ACTIVE' };
+  }
+  const holdReject = path.match(/^\/inventory\/holds\/([^/]+)\/reject$/);
+  if (method === 'POST' && holdReject) {
+    const hold = state.holds.find((h) => h['id'] === holdReject[1]);
+    if (hold) hold['status'] = 'REJECTED';
+    return { holdId: holdReject[1], status: 'REJECTED' };
+  }
+  const holdFullRelease = path.match(/^\/inventory\/holds\/([^/]+)\/release$/);
+  if (method === 'POST' && holdFullRelease) {
+    const hold = state.holds.find((h) => h['id'] === holdFullRelease[1]);
+    if (hold) {
+      hold['status'] = 'RELEASED';
+      hold['released_quantity'] = hold['quantity'];
+      hold['remaining_quantity'] = '0.000';
+    }
+    return { transactionId: `txn-${Date.now()}`, holdId: holdFullRelease[1], status: 'RELEASED' };
   }
   const partialRelease = path.match(/^\/inventory\/holds\/([^/]+)\/partial-release$/);
   if (method === 'POST' && partialRelease) {
+    const hold = state.holds.find((h) => h['id'] === partialRelease[1]);
+    if (hold) hold['status'] = 'PARTIALLY_RELEASED';
     return { transactionId: `txn-${Date.now()}`, holdId: partialRelease[1] };
+  }
+  if (method === 'GET' && path === '/inventory/quarantines') {
+    return state.quarantines;
+  }
+  if (method === 'POST' && path === '/inventory/quarantines') {
+    const record = {
+      id: `qua-${Date.now()}`,
+      quarantine_no: `QUA-DEMO-${String(state.quarantines.length + 1).padStart(4, '0')}`,
+      lot_id: bodyObj['lotId'] ?? ID.lot,
+      lot_number: 'LOT-DEMO-001',
+      location_id: bodyObj['locationId'] ?? ID.location,
+      location_code: 'LOC-DEMO-WH',
+      quantity: bodyObj['quantity'] ?? '0.000',
+      released_quantity: '0.000',
+      remaining_quantity: bodyObj['quantity'] ?? '0.000',
+      status: 'ACTIVE',
+      reason: bodyObj['reason'] ?? '',
+      legal_reference: bodyObj['legalReference'] ?? null,
+      created_at: NOW,
+    };
+    state.quarantines = [record, ...state.quarantines];
+    return { quarantineId: record.id, status: 'ACTIVE' };
+  }
+  const quarantineRelease = path.match(
+    /^\/inventory\/quarantines\/([^/]+)\/release$/,
+  );
+  if (method === 'POST' && quarantineRelease) {
+    const record = state.quarantines.find((q) => q['id'] === quarantineRelease[1]);
+    if (record) record['status'] = 'RELEASED';
+    return { transactionId: `txn-${Date.now()}`, quarantineId: quarantineRelease[1] };
+  }
+  if (method === 'GET' && path === '/inventory/stock-counts') {
+    return state.stockCounts;
+  }
+  if (method === 'POST' && path === '/inventory/stock-counts') {
+    const count = {
+      id: `cnt-${Date.now()}`,
+      count_no: bodyObj['countNo'] ?? 'CNT-DEMO-NEW',
+      location_id: bodyObj['locationId'] ?? ID.location,
+      location_code: 'LOC-DEMO-WH',
+      status: 'DRAFT',
+      created_at: NOW,
+    };
+    state.stockCounts = [count, ...state.stockCounts];
+    return { stockCountId: count.id, countNo: count.count_no, status: 'DRAFT' };
+  }
+  const stockCountItem = path.match(/^\/inventory\/stock-counts\/([^/]+)$/);
+  if (method === 'GET' && stockCountItem) {
+    const count =
+      state.stockCounts.find((c) => c['id'] === stockCountItem[1]) ??
+      state.stockCounts[0];
+    return {
+      ...count,
+      lines: [
+        {
+          id: 'cnt-line-demo-1',
+          stock_count_id: count['id'],
+          lot_id: ID.lot,
+          lot_number: 'LOT-DEMO-001',
+          product_name: 'باراسيتامول 500 ملغ — بيانات اصطناعية',
+          system_quantity: '1200.000',
+          counted_quantity: null,
+          variance_quantity: null,
+        },
+      ],
+    };
+  }
+  const stockCountLine = path.match(
+    /^\/inventory\/stock-counts\/([^/]+)\/lines$/,
+  );
+  if (method === 'POST' && stockCountLine) {
+    return {
+      lineId: `cnt-line-${Date.now()}`,
+      stockCountId: stockCountLine[1],
+      lotId: bodyObj['lotId'] ?? ID.lot,
+      countedQuantity: bodyObj['countedQuantity'] ?? '0',
+    };
+  }
+  const stockCountReview = path.match(
+    /^\/inventory\/stock-counts\/([^/]+)\/review$/,
+  );
+  if (method === 'POST' && stockCountReview) {
+    const count = state.stockCounts.find((c) => c['id'] === stockCountReview[1]);
+    if (count) count['status'] = 'REVIEWED';
+    return { stockCountId: stockCountReview[1], status: 'REVIEWED' };
+  }
+  const stockCountApply = path.match(
+    /^\/inventory\/stock-counts\/([^/]+)\/apply$/,
+  );
+  if (method === 'POST' && stockCountApply) {
+    const count = state.stockCounts.find((c) => c['id'] === stockCountApply[1]);
+    if (count) count['status'] = 'CLOSED';
+    return { stockCountId: stockCountApply[1], status: 'CLOSED' };
   }
   if (method === 'GET' && path === '/inventory/shipments') return [];
   if (method === 'POST' && path === '/inventory/shipments') {

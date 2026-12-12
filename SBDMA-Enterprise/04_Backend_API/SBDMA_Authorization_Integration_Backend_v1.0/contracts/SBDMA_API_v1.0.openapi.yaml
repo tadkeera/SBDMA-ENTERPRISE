@@ -93,6 +93,28 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "409": { $ref: "#/components/responses/Conflict" }
   /inventory/holds:
+    get:
+      tags: [Inventory]
+      operationId: listInventoryHolds
+      description: Lists hold cases with scope, reason code, legal reference and remaining quantity (inventory.view).
+      parameters:
+        - in: query
+          name: lotId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: locationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: status
+          schema: { type: string, enum: [PENDING_APPROVAL, ACTIVE, PARTIALLY_RELEASED, RELEASED, REJECTED, CANCELLED] }
+      responses:
+        "200":
+          description: Lists hold cases with scope, reason code, legal reference and remaining quantity (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
     post:
       tags: [Inventory]
       operationId: placeInventoryHold
@@ -1370,6 +1392,570 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /inventory/locations:
+    get:
+      tags: [Inventory]
+      operationId: listInventoryLocations
+      description: Lists active warehouses and storage locations (inventory.view).
+      parameters:
+        - in: query
+          name: locationType
+          schema: { type: string }
+        - in: query
+          name: parentLocationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        "200":
+          description: Lists active warehouses and storage locations (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inventory]
+      operationId: createInventoryLocation
+      description: Creates a warehouse or child storage location (inventory.create).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryLocationCreate" }
+      responses:
+        "201":
+          description: Creates a warehouse or child storage location (inventory.create).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/lots:
+    get:
+      tags: [Inventory]
+      operationId: listInventoryLots
+      description: Lists product lots/batches with product and manufacturer names (inventory.view).
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: presentationId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Lists product lots/batches with product and manufacturer names (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inventory]
+      operationId: createInventoryLot
+      description: Creates a product lot/batch for a presentation (inventory.create).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryLotCreate" }
+      responses:
+        "201":
+          description: Creates a product lot/batch for a presentation (inventory.create).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/lots/{lotId}/trace:
+    get:
+      tags: [Inventory]
+      operationId: getLotTraceability
+      description: Full batch traceability file - lot, accounts at every location, ledger timeline, holds and quarantines (inventory.view).
+      parameters:
+        - in: path
+          name: lotId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Full batch traceability file - lot, accounts at every location, ledger timeline, holds and quarantines (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /inventory/ledger:
+    get:
+      tags: [Inventory]
+      operationId: listInventoryLedger
+      description: Lists append-only stock ledger movements, location-scoped (inventory.view).
+      parameters:
+        - in: query
+          name: lotId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: locationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: movementType
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+      responses:
+        "200":
+          description: Lists append-only stock ledger movements, location-scoped (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /inventory/issues:
+    post:
+      tags: [Inventory]
+      operationId: issueStock
+      description: Issues available stock out of a location through the ledger engine (inventory.issue). Exceeding available quantity is rejected.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryIssueCommand" }
+      responses:
+        "201":
+          description: Issues available stock out of a location through the ledger engine (inventory.issue). Exceeding available quantity is rejected.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/transfers:
+    post:
+      tags: [Inventory]
+      operationId: transferStock
+      description: Transfers available stock between two locations atomically (TRANSFER_OUT + TRANSFER_IN legs) (inventory.transfer).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryTransferCommand" }
+      responses:
+        "201":
+          description: Transfers available stock between two locations atomically (TRANSFER_OUT + TRANSFER_IN legs) (inventory.transfer).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/adjustments:
+    post:
+      tags: [Inventory]
+      operationId: adjustStock
+      description: Posts a signed manual stock adjustment with mandatory reason and audit row (inventory.adjust).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryAdjustmentCommand" }
+      responses:
+        "201":
+          description: Posts a signed manual stock adjustment with mandatory reason and audit row (inventory.adjust).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/holds/{holdId}:
+    get:
+      tags: [Inventory]
+      operationId: getInventoryHold
+      description: Returns one hold case with its full append-only decision history (inventory.view).
+      parameters:
+        - in: path
+          name: holdId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Returns one hold case with its full append-only decision history (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /inventory/holds/{holdId}/approve:
+    post:
+      tags: [Inventory]
+      operationId: approveInventoryHold
+      description: Approves a PENDING_APPROVAL hold request and moves quantity into the held bucket (inventory.approve). Requester cannot approve own request (SoD).
+      parameters:
+        - in: path
+          name: holdId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryHoldDecision" }
+      responses:
+        "201":
+          description: Approves a PENDING_APPROVAL hold request and moves quantity into the held bucket (inventory.approve). Requester cannot approve own request (SoD).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Hold not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/holds/{holdId}/reject:
+    post:
+      tags: [Inventory]
+      operationId: rejectInventoryHold
+      description: Rejects a PENDING_APPROVAL hold request without moving stock (inventory.approve).
+      parameters:
+        - in: path
+          name: holdId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryHoldDecision" }
+      responses:
+        "201":
+          description: Rejects a PENDING_APPROVAL hold request without moving stock (inventory.approve).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Hold not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/holds/{holdId}/release:
+    post:
+      tags: [Inventory]
+      operationId: releaseInventoryHoldFull
+      description: Releases the entire remaining held quantity in one movement (inventory.release_hold).
+      parameters:
+        - in: path
+          name: holdId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryHoldDecision" }
+      responses:
+        "201":
+          description: Releases the entire remaining held quantity in one movement (inventory.release_hold).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Hold not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/quarantines:
+    get:
+      tags: [Inventory]
+      operationId: listQuarantineRecords
+      description: Lists quarantine records with legal references and inspection/lab links (inventory.view).
+      parameters:
+        - in: query
+          name: lotId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: locationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: status
+          schema: { type: string, enum: [ACTIVE, PARTIALLY_RELEASED, RELEASED] }
+      responses:
+        "200":
+          description: Lists quarantine records with legal references and inspection/lab links (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inventory]
+      operationId: quarantineStock
+      description: Quarantines available stock into the quarantined bucket with legal reference and optional inspection/lab links (inventory.quarantine).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryQuarantineCreate" }
+      responses:
+        "201":
+          description: Quarantines available stock into the quarantined bucket with legal reference and optional inspection/lab links (inventory.quarantine).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/quarantines/{quarantineId}/release:
+    post:
+      tags: [Inventory]
+      operationId: releaseQuarantineStock
+      description: Partially or fully releases quarantined stock back to available (inventory.release_quarantine).
+      parameters:
+        - in: path
+          name: quarantineId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryQuarantineRelease" }
+      responses:
+        "201":
+          description: Partially or fully releases quarantined stock back to available (inventory.release_quarantine).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Quarantine record not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/stock-counts:
+    get:
+      tags: [Inventory]
+      operationId: listStockCounts
+      description: Lists stock counts/reconciliations (inventory.view).
+      parameters:
+        - in: query
+          name: locationId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: status
+          schema: { type: string, enum: [DRAFT, COUNTED, REVIEWED, CLOSED, CANCELLED] }
+      responses:
+        "200":
+          description: Lists stock counts/reconciliations (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Inventory]
+      operationId: createStockCount
+      description: Creates a stock count snapshotting system quantities for every lot at the location (inventory.reconcile).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StockCountCreate" }
+      responses:
+        "201":
+          description: Creates a stock count snapshotting system quantities for every lot at the location (inventory.reconcile).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/stock-counts/{stockCountId}:
+    get:
+      tags: [Inventory]
+      operationId: getStockCount
+      description: Returns one stock count with all lines and generated variances (inventory.view).
+      parameters:
+        - in: path
+          name: stockCountId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Returns one stock count with all lines and generated variances (inventory.view).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /inventory/stock-counts/{stockCountId}/lines:
+    post:
+      tags: [Inventory]
+      operationId: recordStockCountLine
+      description: Records the counted quantity for one lot line (inventory.reconcile).
+      parameters:
+        - in: path
+          name: stockCountId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StockCountLineCreate" }
+      responses:
+        "201":
+          description: Records the counted quantity for one lot line (inventory.reconcile).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Stock count not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/stock-counts/{stockCountId}/review:
+    post:
+      tags: [Inventory]
+      operationId: reviewStockCount
+      description: Marks a fully counted stock count REVIEWED after independent review (inventory.review).
+      parameters:
+        - in: path
+          name: stockCountId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryHoldDecision" }
+      responses:
+        "201":
+          description: Marks a fully counted stock count REVIEWED after independent review (inventory.review).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Stock count not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /inventory/stock-counts/{stockCountId}/apply:
+    post:
+      tags: [Inventory]
+      operationId: applyStockCount
+      description: Applies reviewed variances through ADJUSTMENT ledger rows and closes the count (inventory.approve). Creator and reviewer cannot apply (SoD).
+      parameters:
+        - in: path
+          name: stockCountId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InventoryHoldDecision" }
+      responses:
+        "201":
+          description: Applies reviewed variances through ADJUSTMENT ledger rows and closes the count (inventory.approve). Creator and reviewer cannot apply (SoD).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Stock count not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
   /registration/summary:
     get:
       tags: [Registration]
@@ -3301,6 +3887,11 @@ components:
         quantity: { type: string }
         hold_no: { type: string }
         reason: { type: string, minLength: 3 }
+        scope_type: { type: string, enum: [PRODUCT, BATCH, QUANTITY] }
+        reason_code: { type: string, enum: [QUALITY_SUSPECT, LAB_FAILURE, INSPECTION_FINDING, REGULATORY_ORDER, RECALL, DOCUMENT_MISMATCH, OTHER] }
+        legal_reference: { type: string }
+        inspection_id: { type: string, format: uuid }
+        laboratory_result_id: { type: string, format: uuid }
         source_reference:
           type: object
           required: [type, id]
@@ -3595,6 +4186,98 @@ components:
       properties:
         outcome: { type: string, enum: [RECOMMENDED, NOT_RECOMMENDED, CONDITIONAL] }
         findings: { type: string }
+    InventoryLocationCreate:
+      type: object
+      required: [locationCode, nameAr, locationType]
+      properties:
+        locationCode: { type: string }
+        nameAr: { type: string, minLength: 2 }
+        locationType: { type: string, enum: [PORT, AIRPORT, WAREHOUSE, CUSTOMS, LAB, DISTRIBUTOR, OTHER] }
+        facilityId: { type: string, format: uuid }
+        parentLocationId: { type: string, format: uuid }
+        governorateCode: { type: string }
+    InventoryLotCreate:
+      type: object
+      required: [presentationId, lotNumber]
+      properties:
+        presentationId: { type: string, format: uuid }
+        lotNumber: { type: string, minLength: 1 }
+        manufactureDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        manufacturerId: { type: string, format: uuid }
+        registrationId: { type: string, format: uuid }
+    InventoryIssueCommand:
+      type: object
+      required: [lotId, locationId, quantity, reason]
+      properties:
+        lotId: { type: string, format: uuid }
+        locationId: { type: string, format: uuid }
+        quantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+        sourceReference:
+          type: object
+          required: [type, id]
+          properties:
+            type: { type: string }
+            id: { type: string, format: uuid }
+        evidenceDocumentIds:
+          type: array
+          items: { type: string, format: uuid }
+    InventoryTransferCommand:
+      type: object
+      required: [lotId, fromLocationId, toLocationId, quantity, reason]
+      properties:
+        lotId: { type: string, format: uuid }
+        fromLocationId: { type: string, format: uuid }
+        toLocationId: { type: string, format: uuid }
+        quantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+    InventoryAdjustmentCommand:
+      type: object
+      required: [lotId, locationId, quantityDelta, reason]
+      properties:
+        lotId: { type: string, format: uuid }
+        locationId: { type: string, format: uuid }
+        quantityDelta: { type: string, pattern: "^-?[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+    InventoryHoldDecision:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+    InventoryQuarantineCreate:
+      type: object
+      required: [lotId, locationId, quantity, reason]
+      properties:
+        lotId: { type: string, format: uuid }
+        locationId: { type: string, format: uuid }
+        quantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+        legalReference: { type: string }
+        inspectionId: { type: string, format: uuid }
+        laboratoryResultId: { type: string, format: uuid }
+        evidenceDocumentIds:
+          type: array
+          items: { type: string, format: uuid }
+    InventoryQuarantineRelease:
+      type: object
+      required: [quantity, reason]
+      properties:
+        quantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        reason: { type: string, minLength: 3 }
+    StockCountCreate:
+      type: object
+      required: [locationId, countNo]
+      properties:
+        locationId: { type: string, format: uuid }
+        countNo: { type: string, minLength: 3 }
+    StockCountLineCreate:
+      type: object
+      required: [lotId, countedQuantity]
+      properties:
+        lotId: { type: string, format: uuid }
+        countedQuantity: { type: string, pattern: "^[0-9]+(\\.[0-9]{1,3})?$" }
+        notes: { type: string }
     Error:
       type: object
       properties:

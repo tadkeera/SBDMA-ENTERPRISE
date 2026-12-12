@@ -177,6 +177,48 @@ export const inventoryApi = {
     api.post(`/inventory/holds/${holdId}/partial-release`, body, { idempotencyKey }),
   shipments: () => api.get<Row[]>('/inventory/shipments'),
   createShipment: (body: unknown) => api.post('/inventory/shipments', body),
+  listLocations: (params: { locationType?: string; search?: string } = {}) =>
+    api.get<Row[]>(`/inventory/locations${importQuery(params)}`),
+  createLocation: (body: unknown) => api.post('/inventory/locations', body),
+  listLots: (params: { search?: string } = {}) =>
+    api.get<Row[]>(`/inventory/lots${importQuery(params)}`),
+  createLot: (body: unknown) => api.post('/inventory/lots', body),
+  issue: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/issues', body, { idempotencyKey }),
+  transfer: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/transfers', body, { idempotencyKey }),
+  adjust: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/adjustments', body, { idempotencyKey }),
+  ledger: (params: { lotId?: string; locationId?: string; movementType?: string } = {}) =>
+    api.get<Row[]>(`/inventory/ledger${importQuery(params)}`),
+  lotTrace: (lotId: string) => api.get<Row>(`/inventory/lots/${lotId}/trace`),
+  listHolds: (params: { lotId?: string; locationId?: string; status?: string } = {}) =>
+    api.get<Row[]>(`/inventory/holds${importQuery(params)}`),
+  getHold: (holdId: string) => api.get<Row>(`/inventory/holds/${holdId}`),
+  approveHold: (holdId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/holds/${holdId}/approve`, body, { idempotencyKey }),
+  rejectHold: (holdId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/holds/${holdId}/reject`, body, { idempotencyKey }),
+  releaseHoldFull: (holdId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/holds/${holdId}/release`, body, { idempotencyKey }),
+  listQuarantines: (params: { lotId?: string; locationId?: string; status?: string } = {}) =>
+    api.get<Row[]>(`/inventory/quarantines${importQuery(params)}`),
+  quarantine: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/quarantines', body, { idempotencyKey }),
+  releaseQuarantine: (quarantineId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/quarantines/${quarantineId}/release`, body, { idempotencyKey }),
+  createStockCount: (body: unknown, idempotencyKey: string) =>
+    api.post('/inventory/stock-counts', body, { idempotencyKey }),
+  listStockCounts: (params: { locationId?: string; status?: string } = {}) =>
+    api.get<Row[]>(`/inventory/stock-counts${importQuery(params)}`),
+  getStockCount: (stockCountId: string) =>
+    api.get<Row>(`/inventory/stock-counts/${stockCountId}`),
+  recordStockCountLine: (stockCountId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/stock-counts/${stockCountId}/lines`, body, { idempotencyKey }),
+  reviewStockCount: (stockCountId: string, idempotencyKey: string) =>
+    api.post(`/inventory/stock-counts/${stockCountId}/review`, undefined, { idempotencyKey }),
+  applyStockCount: (stockCountId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/inventory/stock-counts/${stockCountId}/apply`, body, { idempotencyKey }),
 };
 
 export const transportApi = {

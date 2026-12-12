@@ -1,0 +1,96 @@
+BEGIN
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:52: NOTICE:  column "quantity_quarantined" of relation "inventory_accounts" already exists, skipping
+ALTER TABLE
+DO
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:76: NOTICE:  column "quarantined_delta" of relation "inventory_ledger" already exists, skipping
+ALTER TABLE
+DO
+COMMENT
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:103: NOTICE:  column "parent_location_id" of relation "locations" already exists, skipping
+ALTER TABLE
+DO
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:117: NOTICE:  relation "locations_parent_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:137: NOTICE:  relation "stock_adjustments" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:140: NOTICE:  relation "stock_adjustments_lot_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:142: NOTICE:  relation "stock_adjustments_location_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:165: NOTICE:  relation "quarantine_records" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:168: NOTICE:  relation "quarantine_records_lot_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:170: NOTICE:  relation "quarantine_records_location_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:189: NOTICE:  relation "stock_counts" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:192: NOTICE:  relation "stock_counts_location_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:211: NOTICE:  relation "stock_count_lines" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:214: NOTICE:  relation "stock_count_lines_count_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+DO
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "scope_type" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "reason_code" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "legal_reference" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "inspection_id" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "laboratory_result_id" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "approved_by" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "approved_at" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "approval_reason" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "rejected_by" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "rejected_at" of relation "hold_cases" already exists, skipping
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:245: NOTICE:  column "rejection_reason" of relation "hold_cases" already exists, skipping
+ALTER TABLE
+DO
+COMMENT
+COMMENT
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:304: NOTICE:  relation "hold_events" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:307: NOTICE:  relation "hold_events_hold_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+DROP TRIGGER
+CREATE TRIGGER
+DO
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 0
+UPDATE 1
+UPDATE 1
+INSERT 0 0
+INSERT 0 0
+INSERT 0 3
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase14_Inventory_Holds_v1.0.sql:1274: NOTICE:  PHASE14_INVENTORY_HOLDS_READY: 4 logistics tables + hold_events, 16 inventory permissions, 4 active SoD rules, quarantined bucket present
+DO
+COMMIT
