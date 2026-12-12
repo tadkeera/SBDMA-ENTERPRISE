@@ -1,0 +1,66 @@
+PASS provisioned 5 synthetic users and logged in [suffix=5ceb81]
+PASS unauthenticated summary is rejected [HTTP 401]
+PASS import summary is reachable after login [HTTP 200]
+PASS create import request [HTTP 201]
+PASS created request is DRAFT [DRAFT]
+PASS created request has an identifier [IMP-20261212-17ABF21B]
+PASS idempotent create replay accepted [HTTP 201]
+PASS idempotent replay returns the same request [replayed=true]
+PASS update draft request [HTTP 200]
+PASS submit request [HTTP 201]
+PASS submitted status is SUBMITTED [SUBMITTED]
+PASS creator cannot review (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS independent review forwards request [HTTP 201]
+PASS reviewed status is UNDER_REVIEW [UNDER_REVIEW]
+PASS reviewer cannot approve (permission split) [HTTP 403 code=PERMISSION_DENIED]
+PASS approver approves request [HTTP 201]
+PASS approved status is APPROVED [APPROVED]
+PASS approving an already approved request is rejected [HTTP 409 code=IMPORT_REQUEST_NOT_APPROVABLE]
+PASS issue import permit [HTTP 201]
+PASS request status is PERMIT_ISSUED [ISSUED]
+PASS second permit cannot be issued while one is active [HTTP 409 code=IMPORT_REQUEST_NOT_PERMITTABLE]
+PASS attach shipment document [HTTP 201]
+PASS shipment document is PENDING [PENDING]
+PASS creator cannot verify shipment document [HTTP 403 code=PERMISSION_DENIED]
+PASS reviewer verifies shipment document [HTTP 201]
+PASS shipment document is VERIFIED [VERIFIED]
+PASS record customs declaration [HTTP 201]
+PASS record consignment arrival [HTTP 201]
+PASS arrival moves request to ARRIVED [ARRIVED]
+PASS record consignment inspection [HTTP 201]
+PASS inspection moves request to INSPECTED [PASSED]
+PASS record quantity reconciliation [HTTP 201]
+PASS reconciliation computes +5.250 difference [diff=5.250 status=DISCREPANCY]
+PASS record regulatory release [HTTP 201]
+PASS release status is ACTIVE [ACTIVE]
+PASS close released request [HTTP 201]
+PASS final status is CLOSED [CLOSED]
+PASS read final request file [HTTP 200]
+PASS request file status is CLOSED [CLOSED]
+PASS request file contains one of each lifecycle record [{"permits":1,"shipment_documents":1,"customs_declarations":1,"arrivals":1,"consignment_inspections":1,"quantity_reconciliations":1,"regulatory_releases":1,"history":18}]
+PASS append-only status history is present [history=18]
+PASS SoD probe creates request [HTTP 201]
+PASS SoD probe submits request [HTTP 201]
+PASS SoD blocks create/review by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS SoD probe request cancelled [HTTP 201]
+PASS second SoD probe creates request [HTTP 201]
+PASS second SoD probe submits request [HTTP 201]
+PASS SoD probe reviews request created by another actor [HTTP 201]
+PASS SoD blocks review/approve by same actor [HTTP 403 code=SOD_POLICY_BLOCKED]
+PASS independent approver rejects second SoD probe [HTTP 201]
+PASS delete probe creates draft [HTTP 201]
+PASS creator cannot soft-delete request [HTTP 403 code=PERMISSION_DENIED]
+PASS administrator soft-deletes draft [HTTP 200]
+PASS soft-deleted request is no longer readable [HTTP 404 code=IMPORT_REQUEST_NOT_FOUND]
+
+SUMMARY
+main_request_no=IMP-20261212-17ABF21B
+main_request_id=cac879f8-a60e-4a30-9e0e-e38dbef53e02
+permit_id=e00cd5b5-103c-4b97-a7c3-3c5fc16ea973
+shipment_document_id=42b62c89-eaa9-4d17-94d0-ed3fef8da78c
+final_status=CLOSED
+history_entries=18
+suffix=5ceb81
+RESULT pass=54 fail=0
+
+CLEANUP synthetic users deactivated, role grants revoked, evidence rows retained for traceability.

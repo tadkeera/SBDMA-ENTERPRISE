@@ -1,0 +1,25 @@
+﻿[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mImportController {/api/v1/import}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/summary, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/submit, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/review, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/reject, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/cancel, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/close, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/permits, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/permits, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/permits/:permitId/revoke, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/documents, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/documents, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/documents/:shipmentDocumentId/verify, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/customs-declarations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/arrivals, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/inspections, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/reconciliations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/import/requests/:requestId/releases, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 5296  - [39m┘ة┘تظ/┘ة┘تظ/┘ت┘ب┘ت┘خ╪î ┘ح:┘ث┘ح:┘ج┘ة ╪╡ [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +0ms[39m

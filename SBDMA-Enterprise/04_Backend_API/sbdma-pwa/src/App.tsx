@@ -14,6 +14,7 @@ import { ComplaintsPage } from './pages/ComplaintsPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { SecurityAdminPage } from './pages/SecurityAdminPage';
 import { IntegrationPage, NotificationsPage } from './pages/IntegrationPage';
+import { ImportPage } from './pages/ImportPage';
 
 function ProtectedLayout() {
   const { token, loading } = useAuth();
@@ -33,6 +34,7 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="inventory" element={<InventoryPage />} />
             <Route path="transport" element={<TransportPage />} />
+            <Route path="import" element={<ImportPage />} />
             <Route path="laboratory" element={<LaboratoryPage />} />
             <Route path="workflow" element={<WorkflowPage />} />
             <Route path="inspection" element={<InspectionPage />} />

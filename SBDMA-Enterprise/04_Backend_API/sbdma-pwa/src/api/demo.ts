@@ -42,6 +42,10 @@ const ID = {
   batchRow: '70707070-7070-4070-8070-707070707070',
   notification: '80808080-8080-4080-8080-808080808080',
   made: '90909090-9090-4090-8090-909090909090',
+  importRequest: 'a1a1a1a1-1111-4111-8111-a1a1a1a1a1a1',
+  importRequestTwo: 'a2a2a2a2-2222-4222-8222-a2a2a2a2a2a2',
+  importPermit: 'b1b1b1b1-1111-4111-8111-b1b1b1b1b1b1',
+  importDocument: 'c1c1c1c1-1111-4111-8111-c1c1c1c1c1c1',
 };
 
 const ALL_PERMISSIONS = [
@@ -71,6 +75,13 @@ const ALL_PERMISSIONS = [
   'security.permissions.view',
   'integration.view',
   'integration.upload',
+  'import.view',
+  'import.create',
+  'import.update',
+  'import.submit',
+  'import.review',
+  'import.approve',
+  'import.delete',
 ];
 
 export const demoActor: ActorDto = {
@@ -157,6 +168,76 @@ const state = {
       created_at: NOW,
     },
   ] as Row[],
+  importRequests: [
+    {
+      id: ID.importRequest,
+      request_no: 'IMP-DEMO-0001',
+      direction: 'IMPORT',
+      request_type: 'STANDARD',
+      importer_id: ID.importer,
+      importer_name: 'مستورد تجريبي (بيانات اصطناعية)',
+      local_license_no: 'LIC-DEMO-001',
+      origin_country_code: 'DEU',
+      supplier_name: 'مورد تجريبي',
+      invoice_no: 'INV-DEMO-0001',
+      invoice_date: '2026-12-01',
+      currency: 'EUR',
+      total_value: '125000.00',
+      port_of_entry: 'عدن',
+      expected_arrival_date: '2026-12-20',
+      status: 'DRAFT',
+      created_at: NOW,
+      updated_at: NOW,
+    },
+    {
+      id: ID.importRequestTwo,
+      request_no: 'EXP-DEMO-0002',
+      direction: 'EXPORT',
+      request_type: 'STANDARD',
+      importer_id: ID.importer,
+      importer_name: 'مستورد تجريبي (بيانات اصطناعية)',
+      local_license_no: 'LIC-DEMO-001',
+      origin_country_code: 'YEM',
+      supplier_name: 'عميل تصدير تجريبي',
+      invoice_no: 'INV-DEMO-0002',
+      invoice_date: '2026-12-02',
+      currency: 'USD',
+      total_value: '80000.00',
+      port_of_entry: 'المكلا',
+      expected_arrival_date: '2026-12-25',
+      status: 'APPROVED',
+      created_at: NOW,
+      updated_at: NOW,
+    },
+  ] as Row[],
+  importPermits: [
+    {
+      id: ID.importPermit,
+      permit_no: 'PRM-DEMO-0001',
+      request_id: ID.importRequestTwo,
+      request_no: 'EXP-DEMO-0002',
+      direction: 'EXPORT',
+      permit_type: 'EXPORT_PERMIT',
+      status: 'ISSUED',
+      valid_from: '2026-12-12',
+      valid_to: '2027-03-12',
+      conditions: 'بيانات اصطناعية للعرض فقط',
+      issued_at: NOW,
+    },
+  ] as Row[],
+  importDocuments: [
+    {
+      id: ID.importDocument,
+      request_id: ID.importRequest,
+      request_no: 'IMP-DEMO-0001',
+      document_id: ID.document,
+      document_title: 'فاتورة تجارية (بيانات اصطناعية)',
+      document_type_code: 'COMMERCIAL_INVOICE',
+      document_no: 'INV-DEMO-0001',
+      verification_status: 'PENDING',
+      created_at: NOW,
+    },
+  ] as Row[],
   users: [
     {
       id: ID.userId,
@@ -215,6 +296,13 @@ function bodyOf(value: unknown): Row {
 
 function findBatch(batchId: string): Row {
   return state.batches.find((b) => b['id'] === batchId) ?? state.batches[0];
+}
+
+function findImportRequest(requestId: string): Row {
+  return (
+    state.importRequests.find((r) => r['id'] === requestId) ??
+    state.importRequests[0]
+  );
 }
 
 function route(method: string, path: string, body: unknown): unknown {
@@ -452,6 +540,279 @@ function route(method: string, path: string, body: unknown): unknown {
     };
     state.documents = [document, ...state.documents];
     return { documentId: document.id };
+  }
+
+  // Import / Export.
+  if (method === 'GET' && path === '/import/summary') {
+    const counts: Row[] = [];
+    state.importRequests.forEach((request) => {
+      const key = `${String(request['direction'])}|${String(request['status'])}`;
+      const found = counts.find((c) => c['key'] === key);
+      if (found) {
+        found['count'] = Number(found['count'] ?? 0) + 1;
+      } else {
+        counts.push({
+          key,
+          direction: request['direction'],
+          status: request['status'],
+          count: 1,
+        });
+      }
+    });
+    return counts;
+  }
+  if (method === 'GET' && path === '/import/requests') {
+    return state.importRequests;
+  }
+  if (method === 'POST' && path === '/import/requests') {
+    const direction = String(bodyObj['direction'] ?? 'IMPORT');
+    const request = {
+      id: `imp-${Date.now()}`,
+      request_no: `${direction === 'EXPORT' ? 'EXP' : 'IMP'}-DEMO-${String(
+        state.importRequests.length + 1,
+      ).padStart(4, '0')}`,
+      direction,
+      request_type: bodyObj['requestType'] ?? 'STANDARD',
+      importer_id: bodyObj['importerId'] ?? ID.importer,
+      importer_name: 'مستورد تجريبي (بيانات اصطناعية)',
+      local_license_no: 'LIC-DEMO-001',
+      origin_country_code: bodyObj['originCountryCode'] ?? null,
+      supplier_name: bodyObj['supplierName'] ?? null,
+      invoice_no: bodyObj['invoiceNo'] ?? null,
+      invoice_date: bodyObj['invoiceDate'] ?? null,
+      currency: bodyObj['currency'] ?? null,
+      total_value: bodyObj['totalValue'] ?? null,
+      port_of_entry: bodyObj['portOfEntry'] ?? null,
+      expected_arrival_date: bodyObj['expectedArrivalDate'] ?? null,
+      justification: bodyObj['justification'] ?? null,
+      status: 'DRAFT',
+      created_at: NOW,
+      updated_at: NOW,
+    };
+    state.importRequests = [request, ...state.importRequests];
+    return {
+      requestId: request.id,
+      requestNo: request.request_no,
+      status: 'DRAFT',
+      replayed: false,
+    };
+  }
+  const importRequestItem = path.match(/^\/import\/requests\/([^/]+)$/);
+  if (method === 'GET' && importRequestItem) {
+    const request = findImportRequest(importRequestItem[1]);
+    return {
+      ...request,
+      permits: state.importPermits.filter(
+        (p) => p['request_id'] === request['id'],
+      ),
+      shipment_documents: state.importDocuments.filter(
+        (d) => d['request_id'] === request['id'],
+      ),
+      customs_declarations: [],
+      arrivals: [],
+      consignment_inspections: [],
+      quantity_reconciliations: [],
+      regulatory_releases: [],
+      history: [
+        {
+          id: `hist-${String(request['id'])}`,
+          entity_type: 'REQUEST',
+          action: 'CREATE',
+          from_status: null,
+          to_status: 'DRAFT',
+          occurred_at: NOW,
+        },
+      ],
+    };
+  }
+  if (method === 'PATCH' && importRequestItem) {
+    const request = findImportRequest(importRequestItem[1]);
+    [
+      'supplierName',
+      'invoiceNo',
+      'invoiceDate',
+      'currency',
+      'totalValue',
+      'portOfEntry',
+      'expectedArrivalDate',
+      'justification',
+    ].forEach((field) => {
+      if (bodyObj[field] !== undefined) {
+        const column: Record<string, string> = {
+          supplierName: 'supplier_name',
+          invoiceNo: 'invoice_no',
+          invoiceDate: 'invoice_date',
+          currency: 'currency',
+          totalValue: 'total_value',
+          portOfEntry: 'port_of_entry',
+          expectedArrivalDate: 'expected_arrival_date',
+          justification: 'justification',
+        };
+        request[column[field]] = bodyObj[field];
+      }
+    });
+    request['updated_at'] = NOW;
+    return { requestId: request['id'], status: request['status'], replayed: false };
+  }
+  if (method === 'DELETE' && importRequestItem) {
+    const request = findImportRequest(importRequestItem[1]);
+    state.importRequests = state.importRequests.filter(
+      (r) => r['id'] !== request['id'],
+    );
+    return { requestId: request['id'], status: request['status'], replayed: false };
+  }
+  const importAction = path.match(
+    /^\/import\/requests\/([^/]+)\/(submit|review|approve|reject|cancel|close)$/,
+  );
+  if (method === 'POST' && importAction) {
+    const request = findImportRequest(importAction[1]);
+    const action = importAction[2];
+    const nextStatus: Record<string, string> = {
+      submit: 'SUBMITTED',
+      review: bodyObj['decision'] === 'RETURN' ? 'DRAFT' : 'UNDER_REVIEW',
+      approve: 'APPROVED',
+      reject: 'REJECTED',
+      cancel: 'CANCELLED',
+      close: 'CLOSED',
+    };
+    request['status'] = nextStatus[action] ?? request['status'];
+    request['updated_at'] = NOW;
+    return { requestId: request['id'], status: request['status'], replayed: false };
+  }
+  const importPermitIssue = path.match(/^\/import\/requests\/([^/]+)\/permits$/);
+  if (method === 'POST' && importPermitIssue) {
+    const request = findImportRequest(importPermitIssue[1]);
+    const permit = {
+      id: `prm-${Date.now()}`,
+      permit_no: `PRM-DEMO-${String(state.importPermits.length + 1).padStart(4, '0')}`,
+      request_id: request['id'],
+      request_no: request['request_no'],
+      direction: request['direction'],
+      permit_type:
+        bodyObj['permitType'] ??
+        (request['direction'] === 'EXPORT' ? 'EXPORT_PERMIT' : 'IMPORT_PERMIT'),
+      status: 'ISSUED',
+      valid_from: bodyObj['validFrom'] ?? null,
+      valid_to: bodyObj['validTo'] ?? null,
+      conditions: bodyObj['conditions'] ?? null,
+      issued_at: NOW,
+    };
+    state.importPermits = [permit, ...state.importPermits];
+    request['status'] = 'PERMIT_ISSUED';
+    return {
+      permitId: permit.id,
+      permitNo: permit.permit_no,
+      status: 'ISSUED',
+      replayed: false,
+    };
+  }
+  const importDocumentAdd = path.match(
+    /^\/import\/requests\/([^/]+)\/documents$/,
+  );
+  if (method === 'POST' && importDocumentAdd) {
+    const request = findImportRequest(importDocumentAdd[1]);
+    const document = {
+      id: `imdoc-${Date.now()}`,
+      request_id: request['id'],
+      request_no: request['request_no'],
+      document_id: bodyObj['documentId'] ?? ID.document,
+      document_title: bodyObj['title'] ?? 'مستند شحنة تجريبي',
+      document_type_code: bodyObj['documentTypeCode'] ?? 'COMMERCIAL_INVOICE',
+      document_no: bodyObj['documentNo'] ?? 'DOC-DEMO-NEW',
+      verification_status: 'PENDING',
+      created_at: NOW,
+    };
+    state.importDocuments = [document, ...state.importDocuments];
+    return {
+      shipmentDocumentId: document.id,
+      documentId: document.document_id,
+      status: 'PENDING',
+      replayed: false,
+    };
+  }
+  const importCustoms = path.match(
+    /^\/import\/requests\/([^/]+)\/customs-declarations$/,
+  );
+  if (method === 'POST' && importCustoms) {
+    return {
+      customsDeclarationId: `cus-${Date.now()}`,
+      status: 'SUBMITTED',
+      replayed: false,
+    };
+  }
+  const importArrival = path.match(/^\/import\/requests\/([^/]+)\/arrivals$/);
+  if (method === 'POST' && importArrival) {
+    const request = findImportRequest(importArrival[1]);
+    request['status'] = 'ARRIVED';
+    return { arrivalId: `arr-${Date.now()}`, status: 'ARRIVED', replayed: false };
+  }
+  const importInspection = path.match(
+    /^\/import\/requests\/([^/]+)\/inspections$/,
+  );
+  if (method === 'POST' && importInspection) {
+    const request = findImportRequest(importInspection[1]);
+    request['status'] = 'INSPECTED';
+    return {
+      consignmentInspectionId: `cins-${Date.now()}`,
+      outcome: bodyObj['outcome'] ?? 'PASSED',
+      replayed: false,
+    };
+  }
+  const importReconciliation = path.match(
+    /^\/import\/requests\/([^/]+)\/reconciliations$/,
+  );
+  if (method === 'POST' && importReconciliation) {
+    const declared = Number(bodyObj['declaredQuantity'] ?? 0);
+    const arrived = Number(bodyObj['arrivedQuantity'] ?? 0);
+    return {
+      reconciliationId: `rec-${Date.now()}`,
+      differenceQuantity: (arrived - declared).toFixed(3),
+      status: declared === arrived ? 'BALANCED' : 'DISCREPANCY',
+      replayed: false,
+    };
+  }
+  const importRelease = path.match(/^\/import\/requests\/([^/]+)\/releases$/);
+  if (method === 'POST' && importRelease) {
+    const request = findImportRequest(importRelease[1]);
+    const decision = String(bodyObj['decision'] ?? 'APPROVED');
+    request['status'] = decision === 'REJECTED' ? 'REJECTED' : 'RELEASED';
+    return {
+      regulatoryReleaseId: `rel-${Date.now()}`,
+      status: decision === 'REJECTED' ? 'REJECTED' : 'ACTIVE',
+      replayed: false,
+    };
+  }
+  if (method === 'GET' && path === '/import/permits') return state.importPermits;
+  const importPermitRevoke = path.match(/^\/import\/permits\/([^/]+)\/revoke$/);
+  if (method === 'POST' && importPermitRevoke) {
+    const permit = state.importPermits.find(
+      (p) => p['id'] === importPermitRevoke[1],
+    );
+    if (permit) permit['status'] = 'REVOKED';
+    return {
+      permitId: importPermitRevoke[1],
+      status: 'REVOKED',
+      replayed: false,
+    };
+  }
+  if (method === 'GET' && path === '/import/documents') {
+    return state.importDocuments;
+  }
+  const importDocumentVerify = path.match(
+    /^\/import\/documents\/([^/]+)\/verify$/,
+  );
+  if (method === 'POST' && importDocumentVerify) {
+    const document = state.importDocuments.find(
+      (d) => d['id'] === importDocumentVerify[1],
+    );
+    if (document) {
+      document['verification_status'] = bodyObj['decision'] ?? 'VERIFIED';
+    }
+    return {
+      shipmentDocumentId: importDocumentVerify[1],
+      status: bodyObj['decision'] ?? 'VERIFIED',
+      replayed: false,
+    };
   }
 
   // Security administration.

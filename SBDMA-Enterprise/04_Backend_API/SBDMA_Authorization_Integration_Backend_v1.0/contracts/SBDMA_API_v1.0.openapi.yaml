@@ -16,6 +16,7 @@ tags:
   - name: Inventory
   - name: Sampling
   - name: Laboratory
+  - name: Import
   - name: Transport
   - name: Inspection
   - name: Recall
@@ -1368,6 +1369,700 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /import/summary:
+    get:
+      tags: [Import]
+      operationId: getImportSummary
+      description: Counts of import/export requests grouped by direction and status (import.view).
+      responses:
+        "200":
+          description: Request counts by direction and lifecycle status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /import/requests:
+    get:
+      tags: [Import]
+      operationId: listImportRequests
+      description: Lists import/export requests with importer master data (import.view).
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [DRAFT, SUBMITTED, UNDER_REVIEW, APPROVED, PERMIT_ISSUED, ARRIVED, INSPECTED, RELEASED, CLOSED, REJECTED, CANCELLED]
+        - in: query
+          name: direction
+          schema: { type: string, enum: [IMPORT, EXPORT] }
+        - in: query
+          name: importerId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        "200":
+          description: Scoped import/export requests
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Import]
+      operationId: createImportRequest
+      description: >
+        Creates a DRAFT import or export request for an ACTIVE importer
+        (import.create). The creator is recorded so create/review and
+        create/approve separation-of-duties rules can block later steps.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportRequestCreate" }
+      responses:
+        "201":
+          description: Request created or replayed from a previous idempotent call
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Importer not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}:
+    get:
+      tags: [Import]
+      operationId: getImportRequest
+      description: Full request file with permits, documents, customs, arrivals, inspections, reconciliations, releases and status history (import.view).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Import/export request file
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    patch:
+      tags: [Import]
+      operationId: updateImportRequest
+      description: Updates a DRAFT request only (import.update).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportRequestUpdate" }
+      responses:
+        "200":
+          description: Request updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Import]
+      operationId: deleteImportRequest
+      description: Soft-deletes a DRAFT or CANCELLED request for administrative recovery (import.delete).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "200":
+          description: Request soft-deleted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/submit:
+    post:
+      tags: [Import]
+      operationId: submitImportRequest
+      description: Moves DRAFT to SUBMITTED (import.submit).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "201":
+          description: Request submitted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/review:
+    post:
+      tags: [Import]
+      operationId: reviewImportRequest
+      description: >
+        Records the independent review of a SUBMITTED request (import.review).
+        Decision FORWARD moves it to UNDER_REVIEW; RETURN moves it back to
+        DRAFT. The creator cannot review the same request (SoD).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportReviewDecision" }
+      responses:
+        "201":
+          description: Review recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/approve:
+    post:
+      tags: [Import]
+      operationId: approveImportRequest
+      description: Approves an UNDER_REVIEW request (import.approve). The reviewer and creator cannot approve the same request (SoD).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "201":
+          description: Request approved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/reject:
+    post:
+      tags: [Import]
+      operationId: rejectImportRequest
+      description: Rejects a SUBMITTED or UNDER_REVIEW request with a mandatory reason (import.approve).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "201":
+          description: Request rejected
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/cancel:
+    post:
+      tags: [Import]
+      operationId: cancelImportRequest
+      description: Cancels a DRAFT or SUBMITTED request with a mandatory reason (import.update).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "201":
+          description: Request cancelled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/close:
+    post:
+      tags: [Import]
+      operationId: closeImportRequest
+      description: Closes a RELEASED request (import.approve).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportDecision" }
+      responses:
+        "201":
+          description: Request closed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/permits:
+    post:
+      tags: [Import]
+      operationId: issueImportPermit
+      description: Issues the single active import/export permit for an APPROVED request and moves it to PERMIT_ISSUED (import.approve).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportPermitIssue" }
+      responses:
+        "201":
+          description: Permit issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/permits:
+    get:
+      tags: [Import]
+      operationId: listImportPermits
+      description: Lists issued import/export permits (import.view).
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [ISSUED, USED, EXPIRED, REVOKED] }
+        - in: query
+          name: requestId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+      responses:
+        "200":
+          description: Scoped permits
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /import/permits/{permitId}/revoke:
+    post:
+      tags: [Import]
+      operationId: revokeImportPermit
+      description: Revokes an ISSUED or USED permit with a mandatory reason (import.approve).
+      parameters:
+        - in: path
+          name: permitId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportPermitRevoke" }
+      responses:
+        "201":
+          description: Permit revoked
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Permit not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/documents:
+    post:
+      tags: [Import]
+      operationId: addImportShipmentDocument
+      description: >
+        Links an existing document or creates a document record and attaches it
+        to the request as a shipment document pending verification
+        (import.create).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportShipmentDocumentCreate" }
+      responses:
+        "201":
+          description: Shipment document attached
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request, permit or document not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/documents:
+    get:
+      tags: [Import]
+      operationId: listImportShipmentDocuments
+      description: Lists shipment documents and their verification status (import.view).
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [PENDING, VERIFIED, REJECTED] }
+        - in: query
+          name: requestId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 200, default: 100 }
+      responses:
+        "200":
+          description: Scoped shipment documents
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /import/documents/{shipmentDocumentId}/verify:
+    post:
+      tags: [Import]
+      operationId: verifyImportShipmentDocument
+      description: Verifies or rejects a PENDING shipment document (import.review).
+      parameters:
+        - in: path
+          name: shipmentDocumentId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportShipmentDocumentVerify" }
+      responses:
+        "201":
+          description: Verification recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Shipment document not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/customs-declarations:
+    post:
+      tags: [Import]
+      operationId: recordImportCustomsDeclaration
+      description: Records a customs declaration against an open request (import.update).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportCustomsDeclarationCreate" }
+      responses:
+        "201":
+          description: Customs declaration recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/arrivals:
+    post:
+      tags: [Import]
+      operationId: recordImportArrival
+      description: Records consignment arrival for an APPROVED or PERMIT_ISSUED request and moves it to ARRIVED (import.update).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportArrivalCreate" }
+      responses:
+        "201":
+          description: Arrival recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/inspections:
+    post:
+      tags: [Import]
+      operationId: recordImportConsignmentInspection
+      description: Records consignment inspection outcome for an ARRIVED request and moves it to INSPECTED (import.review).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportConsignmentInspectionCreate" }
+      responses:
+        "201":
+          description: Inspection recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request or inspection not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/reconciliations:
+    post:
+      tags: [Import]
+      operationId: recordImportQuantityReconciliation
+      description: Records declared versus arrived quantities; the difference is computed and flagged BALANCED or DISCREPANCY (import.review).
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportQuantityReconciliationCreate" }
+      responses:
+        "201":
+          description: Quantity reconciliation recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /import/requests/{requestId}/releases:
+    post:
+      tags: [Import]
+      operationId: recordImportRegulatoryRelease
+      description: >
+        Records the regulatory release decision for an INSPECTED request
+        (import.approve). A failed inspection blocks approval; a rejected
+        decision moves the request to REJECTED.
+      parameters:
+        - in: path
+          name: requestId
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportRegulatoryReleaseCreate" }
+      responses:
+        "201":
+          description: Release decision recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409": { $ref: "#/components/responses/Conflict" }
   /integration/siamed/batches:
     post:
       tags: [Security]
@@ -2145,6 +2840,119 @@ components:
       properties:
         decision: { type: string, enum: [APPROVED, REJECTED, RETURNED] }
         reason: { type: string, minLength: 3 }
+    ImportRequestCreate:
+      type: object
+      required: [importerId]
+      properties:
+        direction: { type: string, enum: [IMPORT, EXPORT], default: IMPORT }
+        importerId: { type: string, format: uuid }
+        requestType: { type: string, enum: [STANDARD, URGENT, TEMPORARY, RE_EXPORT], default: STANDARD }
+        originCountryCode: { type: string, minLength: 3, maxLength: 3 }
+        supplierName: { type: string }
+        invoiceNo: { type: string }
+        invoiceDate: { type: string, format: date }
+        currency: { type: string, minLength: 3, maxLength: 3 }
+        totalValue: { type: number, minimum: 0 }
+        portOfEntry: { type: string }
+        expectedArrivalDate: { type: string, format: date }
+        justification: { type: string }
+    ImportRequestUpdate:
+      type: object
+      properties:
+        supplierName: { type: string }
+        invoiceNo: { type: string }
+        invoiceDate: { type: string, format: date }
+        currency: { type: string, minLength: 3, maxLength: 3 }
+        totalValue: { type: number, minimum: 0 }
+        portOfEntry: { type: string }
+        expectedArrivalDate: { type: string, format: date }
+        justification: { type: string }
+    ImportDecision:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+    ImportReviewDecision:
+      type: object
+      required: [notes]
+      properties:
+        notes: { type: string, minLength: 3 }
+        decision: { type: string, enum: [FORWARD, RETURN], default: FORWARD }
+    ImportPermitIssue:
+      type: object
+      required: [validFrom, validTo]
+      properties:
+        validFrom: { type: string, format: date }
+        validTo: { type: string, format: date }
+        conditions: { type: string }
+        permitType: { type: string, enum: [IMPORT_PERMIT, EXPORT_PERMIT, RE_EXPORT_PERMIT, TEMPORARY_RELEASE] }
+    ImportPermitRevoke:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3 }
+    ImportShipmentDocumentCreate:
+      type: object
+      properties:
+        documentId: { type: string, format: uuid }
+        permitId: { type: string, format: uuid }
+        documentTypeCode: { type: string }
+        documentNo: { type: string }
+        title: { type: string }
+        issuer: { type: string }
+        issueDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+    ImportShipmentDocumentVerify:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [VERIFIED, REJECTED] }
+        notes: { type: string }
+    ImportCustomsDeclarationCreate:
+      type: object
+      required: [declarationNo, declarationDate]
+      properties:
+        declarationNo: { type: string }
+        declarationDate: { type: string, format: date }
+        customsOffice: { type: string }
+        declaredValue: { type: number, minimum: 0 }
+        currency: { type: string, minLength: 3, maxLength: 3 }
+        notes: { type: string }
+    ImportArrivalCreate:
+      type: object
+      required: [arrivalNo, arrivalDate]
+      properties:
+        arrivalNo: { type: string }
+        arrivalDate: { type: string, format: date }
+        portOfEntry: { type: string }
+        carrierName: { type: string }
+        vehicleReference: { type: string }
+        sealNo: { type: string }
+        notes: { type: string }
+    ImportConsignmentInspectionCreate:
+      type: object
+      required: [outcome]
+      properties:
+        outcome: { type: string, enum: [PASSED, FAILED, CONDITIONAL] }
+        findings: { type: string }
+        inspectionId: { type: string, format: uuid }
+        inspectionType: { type: string }
+    ImportQuantityReconciliationCreate:
+      type: object
+      required: [declaredQuantity, arrivedQuantity]
+      properties:
+        declaredQuantity: { type: number, minimum: 0 }
+        arrivedQuantity: { type: number, minimum: 0 }
+        releasedQuantity: { type: number, minimum: 0, default: 0 }
+        unitCode: { type: string }
+        notes: { type: string }
+    ImportRegulatoryReleaseCreate:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [APPROVED, REJECTED, CONDITIONAL] }
+        conditions: { type: string }
+        validUntil: { type: string, format: date }
     Error:
       type: object
       properties:

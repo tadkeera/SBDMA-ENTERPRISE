@@ -1,0 +1,39 @@
+BEGIN
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: structural checks (9 tables, 3 SoD rules, reviewer/approver mappings)
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: creator inserted request and CREATE history
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: creator review blocked by SOD-IMP-CREATE-REVIEW
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: creator approval blocked by SOD-IMP-CREATE-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: independent reviewer allowed
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: reviewer approval blocked by SOD-IMP-REVIEW-APPROVE
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: independent approver allowed
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: one active permit per request enforced
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: quantity difference generated as +5.000
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: status_history update rejected
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  PASS: 10 shipment document types present
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:296: NOTICE:  ALL PHASE 12 DATABASE LIFECYCLE CHECKS PASSED
+DO
+SET
+              set_config              
+--------------------------------------
+ 44444444-4444-4444-4444-444444444441
+(1 row)
+
+ first_execution_marker 
+------------------------
+ 
+(1 row)
+
+ complete_idempotent 
+---------------------
+ 
+(1 row)
+
+psql:SBDMA-Enterprise/06_Testing_Validation/Phase_12/SBDMA_Phase12_Import_Export_Verification_v1.0.sql:320: NOTICE:  PASS: status_history UPDATE denied by table privilege
+DO
+RESET
+                           runtime_idempotency_check                            
+--------------------------------------------------------------------------------
+ PASS: sbdma_app executed begin/complete idempotent under the actor transaction
+(1 row)
+
+ROLLBACK

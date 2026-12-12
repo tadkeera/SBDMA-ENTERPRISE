@@ -29,6 +29,12 @@ export const NAV_ITEMS: NavItem[] = [
     anyOf: ['transport.approve', 'transport.dispatch', 'transport.receive'],
   },
   {
+    key: 'import',
+    label: 'الاستيراد والتصدير',
+    path: '/import',
+    anyOf: ['import.view', 'import.create', 'import.review', 'import.approve'],
+  },
+  {
     key: 'laboratory',
     label: 'المختبر',
     path: '/laboratory',

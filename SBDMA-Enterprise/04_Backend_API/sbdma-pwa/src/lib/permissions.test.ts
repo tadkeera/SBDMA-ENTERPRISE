@@ -28,9 +28,19 @@ describe('visibleNavItems (screen visibility by permission)', () => {
       'documents.view',
       'security.users.manage',
       'integration.view',
+      'import.view',
     ];
     const keys = visibleNavItems({ permissions: all }).map((i) => i.key);
-    expect(keys.length).toBeGreaterThanOrEqual(10);
+    expect(keys.length).toBeGreaterThanOrEqual(11);
+  });
+
+  it('requires an import permission for the import navigation item', () => {
+    expect(
+      visibleNavItems({ permissions: ['import.review'] }).map((i) => i.key),
+    ).toContain('import');
+    expect(
+      visibleNavItems({ permissions: ['documents.view'] }).map((i) => i.key),
+    ).not.toContain('import');
   });
 
   it('hasPermission checks membership exactly', () => {

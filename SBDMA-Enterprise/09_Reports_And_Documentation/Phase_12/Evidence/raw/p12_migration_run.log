@@ -1,0 +1,104 @@
+BEGIN
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:36: NOTICE:  schema "import" already exists, skipping
+CREATE SCHEMA
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:89: NOTICE:  relation "requests" already exists, skipping
+CREATE TABLE
+ALTER TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:96: NOTICE:  relation "import_requests_status_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:98: NOTICE:  relation "import_requests_importer_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:100: NOTICE:  relation "import_requests_direction_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:102: NOTICE:  relation "import_requests_created_at_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:133: NOTICE:  relation "permits" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:136: NOTICE:  relation "import_permits_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:138: NOTICE:  relation "import_permits_status_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:140: NOTICE:  relation "import_permits_valid_to_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:145: NOTICE:  relation "import_permits_one_active_per_request" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:172: NOTICE:  relation "shipment_documents" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:175: NOTICE:  relation "import_shipment_documents_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:177: NOTICE:  relation "import_shipment_documents_permit_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:179: NOTICE:  relation "import_shipment_documents_status_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:203: NOTICE:  relation "customs_declarations" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:206: NOTICE:  relation "import_customs_declarations_request_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:230: NOTICE:  relation "arrivals" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:233: NOTICE:  relation "import_arrivals_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:235: NOTICE:  relation "import_arrivals_date_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:256: NOTICE:  relation "consignment_inspections" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:259: NOTICE:  relation "import_consignment_inspections_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:261: NOTICE:  relation "import_consignment_inspections_inspection_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:288: NOTICE:  relation "quantity_reconciliations" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:291: NOTICE:  relation "import_reconciliations_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:293: NOTICE:  relation "import_reconciliations_status_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:320: NOTICE:  relation "regulatory_releases" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:323: NOTICE:  relation "import_releases_request_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:325: NOTICE:  relation "import_releases_status_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:330: NOTICE:  relation "import_releases_one_active_per_request" already exists, skipping
+CREATE INDEX
+COMMENT
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:356: NOTICE:  relation "status_history" already exists, skipping
+CREATE TABLE
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:359: NOTICE:  relation "import_status_history_entity_idx" already exists, skipping
+CREATE INDEX
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:361: NOTICE:  relation "import_status_history_request_idx" already exists, skipping
+CREATE INDEX
+COMMENT
+DO
+DROP TRIGGER
+CREATE TRIGGER
+INSERT 0 0
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+INSERT 0 0
+INSERT 0 0
+INSERT 0 3
+psql:SBDMA-Enterprise/05_Security_Authorization/Database/SBDMA_Phase12_Import_Export_v1.0.sql:634: NOTICE:  PHASE12_IMPORT_EXPORT_READY: 9 tables, 7 permissions, 3 active SoD rules, document types=10, idempotency write granted
+DO
+COMMIT

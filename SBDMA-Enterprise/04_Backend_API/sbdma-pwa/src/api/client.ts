@@ -90,6 +90,9 @@ export const api = {
   patch<T>(path: string, body?: unknown, opts?: RequestOptions): Promise<T> {
     return request<T>('PATCH', path, { ...opts, body });
   },
+  del<T>(path: string, body?: unknown, opts?: RequestOptions): Promise<T> {
+    return request<T>('DELETE', path, { ...opts, body });
+  },
 };
 
 export interface ActorDto {
@@ -228,6 +231,69 @@ export const complaintsApi = {
 export const documentsApi = {
   list: () => api.get<Row[]>('/documents'),
   create: (body: unknown) => api.post('/documents', body),
+};
+
+function importQuery(params: Record<string, string | undefined>): string {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value) qs.set(key, value);
+  });
+  return qs.toString() ? `?${qs.toString()}` : '';
+}
+
+export const importApi = {
+  summary: () => api.get<Row[]>('/import/summary'),
+  listRequests: (params: {
+    status?: string;
+    direction?: string;
+    importerId?: string;
+    search?: string;
+  } = {}) => api.get<Row[]>(`/import/requests${importQuery(params)}`),
+  getRequest: (id: string) => api.get<Row>(`/import/requests/${id}`),
+  createRequest: (body: unknown, idempotencyKey: string) =>
+    api.post('/import/requests', body, { idempotencyKey }),
+  updateRequest: (id: string, body: unknown, idempotencyKey: string) =>
+    api.patch(`/import/requests/${id}`, body, { idempotencyKey }),
+  submit: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/submit`, body, { idempotencyKey }),
+  review: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/review`, body, { idempotencyKey }),
+  approve: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/approve`, body, { idempotencyKey }),
+  reject: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/reject`, body, { idempotencyKey }),
+  cancel: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/cancel`, body, { idempotencyKey }),
+  close: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/close`, body, { idempotencyKey }),
+  remove: (id: string, body: unknown, idempotencyKey: string) =>
+    api.del(`/import/requests/${id}`, body, { idempotencyKey }),
+  issuePermit: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${id}/permits`, body, { idempotencyKey }),
+  listPermits: (params: { status?: string; requestId?: string } = {}) =>
+    api.get<Row[]>(`/import/permits${importQuery(params)}`),
+  revokePermit: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/permits/${id}/revoke`, body, { idempotencyKey }),
+  listDocuments: (params: { status?: string; requestId?: string } = {}) =>
+    api.get<Row[]>(`/import/documents${importQuery(params)}`),
+  addDocument: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/documents`, body, { idempotencyKey }),
+  verifyDocument: (id: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/documents/${id}/verify`, body, { idempotencyKey }),
+  recordCustoms: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/customs-declarations`, body, {
+      idempotencyKey,
+    }),
+  recordArrival: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/arrivals`, body, { idempotencyKey }),
+  recordInspection: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/inspections`, body, { idempotencyKey }),
+  recordReconciliation: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/reconciliations`, body, {
+      idempotencyKey,
+    }),
+  recordRelease: (requestId: string, body: unknown, idempotencyKey: string) =>
+    api.post(`/import/requests/${requestId}/releases`, body, { idempotencyKey }),
 };
 
 export const securityApi = {
